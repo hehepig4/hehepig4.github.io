@@ -55,7 +55,9 @@ en:
   print_cv: Print A4
   progress_label: Room objects inspected
   interests: Research interests
-  avatar: Open personal profile
+  game: { open: Play the pig runner, title: Moonlit Garden, start: Start, retry: Try again, over: Run complete, paused: Paused, resume: Resume, jump: Jump, duck: Duck, score: Distance, unavailable: Could not load the garden. Click to retry. }
+  game_hint: Hold jump to go higher. Press down in the air to dive.
+  notes_empty: Open an object in the study to add it here.
   news: News
   earlier: Earlier news
   full_cv: Full CV
@@ -117,7 +119,9 @@ zh-CN:
   print_cv: 打印 A4
   progress_label: 已查看的房间物件
   interests: 研究兴趣
-  avatar: 打开个人简介
+  game: { open: 玩小猪跑酷, title: 月下菜园, start: 开始, retry: 再跑一次, over: 本次结束, paused: 已暂停, resume: 继续, jump: 跳跃, duck: 低伏, score: 距离, unavailable: 菜园加载失败，点击重试。 }
+  game_hint: 长按跳得更高，空中按下可快速落地。
+  notes_empty: 点开房间里的物件，就会记在这里。
   news: 近况
   earlier: 往期动态
   full_cv: 完整简历

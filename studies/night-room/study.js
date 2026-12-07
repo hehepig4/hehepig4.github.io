@@ -22,6 +22,44 @@ function switchTo(hash, replace = false) {
   route();
 }
 
+// The camera leaves the room through the gate, the window, or the front of the desk.
+const destinations = {papers:[.51,.39],experience:[.81,.27],cv:[.53,.82]};
+let passage = null;
+function stopPassage() {
+  passage?.remove();
+  passage = null;
+}
+
+function travelTo(hash) {
+  stopPassage();
+  const destination = destinations[hash.slice(1)];
+  if (!destination || document.body.dataset.view !== 'home' || reducedMotion.matches ||
+      !Element.prototype.animate || slip.open) { switchTo(hash); return; }
+  const photo = one('.scene-base');
+  const box = photo.getBoundingClientRect();
+  if (!photo.complete || !box.width) { switchTo(hash); return; }
+  const layer = document.createElement('div');
+  layer.className = 'scene-passage';
+  layer.setAttribute('aria-hidden','true');
+  const image = new Image();
+  image.src = photo.currentSrc;
+  Object.assign(image.style,{left:box.left+'px',top:box.top+'px',width:box.width+'px',height:box.height+'px'});
+  layer.append(image);
+  document.body.append(layer);
+  passage = layer;
+  const zoom = hash === '#cv' ? 1.54 : 1.65;
+  // Clamp the painted frame at every aspect ratio, including a previously panned phone.
+  const x = Math.min(0, Math.max(innerWidth-box.width*zoom,innerWidth/2-box.width*destination[0]*zoom));
+  const y = Math.min(0, Math.max(innerHeight-box.height*zoom,innerHeight*.53-box.height*destination[1]*zoom));
+  const duration = 540;
+  image.animate([{transform:'none'},{transform:'translate('+ (x-box.left) +'px,'+ (y-box.top) +'px) scale('+zoom+')'}],
+    {duration,easing:'cubic-bezier(.3,.05,.32,1)',fill:'forwards'});
+  // The real route is available immediately for history, fast navigation and direct links.
+  switchTo(hash);
+  const fade = layer.animate([{opacity:1,offset:0},{opacity:1,offset:.28},{opacity:0,offset:1}],{duration,fill:'forwards'});
+  fade.onfinish = () => { layer.remove(); if (passage === layer) passage = null; };
+}
+
 function selectEntry(cards, buttons, key, dataKey, buttonKey) {
   for (const card of cards) card.hidden = card.dataset[dataKey] !== key;
   for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset[buttonKey] === key));
@@ -35,16 +73,52 @@ const progressMeter = one('.field-progress');
 const discoverable = new Set(all('.scene-targets [data-item]').map(item => item.dataset.item));
 const visitPrefix = 'night-room.inspected.';
 const inspected = new Set();
+const lastVisitKey = 'night-room.last-object';
+let lastVisit = null;
+const notes = one('.field-notes');
+const notesToggle = one('.notes-toggle');
+const spread = one('.journal-spread');
+let notesPinned = false;
+let bookCloseTimer;
+function showNotes(open, pinned = false) {
+  clearTimeout(bookCloseTimer);
+  notesPinned = open && pinned;
+  spread.hidden = !open;
+  notesToggle.setAttribute('aria-expanded',String(open));
+}
+function enterNotes() { if (openPanel) dismissPanel(); showNotes(true,notesPinned); }
+notes.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') enterNotes(); });
+notes.addEventListener('pointerleave', () => {
+  if (!notesPinned) bookCloseTimer = setTimeout(() => showNotes(false),180);
+});
+notesToggle.addEventListener('focus', () => { if (notesToggle.matches(':focus-visible')) enterNotes(); });
+notes.addEventListener('focusout', e => { if (!notes.contains(e.relatedTarget)) showNotes(false); });
+notesToggle.addEventListener('click', () => showNotes(!notesPinned,!notesPinned));
+document.addEventListener('pointerdown', e => { if (!notes.contains(e.target)) showNotes(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !spread.hidden) showNotes(false); });
 
 function paintProgress() {
   const fraction = discoverable.size ? inspected.size / discoverable.size : 0;
   progressMeter.style.setProperty('--logged', (fraction * 100) + '%');
   progressMeter.dataset.stage = inspected.size === 0 ? 'empty' : inspected.size === discoverable.size ? 'complete' : 'started';
   one('.inspected-count').textContent = inspected.size;
+  one('.notes-counter').textContent = inspected.size + ' / ' + discoverable.size;
+  const key = inspected.has(lastVisit) ? lastVisit : Array.from(inspected).pop();
+  const entry = key ? one('.scene-targets [data-item="' + CSS.escape(key) + '"]') : null;
+  const mark = one('.notes-mark');
+  if (entry) {
+    const paperIcon = one('.quest-choice[data-key="'+CSS.escape(key)+'"] img');
+    const icon = paperIcon ? paperIcon.cloneNode() : document.createElement('span');
+    if (!paperIcon) { icon.className='item-art'; icon.dataset.art=key; }
+    mark.replaceChildren(icon);
+  } else mark.textContent='✦';
+  one('.notes-last').textContent = entry?.getAttribute('aria-label') || one('.notes-last').dataset.empty;
   progressMeter.setAttribute('aria-valuenow', inspected.size);
+  notesToggle.setAttribute('aria-label',one('.journal-label').textContent+' · '+inspected.size+' / '+discoverable.size);
 }
 function restoreProgress() {
   try {
+    lastVisit = localStorage.getItem(lastVisitKey);
     for (const key of discoverable) {
       if (localStorage.getItem(visitPrefix + key) === '1') inspected.add(key);
     }
@@ -52,15 +126,18 @@ function restoreProgress() {
   paintProgress();
 }
 function recordInspection(key) {
-  if (!discoverable.has(key) || inspected.has(key)) return;
+  if (!discoverable.has(key)) return;
+  lastVisit = key;
   inspected.add(key);
   paintProgress();
-  try { localStorage.setItem(visitPrefix + key, '1'); } catch { /* Keep this visit for this page. */ }
+  try { localStorage.setItem(visitPrefix + key, '1'); localStorage.setItem(lastVisitKey,key); } catch { /* Keep this visit for this page. */ }
 }
 window.addEventListener('storage', event => {
   if (event.key === null) {
     inspected.clear();
     restoreProgress();
+  } else if (event.key === lastVisitKey) {
+    lastVisit = event.newValue; paintProgress();
   } else if (event.key.startsWith(visitPrefix)) {
     const key = event.key.slice(visitPrefix.length);
     if (!discoverable.has(key)) return;
@@ -87,8 +164,8 @@ function setPanel(panel, pinned = false) {
     side.querySelector('.panel-tab').setAttribute('aria-expanded', expanded);
     side.querySelector('.panel-sheet').hidden = !expanded;
   }
-  one('.profile-open').setAttribute('aria-expanded', panel?.dataset.panel === 'profile');
   if (panel) {
+    showNotes(false);
     stopCamera();
     clearPointer();
     hoverItem = null;
@@ -143,15 +220,8 @@ for (const panel of sidePanels) {
     if (openPanel === panel && !panel.contains(event.relatedTarget) && !event.relatedTarget?.closest('.language') && !panel.matches(':hover')) dismissPanel();
   });
 }
-one('.profile-open').addEventListener('click', () => {
-  const profile = one('.profile-panel');
-  if (openPanel === profile && pinnedPanel) dismissPanel();
-  else {
-    setPanel(profile, true);
-  }
-});
 document.addEventListener('pointerdown', event => {
-  if (openPanel && !event.target.closest('.side-panel,.profile-open,.language')) dismissPanel();
+  if (openPanel && !event.target.closest('.side-panel,.language')) dismissPanel();
 });
 document.addEventListener('keydown', event => {
   if (event.key !== 'Escape' || !openPanel || slip.open) return;
@@ -211,6 +281,7 @@ function route() {
   if (view === 'teaching') view = 'experience';
   if (!panels.includes(view)) view = 'home';
   const before = document.body.dataset.view;
+  showNotes(false);
   document.body.dataset.view = view;
   for (const name of panels) document.getElementById(name).hidden = name !== view;
   for (const link of all('.tasks [data-view]')) {
@@ -305,7 +376,8 @@ document.addEventListener('click', (event) => {
   if (!hash.startsWith('#')) return;
   event.preventDefault();
   if (link.matches('.scene-targets a')) inspectionTrigger = link;
-  switchTo(hash);
+  if (link.matches('.tasks [data-view],.panel-cv')) travelTo(hash);
+  else switchTo(hash);
 });
 
 function closeInspection() {
@@ -340,7 +412,7 @@ let cameraAxis = 'x', previousRange = -1;
 let activeItem = null;
 
 function canMove() {
-  return document.body.dataset.view === 'home' && !slip.open && !document.hidden;
+  return document.body.dataset.view === 'home' && !slip.open && !one('#pig-arcade').open && !document.hidden;
 }
 function range() {
   return cameraAxis === 'x' ? Math.max(0, viewport.scrollWidth-viewport.clientWidth) : Math.max(0, viewport.scrollHeight-viewport.clientHeight);
@@ -653,7 +725,7 @@ function scheduleSky() { if (!skyFrame) skyFrame = requestAnimationFrame(drawSky
 new ResizeObserver(scheduleSky).observe(sky);
 document.fonts.ready.then(scheduleSky);
 
-window.addEventListener('hashchange', route);
+window.addEventListener('hashchange', () => { stopPassage(); route(); });
 
 const canvas=one('#weather');
 const ctx=canvas.getContext('2d');

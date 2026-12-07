@@ -95,7 +95,7 @@ dialog#slip::backdrop {background:linear-gradient(0deg,#17102144,#17102417)}
 #slip .action-links a:is(:hover,:focus-visible) {color:#76451d}
 #slip .dialog-tools {right:6px;top:5px}.dialog-tools .close:hover {background:#76634d20}
 .tasks a,.socials a,.affiliation a {transition:color .16s,background-color .16s}
-.tasks a:hover i,.socials a:hover span {transform:translateY(-1px)}
+.tasks a:hover i {transform:translateY(-1px)}
 .quest-choice img,.resource-glyph {transition:transform .15s ease}
 .quest-choice:is(:hover,:focus-visible) img {transform:translateX(2px) rotate(-3deg)}
 .resource-item:is(:hover,:focus-visible) .resource-glyph {transform:translateY(-1px)}
@@ -170,15 +170,31 @@ dialog#slip::backdrop {background:linear-gradient(0deg,#17102144,#17102417)}
   background:linear-gradient(110deg,#302a39f8,#282536f5 46%,#232535f7);backdrop-filter:blur(5px);
 }
 .board-zone {position:relative;min-width:0;box-sizing:border-box}
-.identity-zone {display:grid;grid-template-columns:max-content minmax(0,1fr);grid-template-rows:auto auto;align-items:center;column-gap:clamp(10px,1.4vw,25px);padding:8px var(--inset)}
+.identity-zone {display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;grid-template-rows:auto auto;align-items:center;column-gap:clamp(8px,1.05vw,20px);padding:8px var(--inset)}
 .identity-zone .avatar {grid-area:1 / 1;justify-self:center;align-self:center}
 .identity-zone .avatar img {width:clamp(45px,5.8vh,62px);height:auto}
-.identity-zone .intro {grid-area:1 / 2;align-self:end;min-width:0}
+.identity-zone .intro {grid-area:1 / 2 / 3 / 3;align-self:center;min-width:0}
 .intro h1 {font:400 clamp(24px,2.18vw,36px)/1.12 var(--display);letter-spacing:0;gap:0 9px;flex-wrap:wrap}
 .intro h1 span,html[lang=en] .intro h1 span {font:400 clamp(12px,1.2vw,18px)/1.13 var(--display);color:#e3c5b5}
 .intro p {margin:2px 0 0;font-size:clamp(12px,.98vw,16px);line-height:1.4}
-.identity-zone .socials {grid-area:2 / 2;align-self:center;justify-self:start;display:flex;gap:5px;margin-left:-2px}
-.socials a {width:25px;height:25px;font-size:15px}
+.identity-zone .socials {
+  --contact-size:clamp(38px,2.75vw,46px);
+  grid-area:1 / 3 / 3 / 4;place-self:center end;display:grid;grid-auto-flow:column;gap:clamp(4px,.47vw,8px);
+}
+.socials a {
+  width:var(--contact-size);height:var(--contact-size);border:0;border-radius:0;
+  background:transparent;isolation:isolate;
+}
+.socials a::before {
+  content:"";position:absolute;inset:0;z-index:-1;background:#403c4b;
+  border:1px solid #8c7a71;border-bottom:3px solid #1c1a29;
+  box-shadow:inset 1px 1px #b09a795e,inset -1px -1px #544856;
+  clip-path:polygon(0 4px,2px 4px,2px 2px,4px 2px,4px 0,calc(100% - 3px) 0,100% 3px,100% calc(100% - 4px),calc(100% - 4px) 100%,2px 100%,0 calc(100% - 2px));
+}
+.socials a:hover,.socials a:focus-visible {background:transparent}
+.socials a:is(:hover,:focus-visible)::before {background:#514654;border-color:#dfbd83;box-shadow:inset 2px 2px #f7d89c82,inset -2px -2px #745b50}
+.socials img,.mail-glyph {display:block;width:clamp(24px,1.6vw,28px);height:clamp(24px,1.6vw,28px);object-fit:contain}
+.mail-glyph {background:center / contain no-repeat url('media/envelope.png')}
 .socials a:is(:hover,:focus-visible) {z-index:7}
 .socials [data-tip]:is(:hover,:focus-visible)::after {
   content:attr(data-tip);position:absolute;z-index:5;top:calc(100% + 3px);left:50%;transform:translateX(-50%);
@@ -193,7 +209,7 @@ dialog#slip::backdrop {background:linear-gradient(0deg,#17102144,#17102417)}
 .affiliation a {display:flex;align-items:baseline;gap:.6em;text-decoration:none;color:#ded2d7}
 .affiliation i {width:1em;flex:none;font-size:.84em;text-align:center;color:#c09e90}
 .affiliation a:is(:hover,:focus-visible) {color:var(--gold)}
-.nav-zone {display:grid;grid-template-columns:max-content minmax(0,1fr);grid-template-rows:auto auto;row-gap:2px;align-content:center;padding:6px var(--inset) 7px}
+.nav-zone {display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;grid-template-rows:auto auto;row-gap:2px;align-content:center;padding:6px var(--inset) 7px}
 .nav-zone .tasks {grid-area:1 / 1 / 2 / 3;align-self:start;justify-content:space-between;margin:0 0 3px;gap:2px;padding:0 1px 3px;font-size:clamp(13px,1.1vw,18px);min-width:0;background:none}
 .tasks a {min-height:34px;padding:2px 4px}.tasks .language {font:600 13px/1 var(--sans);color:var(--mint)}
 .identity-zone .profile-panel {grid-area:2 / 1;justify-self:center}
@@ -257,9 +273,9 @@ dialog#slip::backdrop {background:linear-gradient(0deg,#17102144,#17102417)}
 @media (max-width:620px) {
  .board {padding:5px 7px 0}.board-shell {--inset:10px;grid-template-columns:1fr}
  .board-zone {position:static}
- .identity-zone {grid-template-columns:57px 1fr;gap:0 8px;padding:5px var(--inset) 1px}
+ .identity-zone {grid-template-columns:max-content minmax(0,1fr) max-content;gap:0 8px;padding:5px var(--inset) 1px}
  .identity-zone .avatar img {width:36px}.intro h1 {flex-wrap:nowrap;font-size:21px}
- .intro p {font-size:11px;margin:1px 0}.socials a {height:22px;width:23px;font-size:13px}
+ .intro p {font-size:11px;margin:1px 0}
  .nav-zone {border:0;padding:0 var(--inset) 4px;row-gap:0}
  .nav-zone .tasks {gap:0;padding:1px 0;margin:0;justify-content:space-between;border-top:1px solid #a294853e;border-bottom:0}
  .tasks a {min-height:29px;font-size:clamp(12px,3.35vw,15px);padding:2px 3px}
@@ -269,5 +285,18 @@ dialog#slip::backdrop {background:linear-gradient(0deg,#17102144,#17102417)}
  .profile-facts>div {grid-template-columns:minmax(95px,.8fr) minmax(0,1.2fr)}
 }
 @media (max-width:365px) { .news-subject {display:grid;gap:0} }
-@media (max-height:470px) and (min-width:621px) { .identity-zone .avatar img {width:33px}.board-zone {padding-block:3px}.intro h1 {font-size:22px}.tasks a {min-height:26px}.socials a {height:20px} }
+@media (max-height:470px) and (min-width:621px) { .identity-zone .avatar img {width:33px}.board-zone {padding-block:3px}.intro h1 {font-size:22px}.tasks a {min-height:26px} }
+@media (min-width:621px) and (max-width:1190px), (max-width:510px) {
+ .identity-zone .socials {grid-template-rows:repeat(2,auto);gap:3px 5px;--contact-size:32px}
+ .socials img,.mail-glyph {width:23px;height:23px}
+}
+@media (max-width:620px) {
+ .identity-zone .socials {padding-right:2px}
+ .identity-zone .intro h1 {flex-wrap:wrap}
+ .socials [data-tip]:is(:hover,:focus-visible)::after {left:auto;right:0;transform:none}
+}
+@media (max-width:360px) {
+ .identity-zone {column-gap:6px}
+ .identity-zone .socials {--contact-size:30px;gap:2px 4px}
+}
 @media print {.board{display:none!important}}

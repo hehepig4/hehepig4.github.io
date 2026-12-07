@@ -15,6 +15,14 @@
 .cv-permalink .vita-header {display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #a3998c;padding-bottom:11px}
 .cv-permalink .vita-header img {object-fit:cover;align-self:flex-start}
 .cv-permalink .vita-header h1,.cv-permalink .vita-header p {margin:4px 0}
+@media screen {
+  body[data-view=cv] {background:#29272a url('media/writing-desk.webp') center / cover fixed no-repeat}
+  #cv.station {background:transparent}
+  #cv .vita-sheet {box-shadow:0 2px 0 #c6b7a0,0 5px 0 -2px #a5937f,2px 14px 30px #100f15a8}
+  .scene-passage {position:fixed;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+  .scene-passage img {position:absolute;display:block;max-width:none;transform-origin:0 0}
+}
+@media print {.scene-passage{display:none!important}}
 @page {size:A4 portrait;margin:10mm 11mm}
 @media print {
   html:root {color-scheme:only light;background:white}

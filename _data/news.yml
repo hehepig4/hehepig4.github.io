@@ -8,8 +8,8 @@
   work: saturn
   headline_en: Saturn accepted at VLDB 2027
   headline_zh: Saturn 获 VLDB 2027 接收
-  en: "**VLDB 2027** accepted [Saturn](/publication/2027-VLDB-Saturn), our system for natural-language table discovery. It appears in the [November 2026 issue of PVLDB](https://www.vldb.org/pvldb/volumes/20/#issue-3). [PDF](https://www.vldb.org/pvldb/vol20/p811-li.pdf) · [Code](https://github.com/hehepig4/saturn)"
-  zh: "我们的自然语言表格发现系统 [Saturn](/publication/2027-VLDB-Saturn) 获 **VLDB 2027** 接收，论文发表于 [PVLDB 2026 年 11 月刊](https://www.vldb.org/pvldb/volumes/20/#issue-3)。[论文 PDF](https://www.vldb.org/pvldb/vol20/p811-li.pdf) · [代码](https://github.com/hehepig4/saturn)"
+  en: "**VLDB 2027** accepted [Saturn](/publication/2027-VLDB-Saturn), our system for natural-language table discovery. It appears in [PVLDB 20(3), 811–825](https://www.vldb.org/pvldb/volumes/20/#issue-3). [PDF](https://www.vldb.org/pvldb/vol20/p811-li.pdf) · [Code](https://github.com/hehepig4/saturn)"
+  zh: "我们的自然语言表格发现系统 [Saturn](/publication/2027-VLDB-Saturn) 获 **VLDB 2027** 接收，论文发表于 [PVLDB 20(3), 811–825](https://www.vldb.org/pvldb/volumes/20/#issue-3)。[论文 PDF](https://www.vldb.org/pvldb/vol20/p811-li.pdf) · [代码](https://github.com/hehepig4/saturn)"
 - month: "2026-09"
   work: reflection
   headline_en: Reasoning study accepted in Findings

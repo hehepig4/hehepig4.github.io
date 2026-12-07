@@ -26,20 +26,22 @@ layout: null
   <link rel="stylesheet" href="{{ room }}sky.css">
   <link rel="stylesheet" href="{{ room }}frames.css">
   <link rel="stylesheet" href="{{ room }}vita.css">
+  <link rel="stylesheet" href="{{ room }}arcade.css">
   <script src="{{ room }}study.js" defer></script>
+  <script src="{{ room }}arcade.js" defer></script>
 </head>
 <body data-view="home">
 <header class="board">
 <div class="board-shell">
   <div class="board-zone identity-zone">
-    <button type="button" class="avatar profile-open" aria-controls="profile-panel" aria-expanded="false" aria-label="{{ ui.avatar }}"><img src="{{ room }}media/pig.webp" width="70" height="70" alt=""></button>
+    <button type="button" class="avatar" id="arcade-trigger" aria-controls="pig-arcade" aria-haspopup="dialog" aria-label="{{ ui.game.open }}"><img src="{{ room }}media/pig.webp" width="70" height="70" alt=""></button>
     <div class="intro"><h1>{{ ui.name }} <span lang="{{ ui.other_locale }}">{{ ui.other_author }}</span></h1><p>{{ ui.role }}</p></div>
     <div class="socials">
-        <a href="https://github.com/{{ site.author.github }}" aria-label="GitHub" data-tip="GitHub"><span class="brand" aria-hidden="true">&#xf09b;</span></a>
-        <a href="{{ site.author.orcid }}" aria-label="ORCID" data-tip="ORCID"><span class="academic-icon" aria-hidden="true">&#xe840;</span></a>
-        <a href="{{ site.author.googlescholar }}" aria-label="Google Scholar" data-tip="Google Scholar"><span class="academic-icon" aria-hidden="true">&#xe828;</span></a>
-        <a href="mailto:{{ site.author.email }}" aria-label="{{ ui.email }}" data-tip="{{ ui.email }}"><span class="solid" aria-hidden="true">&#xf0e0;</span></a>
-      </div>
+      <a href="https://github.com/{{ site.author.github }}" aria-label="GitHub" data-tip="GitHub"><img src="{{ room }}media/github-mark.svg" width="24" height="24" alt=""></a>
+      <a href="{{ site.author.orcid }}" aria-label="ORCID · {{ site.author.orcid | split: '/' | last }}" data-tip="ORCID"><img src="{{ room }}media/orcid-id.svg" width="24" height="24" alt="ORCID iD"></a>
+      <a href="{{ site.author.googlescholar }}" aria-label="Google Scholar" data-tip="Google Scholar"><img src="{{ room }}media/scholar.webp" width="24" height="24" alt=""></a>
+      <a href="mailto:{{ site.author.email }}" aria-label="{{ ui.email }}" data-tip="{{ ui.email }}"><span class="mail-glyph" aria-hidden="true"></span></a>
+    </div>
     {% include night-room-panels.html kind="profile" %}
   </div>
   <div class="affiliation">
@@ -55,11 +57,19 @@ layout: null
     {% include night-room-language.html ui=ui %}
   </nav>
     {% include night-room-panels.html kind="news" %}
-    <div class="field-progress" role="progressbar" aria-label="{{ ui.progress_label }}" aria-valuemin="0" aria-valuemax="{{ site.data.night_room_objects.size }}" aria-valuenow="0">
-      <img class="journal-icon" src="{{ room }}media/field-journal.webp" alt="" width="34" height="34">
-      <div class="journal-page" aria-hidden="true">
-        <div class="journal-line"><span class="journal-label">{{ ui.progress }}</span><span class="journal-total"><b class="inspected-count">0</b><span>/</span>{{ site.data.night_room_objects.size }}</span></div>
-        <div class="journal-track"><span class="journal-ink"></span></div>
+    <div class="field-notes">
+      <button type="button" class="notes-toggle" aria-label="{{ ui.progress }}" aria-expanded="false" aria-controls="journal-spread">
+        <span class="field-progress" role="progressbar" aria-label="{{ ui.progress_label }}" aria-valuemin="0" aria-valuemax="{{ site.data.night_room_objects.size }}" aria-valuenow="0">
+          <img class="journal-icon" src="{{ room }}media/field-journal.webp" alt="" width="34" height="34">
+          <span class="journal-page" aria-hidden="true">
+            <span class="journal-line"><span class="journal-label">{{ ui.progress }}</span><span class="journal-total"><b class="inspected-count">0</b><span>/</span>{{ site.data.night_room_objects.size }}</span></span>
+            <span class="journal-track"><span class="journal-ink"></span></span>
+          </span>
+        </span>
+      </button>
+      <div class="journal-spread" id="journal-spread" hidden>
+        <div class="notes-leaf"><strong>{{ ui.progress }}</strong><span class="notes-counter"></span></div>
+        <div class="notes-specimen"><span class="notes-mark" aria-hidden="true">✦</span><span class="notes-last" data-empty="{{ ui.notes_empty }}"></span></div>
       </div>
     </div>
   </div>
@@ -115,5 +125,20 @@ layout: null
   <div id="slip-content"></div>
 </dialog>
 
+<dialog id="pig-arcade" data-error="{{ ui.game.unavailable }}" aria-label="{{ ui.game.title }}" data-assets="{{ room }}media/">
+  <div class="arcade-case">
+    <div class="arcade-screen">
+      <canvas width="320" height="320" aria-hidden="true"></canvas>
+      <div class="arcade-hud"><output class="arcade-score" aria-live="off" aria-label="{{ ui.game.score }}">0000</output><button class="arcade-close" type="button" aria-label="{{ ui.close }}">×</button></div>
+      <div class="arcade-prompt">
+        <strong data-state="ready">{{ ui.game.title }}</strong><strong data-state="over">{{ ui.game.over }}</strong><strong data-state="paused">{{ ui.game.paused }}</strong>
+        <p class="arcade-hint" data-state="ready">{{ ui.game_hint }}</p>
+        <button class="arcade-start" type="button" autofocus><span data-state="ready">{{ ui.game.start }}</span><span data-state="over">{{ ui.game.retry }}</span><span data-state="paused">{{ ui.game.resume }}</span></button>
+      </div>
+      <div class="arcade-controls"><button type="button" data-move="jump">↑ {{ ui.game.jump }}</button><button type="button" data-move="duck">↓ {{ ui.game.duck }}</button></div>
+      <span class="sr-arcade" role="status"></span>
+    </div>
+  </div>
+</dialog>
 </body>
 </html>

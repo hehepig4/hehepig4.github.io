@@ -16,12 +16,12 @@ assigned_doi: '10.14778/3860016.3860042'
 codeurl: 'https://github.com/hehepig4/saturn'
 ccf_rank: A
 ccf_venue: VLDB conference
-cv_reference: "PVLDB 2026 · 20(3), pp. 811–825 · VLDB 2027"
+cv_reference: "PVLDB 20(3), 811–825 · VLDB 2027"
 short_venue: "PVLDB · VLDB 2027"
-issue_line: "20(3), 811–825 · Nov 2026"
+issue_line: "20(3), 811–825"
 byline: "**Zuohan Wu**, Jiachuan Wang, Jiake Ge, Xujia Li<sup>&#42;</sup>, Libin Zheng, Yongqi Zhang, Shuangyin Li, Lei Chen"
 author_note: "<sup>&#42;</sup>Corresponding author."
-citation: 'Zuohan Wu, Jiachuan Wang, Jiake Ge, Xujia Li, Libin Zheng, Yongqi Zhang, Shuangyin Li, Lei Chen. &quot;Saturn: Agentic Natural Language-Driven Tabular Data Discovery.&quot; <i>Proceedings of the VLDB Endowment</i>, vol. 20, no. 3, pp. 811–825, November 2026 (VLDB 2027). DOI: 10.14778/3860016.3860042.'
+citation: 'Zuohan Wu, Jiachuan Wang, Jiake Ge, Xujia Li, Libin Zheng, Yongqi Zhang, Shuangyin Li, Lei Chen. &quot;Saturn: Agentic Natural Language-Driven Tabular Data Discovery.&quot; <i>PVLDB</i> 20(3), 811–825 (VLDB 2027). DOI: 10.14778/3860016.3860042.'
 ---
 
 ## Overview
@@ -30,8 +30,7 @@ Saturn is an expert-inspired, training-free pipeline for natural-language-driven
 
 ## Publication Details
 
-- **Publication**: [Proceedings of the VLDB Endowment, vol. 20, no. 3]({{ page.proceedingsurl }}), pp. 811–825
-- **Published**: {{ page.date | date: "%B %Y" }}
+- **Publication**: [PVLDB 20(3), 811–825]({{ page.proceedingsurl }})
 - **Conference**: VLDB 2027
 - **Accepted**: {{ page.accepted }}
 - **Paper**: [Official PVLDB PDF]({{ page.pdfurl }}) · [Camera-ready PDF](/files/2026-PVLDB-Saturn.pdf)

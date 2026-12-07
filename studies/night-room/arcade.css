@@ -1,0 +1,56 @@
+#pig-arcade {
+  --cabinet-size:min(480px,calc(100vw - 20px),calc(100dvh - 20px));
+  position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;
+  overflow:hidden;border:0;background:transparent;box-shadow:none;color:#fff0cc;
+}
+#pig-arcade::backdrop {background:transparent}
+#pig-arcade::before {content:"";position:absolute;inset:0;background:#1813286b;opacity:0;transition:opacity .28s}
+#pig-arcade[data-phase=playing]::before,#pig-arcade[data-phase=opening]::before {opacity:1}
+.arcade-case {
+  position:absolute;left:50%;top:50%;width:var(--cabinet-size);height:var(--cabinet-size);translate:-50% -50%;
+  padding:7px;overflow:hidden;border:5px solid transparent;border-image:var(--brass-border);clip-path:var(--frame-cut);
+  background:linear-gradient(112deg,#302a39,#262536);box-shadow:inset 0 0 0 5px #2b2734;
+}
+.arcade-screen {position:relative;width:100%;height:100%;overflow:hidden;background:#29223b;isolation:isolate}
+.arcade-screen canvas {display:block;width:100%;height:100%;image-rendering:pixelated;touch-action:none;user-select:none;-webkit-touch-callout:none}
+.arcade-hud,.arcade-controls {position:absolute;left:12px;right:12px;display:flex;align-items:center;justify-content:space-between}
+.arcade-hud {top:10px;pointer-events:none}
+.arcade-score {font:400 clamp(19px,4vw,27px)/1 var(--display);letter-spacing:2px;color:#fff1bc;text-shadow:2px 2px #352136}
+#pig-arcade button {color:#fff0ce;cursor:pointer;touch-action:manipulation}
+.arcade-close,.arcade-controls button,.arcade-start {
+  border:1px solid #b6987a;border-bottom:3px solid #160f22;background:#302735ed;
+  box-shadow:inset 1px 1px #f7d08f59,inset -1px -1px #574052;line-height:1.1;
+}
+.arcade-close {pointer-events:auto;width:35px;height:34px;line-height:1;font:22px/1 var(--sans)}
+.arcade-prompt {
+  position:absolute;inset:0 8% 13%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  pointer-events:none;text-align:center;gap:14px;
+}
+.arcade-prompt strong {
+  color:#fff0c9;font:400 clamp(25px,5.5vw,40px)/1.13 var(--display);
+  text-shadow:0 3px #342036,2px 0 #342036,-2px 0 #342036,0 -1px #342036,0 5px 9px #37263c;
+}
+.arcade-hint {
+  margin:-5px 0 0;max-width:28ch;padding:3px 8px;color:#fff2d1;background:#271d37df;
+  font:500 clamp(12px,2.5vw,14px)/1.4 var(--sans);text-wrap:balance;
+}
+.arcade-start {font:600 15px var(--sans);padding:8px 20px;pointer-events:auto}
+.arcade-controls {bottom:12px;justify-content:center;gap:10px}
+.arcade-controls button {min-height:36px;min-width:77px;padding:6px 10px;font:600 14px var(--sans);user-select:none;-webkit-user-select:none;touch-action:none}
+#pig-arcade button:is(:hover,:focus-visible),.arcade-controls button[aria-pressed=true] {border-color:#f3cf8e;background:#544049;color:white}
+#pig-arcade [data-state] {display:none}
+#pig-arcade[data-state=ready] [data-state=ready],#pig-arcade[data-state=over] [data-state=over],#pig-arcade[data-state=paused] [data-state=paused] {display:inline}
+#pig-arcade[data-state=running] .arcade-prompt {display:none}
+#pig-arcade:not([data-phase=playing]) .arcade-screen {pointer-events:none}
+body.has-arcade .board-shell {opacity:0;pointer-events:none}
+body.has-arcade .board-shell .avatar img {visibility:hidden}
+.flight-pig {position:absolute;pointer-events:none;z-index:1}
+.flight-pig>* {position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.sr-arcade {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-height:390px) {
+  .arcade-controls {bottom:5px}.arcade-controls button {min-height:28px}
+}
+@media(prefers-reduced-motion:reduce) {
+  #pig-arcade::before {transition:none}
+}
+@media print {#pig-arcade[open]{display:none!important}}

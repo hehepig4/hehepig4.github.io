@@ -115,3 +115,31 @@ body[data-view=papers] {background:#211d2b}
   #papers .quest-index {padding:3px;gap:3px}
   #papers .paper-record {padding:15px 14px}
 }
+
+/* The journal opens at its brass hinge just below the right wing. */
+.field-notes {grid-area:2 / 2;justify-self:end;align-self:center}
+.notes-toggle {display:block;border:0;background:none;padding:0;text-align:start}
+.notes-toggle:is(:hover,:focus-visible) .journal-icon {transform:rotate(-6deg)}
+.journal-track,.journal-page {display:block}
+.journal-spread {
+  position:absolute;right:var(--inset);top:calc(100% + 2px);z-index:6;isolation:isolate;
+  display:grid;grid-template-columns:1fr 1fr;align-items:stretch;
+  width:min(326px,calc(100vw - 28px));min-height:128px;padding:7px 8px 9px;
+  color:#46333a;font:14px/1.36 var(--sans);
+  background:#36534d;border:2px solid #231f2d;border-radius:4px 4px 7px 4px;
+  box-shadow:inset 0 0 0 2px #778474,0 5px 0 #17172299;transform-origin:90% 0;
+}
+.notes-leaf,.notes-specimen {display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;padding:10px}
+.notes-leaf {border-radius:3px 10px 2px 2px;background:linear-gradient(90deg,#c6ad86,#f1dfb9 9%,#eedcba 83%,#bea788);box-shadow:0 3px #a79077}
+.notes-specimen {border-radius:10px 3px 2px 2px;background:linear-gradient(90deg,#ac927a,#f2deba 12%,#e6d4ad 98%);box-shadow:0 3px #a79077}
+.notes-leaf strong {font:400 17px/1.1 var(--display)}
+.notes-counter {color:#705336;font:600 17px/1 var(--sans);font-variant-numeric:tabular-nums}
+.notes-last {font:600 12px/1.35 var(--sans);text-wrap:balance}
+.notes-mark {height:38px;display:grid;place-items:center;color:#547a69;font-size:23px;line-height:1}
+.notes-mark img,.notes-mark .item-art {display:block;width:42px;height:38px;object-fit:contain;image-rendering:pixelated}
+@media (prefers-reduced-motion:no-preference) {
+ .journal-icon {transition:transform .18s ease-out}
+ .journal-spread {animation:open-leaves .22s ease-out}
+ @keyframes open-leaves {from {opacity:.35;transform:translateY(-4px) scaleY(.84)}}
+}
+@media(max-width:620px){.journal-spread{right:6px}}

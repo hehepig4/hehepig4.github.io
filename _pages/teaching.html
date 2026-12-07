@@ -9,7 +9,9 @@ permalink: /teaching/
     <article class="course-row">
       <div class="course-term"><span>{{ course.term }}</span><small>{{ course.venue }}</small></div>
       <div class="course-copy">
-        <h2><a href="{{ course.url | relative_url }}">{{ course.title | escape }}</a></h2>
+        {% assign course_parts = course.title | split: ' — ' %}
+        <p class="course-code">{{ course_parts | first | escape }}</p>
+        <h2><a href="{{ course.url | relative_url }}" aria-label="{{ course.title | escape }}">{{ course_parts | last | escape }}</a></h2>
         <p>{{ course.excerpt | escape }}</p>
       </div>
       <span class="course-arrow" aria-hidden="true">→</span>

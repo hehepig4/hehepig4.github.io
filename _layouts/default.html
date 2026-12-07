@@ -8,7 +8,7 @@ layout: compress
     {% include head.html %}
     {% include head/custom.html %}
   </head>
-  <body class="academic-site">
+  <body class="academic-site{% if page.layout == 'profile' or page.layout == 'academic' or page.layout == 'record' %} workbench-site{% endif %}">
     <a class="skip-content" href="#main">{% if page.lang == 'zh-CN' %}跳至正文{% else %}Skip to content{% endif %}</a>
     {% include masthead.html %}
     {{ content }}

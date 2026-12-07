@@ -4,26 +4,24 @@ layout: default
 {% assign zh = false %}
 {% if page.lang == 'zh-CN' %}{% assign zh = true %}{% endif %}
 <main id="main" class="academic-main home-page">
-  <section class="profile-hero" aria-labelledby="profile-name">
-    <div class="hero-art" aria-hidden="true"><i></i><i></i><i></i></div>
-    <div class="hero-copy">
-      <p class="hero-field"><span aria-hidden="true"></span>{% if zh %}数据科学与分析{% else %}Data Science &amp; Analytics{% endif %}</p>
+  <header class="profile-top">
+    <div class="profile-name">
+      <p class="profile-field">{% if zh %}数据科学与分析{% else %}Data Science &amp; Analytics{% endif %}</p>
       <h1 id="profile-name">{% if zh %}吴左晗{% else %}Zuohan Wu{% endif %}<span lang="{% if zh %}en{% else %}zh-CN{% endif %}">{% if zh %}Zuohan Wu{% else %}吴左晗{% endif %}</span></h1>
-      <p class="hero-role">{% if zh %}<a href="https://www.hkust-gz.edu.cn/">香港科技大学（广州）</a>博士候选人{% else %}PhD candidate at <a href="https://www.hkust-gz.edu.cn/">The Hong Kong University of Science and Technology (Guangzhou)</a>{% endif %}</p>
-      <div class="hero-actions">
-        <a class="paper-action" href="{{ '/publications/' | relative_url }}">{% if zh %}查看论文{% else %}View publications{% endif %} <span aria-hidden="true">→</span></a>
-        <a class="scholar-action" href="{{ site.author.googlescholar }}">Google Scholar <span aria-hidden="true">↗</span></a>
-      </div>
     </div>
-    <figure class="hero-portrait">
-      <img src="{{ site.author.avatar | prepend: '/images/' | relative_url }}" width="780" height="975" fetchpriority="high" alt="{% if zh %}吴左晗{% else %}Zuohan Wu{% endif %}">
-      <figcaption><span class="location-dot" aria-hidden="true"></span>{% if zh %}<span><span class="location-country">中国 · </span>广州</span>{% else %}{% assign location = site.author.location | split: ', ' %}<span>{{ location | first }}{% if location.size > 1 %}<span class="location-country">, {{ location | last }}</span>{% endif %}</span>{% endif %}</figcaption>
-    </figure>
-  </section>
+    <div class="profile-role">
+      <p>{% if zh %}香港科技大学（广州）博士候选人{% else %}PhD candidate at <a href="https://www.hkust-gz.edu.cn/">HKUST (Guangzhou)</a>{% endif %}</p>
+      <div class="profile-actions"><a href="{{ '/publications/' | relative_url }}">{% if zh %}查看论文{% else %}View publications{% endif %} <span aria-hidden="true">→</span></a><a href="{{ site.author.googlescholar }}">Google Scholar <span aria-hidden="true">↗</span></a></div>
+    </div>
+  </header>
+  {% include workbench.html zh=zh %}
 
   <div class="profile-intro">
     <section class="profile-bio prose" aria-labelledby="biography">
-      <h2 id="biography">{% if zh %}个人简介{% else %}Biography{% endif %}</h2>
+      <div class="bio-heading">
+        <img src="{{ site.author.avatar | prepend: '/images/' | relative_url }}" width="56" height="66" loading="lazy" alt="{% if zh %}吴左晗{% else %}Zuohan Wu{% endif %}">
+        <h2 id="biography">{% if zh %}个人简介{% else %}Biography{% endif %}</h2>
+      </div>
       {{ content }}
       <div class="contact-links">
         <a href="mailto:{{ site.author.email }}">{% if zh %}邮箱{% else %}Email{% endif %} <span aria-hidden="true">↗</span></a>

@@ -1,0 +1,58 @@
+{% assign zh = include.zh %}
+<section class="workbench" aria-labelledby="workbench-title" data-workbench>
+  <div class="bench-heading">
+    <h2 id="workbench-title">{% if zh %}研究工作台{% else %}Research workbench{% endif %}</h2>
+    <p>{% if zh %}选择物件，查看对应作品。{% else %}Select an object to explore the work.{% endif %}</p>
+  </div>
+  <div class="bench-console">
+    <div class="bench-stage">
+      <picture class="bench-scenery">
+        <source media="(max-width: 700px)" srcset="{{ '/images/workbench/room-small.webp' | relative_url }}">
+        <img src="{{ '/images/workbench/room.webp' | relative_url }}" alt="" width="1536" height="640" fetchpriority="high">
+      </picture>
+      {% for item in site.data.workbench %}
+        {% assign record = nil %}
+        {% if item.paper %}{% assign record = site.publications | where: 'url', item.paper | first %}{% endif %}
+        {% assign heading = record.title | default: item.title %}
+        {% assign target = item.url %}
+        {% if record %}{% assign target = record.url | relative_url %}{% endif %}
+        {% assign label = item.name %}
+        {% assign object = item.object %}
+        {% if zh %}{% assign label = item.name_zh | default: item.name %}{% assign object = item.object_zh %}{% endif %}
+        <a class="bench-object" data-work="{{ item.key }}" data-half="{{ item.half }}" href="{{ target }}" style="--x:{{ item.x }}%;--y:{{ item.y }}%;--size:{{ item.width }}%;--phone-x:{{ item.phone_x }}%;--phone-size:{{ item.phone_width }}%;" aria-label="{{ label | escape }} · {{ object | escape }}">
+          <img src="{{ item.key | append: '.webp' | prepend: '/images/workbench/' | relative_url }}" alt="" draggable="false">
+          <span class="object-name">{{ label }}</span>
+        </a>
+        <template id="work-{{ item.key }}">
+          <div class="work-identity">
+            <img src="{{ item.key | append: '.webp' | prepend: '/images/workbench/' | relative_url }}" width="72" height="64" alt="">
+            <span>{{ record.short_venue | default: item.venue | escape }}</span>
+          </div>
+          <h2 id="work-dialog-title">{{ heading | escape }}</h2>
+          <p>{% if zh %}{{ item.summary_zh | escape }}{% else %}{{ record.excerpt | default: item.summary | escape }}{% endif %}</p>
+          <div class="work-actions">
+            <a class="action-primary" href="{{ target }}">{% if record %}{% if zh %}论文详情{% else %}Paper details{% endif %}{% else %}{% if zh %}查看专利{% else %}View patent{% endif %}{% endif %} <span aria-hidden="true">→</span></a>
+            {% if record.pdfurl %}<a class="action-quiet" href="{{ record.pdfurl }}">PDF <span aria-hidden="true">↗</span></a>{% endif %}
+            {% if record.codeurl %}<a class="action-quiet" href="{{ record.codeurl }}">{% if zh %}代码{% else %}Code{% endif %} <span aria-hidden="true">↗</span></a>{% endif %}
+          </div>
+        </template>
+      {% endfor %}
+    </div>
+    <div class="bench-footer">
+      {% assign patents = site.data.workbench | where_exp: "work", "work.paper == nil" %}
+      <span class="bench-count">{% if zh %}{{ site.publications.size }} 篇论文 · {{ patents.size }} 项专利{% else %}{{ site.publications.size }} papers · {{ patents.size }} {% if patents.size == 1 %}patent{% else %}patents{% endif %}{% endif %}</span>
+      <div class="bench-pager" role="group" aria-label="{% if zh %}选择工作台区域{% else %}Choose a side of the workbench{% endif %}" hidden>
+        <button type="button" data-side="left" aria-pressed="true">{% if zh %}左侧{% else %}Left side{% endif %}</button>
+        <button type="button" data-side="right" aria-pressed="false">{% if zh %}右侧{% else %}Right side{% endif %}</button>
+      </div>
+      <a class="bench-list-link" href="{{ '/publications/' | relative_url }}">{% if zh %}论文列表{% else %}Publication list{% endif %} <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+  <dialog class="work-dialog" aria-labelledby="work-dialog-title">
+    <article class="work-card">
+      <button class="close-work" type="button" aria-label="{% if zh %}关闭作品详情{% else %}Close work details{% endif %}">×</button>
+      <div class="work-card-content"></div>
+    </article>
+  </dialog>
+</section>
+<script src="{{ '/assets/js/workbench.js' | relative_url }}" defer></script>

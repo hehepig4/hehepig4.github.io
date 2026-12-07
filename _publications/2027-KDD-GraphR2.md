@@ -9,6 +9,7 @@ venue: 'KDD 2027 (Research Track)'
 publication_status: accepted
 accepted: 'November 2026'
 ccf_rank: A
+cv_reference: "KDD 2027 · Research Track · Accepted"
 short_venue: "KDD 2027"
 issue_line: "Research Track · Accepted"
 byline: "Liping Wang, **Zuohan Wu**, Cheng Zhang, Xujia Li<sup>&#42;</sup>, Lei Chen"

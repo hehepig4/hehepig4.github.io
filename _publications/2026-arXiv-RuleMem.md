@@ -9,6 +9,7 @@ publication_status: preprint
 paperurl: 'https://arxiv.org/abs/2609.03915'
 pdfurl: 'https://arxiv.org/pdf/2609.03915'
 arxivurl: 'https://arxiv.org/abs/2609.03915'
+cv_reference: "arXiv 2026 · 2609.03915"
 short_venue: "arXiv preprint"
 issue_line: "arXiv:2609.03915"
 byline: "Xingyuan Zeng, **Zuohan Wu**, Yue Wang, Chen Zhang, Quanming Yao, Wei Liu, Jiuke Wang, Libin Zheng, Jian Yin"

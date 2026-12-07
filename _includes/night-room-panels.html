@@ -1,0 +1,29 @@
+<aside class="side-panel {{ include.kind }}-panel" data-panel="{{ include.kind }}" aria-label="{{ ui[include.kind] }}">
+  <button class="panel-tab" type="button" aria-controls="{{ include.kind }}-panel" aria-expanded="false">
+    {% if include.kind == 'profile' %}<i class="solid" aria-hidden="true">&#xf2c2;</i>{% else %}<i class="solid" aria-hidden="true">&#xf1ea;</i>{% endif %}
+    <span>{{ ui[include.kind] }}</span><span class="dock-chevron" aria-hidden="true"></span>
+  </button>
+  <div class="panel-sheet" id="{{ include.kind }}-panel" hidden>
+    {% if include.kind == 'profile' %}
+      <header class="sheet-heading"><span class="sheet-seal solid" aria-hidden="true">&#xf2c2;</span><h2>{{ ui.profile }}</h2></header>
+      <dl class="profile-facts">
+        <div><dt><i class="solid" aria-hidden="true">&#xf126;</i>{{ ui.advisors }}</dt>
+          <dd><a href="https://www.hkust-gz.edu.cn/people/lei-chen/">{{ ui.supervisor_lei }}</a><span class="fact-divider" aria-hidden="true"> · </span><a href="https://facultyprofiles.hkust-gz.edu.cn/faculty-personal-page/ZHANG-Yongqi/yongqizhang">{{ ui.supervisor_zhang }}</a></dd>
+        </div>
+        <div><dt><i class="solid" aria-hidden="true">&#xf19d;</i>{{ ui.credential }}</dt><dd>{{ ui.undergraduate }}</dd></div>
+      </dl>
+      <ul class="profile-traits" aria-label="{{ ui.interests }}">{% for interest in ui.interest_labels %}<li>{{ interest }}</li>{% endfor %}</ul>
+      <div class="profile-foot"><details class="profile-biography"><summary>{{ ui.profile_more }}</summary>
+        <div class="panel-bio">{{ about.content | markdownify }}</div>
+      </details><a class="panel-cv" href="#cv">{{ ui.full_cv }} <span aria-hidden="true">→</span></a></div>
+    {% else %}
+      <header class="sheet-heading"><span class="sheet-seal solid" aria-hidden="true">&#xf1ea;</span><h2>{{ ui.news }}</h2></header>
+      <ol class="news-list">{% for item in site.data.news limit: 4 %}{% include news-item.html item=item zh=zh %}{% endfor %}</ol>
+      {% if site.data.news.size > 4 %}
+        <details class="earlier-news"><summary>{{ ui.earlier }}</summary>
+          <ol class="news-list">{% for item in site.data.news offset: 4 %}{% include news-item.html item=item zh=zh %}{% endfor %}</ol>
+        </details>
+      {% endif %}
+    {% endif %}
+  </div>
+</aside>

@@ -12,6 +12,7 @@ doi: '10.1109/ICDE65706.2026.00056'
 codeurl: 'https://github.com/hehepig4/maidlog'
 dblpurl: 'https://dblp.org/rec/conf/icde/WuWZZLC26.html'
 ccf_rank: A
+cv_reference: "ICDE 2026 · pp. 671–684"
 short_venue: "ICDE 2026"
 issue_line: "pp. 671–684"
 byline: "**Zuohan Wu**, Jiachuan Wang, Libin Zheng, Yongqi Zhang, Shuangyin Li, Lei Chen"

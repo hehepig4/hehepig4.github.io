@@ -1,0 +1,30 @@
+{% assign parts = include.paper.content | split: '<h2 id="' %}
+{% for section in parts offset:1 %}
+  {% assign anchor = section | split: '"' | first %}
+  {% assign label = include.ui.sections[anchor] | default: anchor %}
+  {% assign fragment = section | split: '</h2>' | last %}
+  {% assign translated = site.data.night_room_papers_zh[include.item.key][anchor] %}
+  {% for related in site.data.workbench %}
+    {% if related.paper %}
+      {% capture old_href %}href="{{ related.paper }}"{% endcapture %}
+      {% capture quest_href %}href="#papers/{{ related.key }}"{% endcapture %}
+      {% assign fragment = fragment | replace: old_href, quest_href %}
+    {% endif %}
+  {% endfor %}
+  {% if anchor == 'bibtex' or anchor == 'publication-details' %}
+    <details class="quest-file" id="{{ include.item.key }}-{{ anchor }}" data-section="{{ anchor }}">
+      <summary>{{ label }}</summary>
+      <div class="chapter-copy" lang="en">{{ fragment }}</div>
+    </details>
+  {% else %}
+    <section class="quest-section" id="{{ include.item.key }}-{{ anchor }}" data-section="{{ anchor }}">
+      <h4>{{ label }}</h4>
+      {% if include.zh and translated %}
+        <div class="chapter-copy" lang="zh-CN">{{ translated | markdownify }}</div>
+        <details class="original-copy"><summary>英文原文</summary><div class="chapter-copy" lang="en">{{ fragment }}</div></details>
+      {% else %}
+        <div class="chapter-copy" lang="en">{{ fragment }}</div>
+      {% endif %}
+    </section>
+  {% endif %}
+{% endfor %}

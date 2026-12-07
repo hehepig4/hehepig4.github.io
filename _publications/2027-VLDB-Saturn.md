@@ -16,6 +16,7 @@ assigned_doi: '10.14778/3860016.3860042'
 codeurl: 'https://github.com/hehepig4/saturn'
 ccf_rank: A
 ccf_venue: VLDB conference
+cv_reference: "PVLDB 2026 · 20(3), pp. 811–825 · VLDB 2027"
 short_venue: "PVLDB · VLDB 2027"
 issue_line: "20(3), 811–825 · Nov 2026"
 byline: "**Zuohan Wu**, Jiachuan Wang, Jiake Ge, Xujia Li<sup>&#42;</sup>, Libin Zheng, Yongqi Zhang, Shuangyin Li, Lei Chen"

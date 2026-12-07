@@ -1,0 +1,15 @@
+{% if include.print_label %}
+<div class="cv-toolbar"><button class="cv-print" type="button" lang="{{ page.lang }}"><i class="solid" aria-hidden="true">&#xf02f;</i> {{ include.print_label }}</button></div>
+{% endif %}
+<article class="vita-sheet" lang="en">
+  <header class="vita-header">
+    <div>
+      <p class="vita-label">Curriculum vitae</p>
+      <h1>{{ site.author.name }} <span lang="zh-CN">吴左晗</span></h1>
+      <p>PhD candidate in Data Science and Analytics<br>The Hong Kong University of Science and Technology (Guangzhou)</p>
+      <address class="vita-contact"><span>{{ site.author.email | escape }}</span><span>{{ site.author.phone | escape }}</span></address>
+    </div>
+    <img src="{{ site.author.avatar | prepend: '/images/' | relative_url }}" alt="Zuohan Wu" width="82" height="98">
+  </header>
+  <div class="vita-copy">{{ include.body }}</div>
+</article>

@@ -1,0 +1,47 @@
+/* Academicons 1.8.0 by James Walsh and Font Awesome Free by Fonticons, Inc. Icon fonts licensed under SIL OFL 1.1. */
+@font-face{font-family:Work;src:url('../../assets/fonts/workbench-latin.woff2')}@font-face{font-family:DM;src:url('../../assets/fonts/dm-sans-latin.woff2')}@font-face{font-family:Lab;src:url('../../assets/fonts/lab-han-sans.woff2');font-display:swap}@font-face{font-family:Solid;src:url('../../assets/fonts/fa-solid-900.woff2')}@font-face{font-family:Brands;src:url('../../assets/fonts/fa-brands-400.woff2')}@font-face{font-family:Academic;src:url('../../assets/fonts/academicons.woff')}
+:root{color-scheme:dark;--bg:#201d30;--ink:#f7eada;--muted:#d5cbd3;--gold:#f6c885;--mint:#afdcd1;--line:#a59abb60;--sans:DM,Lab,"PingFang SC","Microsoft YaHei",sans-serif;--display:Work,Lab,"PingFang SC",sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-width:290px;background:var(--bg) url('media/study-room.webp') center/cover fixed no-repeat;font:16px/1.5 var(--sans);color:var(--ink)}
+a,button{font:inherit;color:inherit}
+button{cursor:pointer}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.solid,.tasks i{font-family:Solid;font-style:normal}.brand{font-family:Brands}.academic-icon{font-family:Academic}
+.avatar{display:grid;place-items:center;background:none;border:0;padding:0}.avatar img{width:clamp(53px,7.3vh,84px);height:auto;image-rendering:pixelated;filter:drop-shadow(0 2px 1px #271b30)}
+.avatar:hover img,.avatar:focus-visible img{transform:translateY(-2px)}
+.socials{display:flex;align-items:center}.socials a{position:relative;display:grid;place-items:center;text-decoration:none;width:27px;height:27px;border-radius:3px;color:#f0dde1;font-size:15px}.socials a:hover,.socials a:focus-visible{color:var(--gold);background:#312939}
+.intro h1,.intro p{margin:0}.intro h1{display:flex;align-items:baseline;gap:12px;font-size:clamp(24px,2.4vw,43px);line-height:1.25;letter-spacing:.04em}.intro h1 span{font:clamp(16px,1.3vw,23px)/1 var(--display);color:#e5caba;letter-spacing:0}.intro p{font-size:clamp(12px,1.06vw,17px);line-height:1.55;color:#ebdfe7}
+.tasks{display:flex;align-items:center;gap:clamp(4px,1.2vw,23px);align-self:center;white-space:nowrap}
+.tasks{position:relative;padding:0 6px 3px;background:linear-gradient(180deg,transparent,#241c3359);border-bottom:1px solid #af917662}
+.tasks:before,.tasks:after{content:"";position:absolute;bottom:-1px;width:2px;height:3px;background:#a68b72}.tasks:before{left:0}.tasks:after{right:0}
+.tasks a{display:flex;gap:.4em;align-items:center;justify-content:center;text-decoration:none;position:relative;min-height:38px;padding:3px 5px;color:#f3e5dc;font-weight:650;letter-spacing:.025em}
+.tasks a:is(:hover,:focus-visible,[aria-current=page]){color:var(--gold)}.tasks a[aria-current]:after{content:"";position:absolute;bottom:0;left:16%;right:16%;height:2px;background:var(--gold);box-shadow:0 0 8px #e2a56578}.tasks i{font-size:.78em}.tasks .language{font:13px/1 var(--display);opacity:.8}
+body[data-view=home]{overflow:hidden}
+.scene-base{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#weather{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* Ambient light follows the painted desk lamp and its reflection on the table. */
+.lamp-light,.lamp-reflection{position:absolute;pointer-events:none;mix-blend-mode:screen;animation:lamplight 6.8s ease-in-out infinite}
+.lamp-light{left:6%;top:40%;width:29%;height:41%;background:radial-gradient(ellipse at 45% 30%,#ffbb5d29,transparent 67%)}
+.lamp-reflection{left:12%;top:75%;width:25%;height:23%;background:radial-gradient(ellipse,#ffc26324,transparent 65%)}
+@keyframes lamplight{0%,100%{opacity:.36}40%{opacity:.8}67%{opacity:.52}}
+dialog{font-family:var(--sans);color:var(--ink);border:0;padding:27px 34px;margin:0;max-height:min(76svh,640px);overflow:auto;box-shadow:0 16px 52px #0e101669}
+dialog::backdrop{background:#17122230}
+.close{position:absolute;right:8px;top:6px;background:transparent;border:0;color:inherit;width:40px;height:40px;line-height:1;font-size:25px}
+#slip{inset:auto clamp(16px,5vw,95px) clamp(22px,6vh,80px) auto;width:min(490px,49vw);padding:30px 37px 26px;color:#362d30;background:repeating-linear-gradient(0deg,transparent 0 5px,#7d5a4620 5.5px,transparent 6px),linear-gradient(114deg,#e5cd9f,#f5e5c5 48%,#e0cda9);border-left:8px dotted #8b754f;box-shadow:3px 12px 22px #100d209c;transform:rotate(-.45deg);border-radius:2px}
+#slip[data-key=maidlog]{inset:auto auto clamp(25px,5vh,65px) clamp(18px,5vw,90px);color:#e0e8db;background:linear-gradient(95deg,#2e3141f7,#31384bf5),var(--bg);border-left:3px solid #a0d5bf;transform:none}
+#slip h2{font:clamp(25px,3vw,41px)/1.04 var(--display);margin:0 0 .22em}
+.imprint{font:14px/1.6 var(--sans);letter-spacing:.02em;margin:0;color:inherit}
+.action-links{display:flex;flex-wrap:wrap;gap:6px 19px}.action-links a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px;font-weight:650}.action-links a:is(:hover,:focus-visible){color:#835120}#slip[data-key=maidlog] .action-links a:hover,.paper-record .action-links a:hover{color:var(--gold)}
+.station{min-height:100svh;padding:clamp(164px,23vh,215px) clamp(20px,6vw,120px) 65px;background:linear-gradient(106deg,#201c2ad9,#282433bb 54%,#27253891)}
+.station h2{margin:0 0 18px;line-height:1.2;font-size:clamp(25px,3.0vw,43px);font-weight:650}
+.equipment{display:grid;grid-template-columns:minmax(235px,320px) minmax(0,1fr);max-width:1150px;margin:0 auto;gap:clamp(26px,5vw,85px)}
+.paper-record{align-self:start;background:linear-gradient(110deg,#272432f3,#302735e8);padding:clamp(23px,3.7vw,63px);box-shadow:0 12px 30px #110f2338;border-top:1px solid #b49681}
+.paper-record .imprint{color:var(--gold)}.paper-record h3{font-size:clamp(24px,2.7vw,42px);letter-spacing:-.025em;line-height:1.16;margin:.45em 0}
+.paper-record .byline{font-size:15px;color:var(--muted);line-height:1.6}.paper-record p{margin:1em 0}.paper-record .action-links{color:var(--mint)}
+#cv{background:linear-gradient(115deg,#1c1929e0,#302b3ba3);padding-bottom:70px}.vita-sheet{max-width:860px;margin:auto;color:#302e32;font:15px/1.46 var(--sans);padding:clamp(20px,4.2vw,60px);box-shadow:0 9px 38px #16132768;background-color:#f5f2e9;background-image:repeating-linear-gradient(112deg,#7a725405 0 1px,transparent 1px 5px),repeating-linear-gradient(6deg,transparent 0 3px,#9b8d7106 4px,transparent 5px),radial-gradient(ellipse at 90% 3%,#cedbd943,transparent 38%)}
+.vita-header{display:flex;justify-content:space-between;gap:15px;align-items:flex-start;border-bottom:1px solid #a4a19a;padding-bottom:9px}.vita-header img{object-fit:cover}.vita-header h1,.vita-header p,.vita-copy p{margin:3px 0}.vita-label{font-size:13px;text-transform:uppercase;letter-spacing:.075em}.vita-sheet .vita-copy h2{font-size:21px;margin:20px 0 5px}.vita-copy h3{font-size:16px;margin:.6em 0 .25em}.vita-copy ul{padding-left:20px;margin:.3em 0}.vita-copy li{margin:.20em 0}
+
+
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@media(max-width:650px){.vita-sheet{font-size:13px;padding:18px}.vita-header img{width:54px;height:65px}.vita-header h1{font-size:23px}}

@@ -1,0 +1,94 @@
+{% assign ui = include.ui %}
+{% assign courses = site.teaching | sort: 'date' | reverse %}
+{% assign experience = site.data.academic_activities %}
+{% assign atlas = site.data.experience_atlas %}
+{% assign author = experience.internship[page.lang] %}
+{% assign meetings = experience.service | where: 'key', 'conferences' | first %}
+{% assign reviews = experience.service | where: 'key', 'reviewing' | first %}
+<h2 id="experience-heading" class="atlas-heading">{{ ui.experience }}</h2>
+<div class="night-sky">
+  <nav class="sky-map" data-name="{{ ui.experience }}" aria-labelledby="experience-heading">
+    <svg class="sky-routes" aria-hidden="true" focusable="false"><g class="sky-orbits"></g><g class="sky-filaments"></g></svg>
+    <div class="sky-overview">
+      <span class="sky-origin" aria-hidden="true" data-locus="origin" style="--x:{{ atlas.origin.at[0] }}%;--y:{{ atlas.origin.at[1] }}%;--px:{{ atlas.origin.portrait[0] }}%;--py:{{ atlas.origin.portrait[1] }}%"><span class="astrolabe-art"></span></span>
+      {% for branch in atlas.branches %}
+        {% assign branch_title = ui[branch.name] %}
+        <div class="sky-family" data-trail="{{ branch.key }}" role="group" aria-label="{{ branch_title }}">
+          {% include night-room-node.html key=branch.route point=branch kind="sky-major" label=branch_title emblem=branch.key branch=branch.key %}
+          {% for node in branch.nodes %}
+            {% assign art = nil %}{% assign icon = nil %}{% assign caption = nil %}
+            {% case branch.key %}
+              {% when 'teaching' %}{% assign course = courses | where: 'slug_id', node.key | first %}{% assign caption = course.title | split: ' — ' | first %}{% assign art = node.key %}
+              {% when 'work' %}{% assign caption = experience.internship.employer %}{% assign art = node.key %}
+              {% when 'partners' %}{% assign person = experience.collaborators | where: 'key', node.key | first %}{% assign caption = person[page.lang] %}
+              {% when 'honors' %}{% assign prize = experience.awards | where: 'key', node.key | first %}{% assign local = prize[page.lang] %}{% assign caption = local.short %}{% assign icon = prize.icon %}
+              {% when 'service' %}{% assign activity = experience.service | where: 'key', node.key | first %}{% assign caption = activity[page.lang] %}{% assign art = node.key %}
+            {% endcase %}
+            {% capture node_key %}{% if branch.key == 'partners' %}collaboration/{% elsif branch.key == 'honors' %}awards/{% endif %}{{ node.key }}{% endcapture %}
+            {% include night-room-node.html key=node_key point=node kind="sky-minor" label=caption icon=icon art=art branch=branch.key %}
+          {% endfor %}
+        </div>
+      {% endfor %}
+    </div>
+    <div class="meeting-sky" data-trail="service" role="group" aria-label="{{ meetings[page.lang] }}" hidden>
+      <button class="sky-return" data-back type="button" data-locus="meeting-origin"><span class="sky-gem"><span class="branch-art" data-emblem="journeys" aria-hidden="true"></span></span><span class="sky-label">← {{ ui.sky_back }}</span></button>
+      {% for pair in atlas.conference_years %}{% assign point = pair[1] %}
+        <span class="sky-year" data-year-joint="{{ pair[0] }}" aria-hidden="true" style="--x:{{ point.at[0] }}%;--y:{{ point.at[1] }}%;--px:{{ point.portrait[0] }}%;--py:{{ point.portrait[1] }}%"><i></i><b>{{ pair[0] }}</b></span>
+      {% endfor %}
+      {% for role in meetings.records %}{% for meeting in role.entries %}
+        {% assign slug = meeting | slugify %}{% assign place = atlas.conference_stops[slug] %}{% assign year = meeting | split:' ' | last %}{% if role.en == 'Conference Volunteer' %}{% assign note = ui.volunteer_short %}{% else %}{% assign note = ui.attendance_short %}{% endif %}{% capture key %}conferences/{{ meeting | slugify }}{% endcapture %}
+        {% include night-room-node.html key=key point=place kind="sky-event" label=meeting note=note year=year branch="service" %}
+      {% endfor %}{% endfor %}
+    </div>
+  </nav>
+</div>
+
+<dialog id="sky-dialog" aria-labelledby="sky-title">
+  <div class="sky-log">
+    <div class="sky-log-tools">{% include night-room-language.html ui=ui %}<button type="button" class="sky-close" aria-label="{{ ui.close }}">×</button></div>
+    <div id="experience-reading"></div>
+  </div>
+</dialog>
+<div class="skill-sources" hidden>
+  {% for course in courses %}{% assign parts = course.title | split: ' — ' %}
+    <article data-skill="{{ course.slug_id }}" data-trail="teaching" data-legacy-term="{{ forloop.index0 }}" data-art="{{ course.slug_id }}">
+      <p class="imprint">{{ course.term }} · {{ course.venue }}</p><h3>{{ parts[0] }}</h3><h4 lang="en">{{ parts[1] }}</h4>
+      <p>{% if include.zh %}负责每周实验课。{% else %}{{ course.excerpt }}{% endif %}</p><div class="action-links"><a href="{{ course.course_url }}">{{ ui.course_info }}</a></div>
+    </article>
+  {% endfor %}
+  <article data-skill="internship" data-trail="work" data-art="internship">
+    <p class="imprint">{{ experience.internship.period }} · {{ ui.internship }}</p><h3>{{ author.title }}</h3><h4>{{ author.institute }}</h4><p>{{ author.summary }}</p>
+    <div class="action-links"><a href="#cv/internship">{{ ui.full_cv }}</a></div>
+  </article>
+  <article data-skill="reviewing" data-trail="service" data-art="reviewing">
+    <p class="imprint">{{ ui.service }}</p><h3>{{ reviews[page.lang] }}</h3>
+    <dl class="service-facts">{% for role in reviews.records %}<div><dt>{{ role[page.lang] }}</dt><dd>{{ role.entries | join:' · ' | escape }}</dd></div>{% endfor %}</dl>
+  </article>
+  <article data-skill="conferences" data-trail="service" data-art="conferences">
+    <p class="imprint">{{ ui.service }}</p><h3>{{ meetings[page.lang] }}</h3>
+    <dl class="service-facts">{% for role in meetings.records %}<div><dt>{{ role[page.lang] }}</dt><dd>{{ role.entries | join:' · ' | escape }}</dd></div>{% endfor %}</dl>
+  </article>
+  {% for role in meetings.records %}{% for meeting in role.entries %}
+    <article data-skill="conferences/{{ meeting | slugify }}" data-trail="service" data-art="conferences"><p class="imprint">{{ meetings[page.lang] }}</p><h3>{{ meeting }}</h3><p>{{ role[page.lang] }}</p></article>
+  {% endfor %}{% endfor %}
+  <article data-skill="awards" data-trail="honors" data-art="awards">
+    <h3>{{ ui.honors }}</h3>
+    <ul class="award-list">{% for prize in experience.awards %}{% assign local = prize[page.lang] %}
+      <li><i class="solid" aria-hidden="true">{{ prize.icon }}</i><div><strong>{{ local.title | escape }}</strong><span class="award-date">{{ local.date | escape }}</span><p>{{ local.event | escape }}</p>{% if local.note %}<small>{{ local.note | escape }}</small>{% endif %}</div></li>
+    {% endfor %}</ul>
+  </article>
+  {% for prize in experience.awards %}{% assign local = prize[page.lang] %}
+    <article data-skill="awards/{{ prize.key }}" data-trail="honors" data-art="awards"><p class="imprint">{{ ui.awards }} · {{ local.date | escape }}</p><h3>{{ local.title | escape }}</h3><h4>{{ local.event | escape }}</h4>{% if local.note %}<p>{{ local.note | escape }}</p>{% endif %}</article>
+  {% endfor %}
+  <article data-skill="collaboration" data-trail="partners" data-art="collaboration">
+    <h3>{{ ui.collaboration }}</h3><ul class="people-list">{% for person in experience.collaborators %}<li><strong>{{ person[page.lang] }}</strong> <span class="person-links">{% for link in person.links %}<a href="{{ link.url | escape }}">{{ link[page.lang] }} ↗</a>{% endfor %}</span></li>{% endfor %}</ul>
+  </article>
+  {% for person in experience.collaborators %}
+    <article data-skill="collaboration/{{ person.key }}" data-trail="partners" data-art="collaboration"><p class="imprint">{{ ui.collaboration }}</p><h3>{{ person[page.lang] }}</h3><h4>{{ person.institution[page.lang] }}</h4><p>{{ person.relation[page.lang] }}</p>
+      <div class="action-links">{% for link in person.links %}<a href="{{ link.url | escape }}">{{ link[page.lang] }} ↗</a>{% endfor %}</div>
+    </article>
+  {% endfor %}
+  <article data-skill="work" data-trail="work" data-art="internship"><h3>{{ ui.internship }}</h3><ul class="atlas-list"><li><a href="#experience/internship">{{ experience.internship.employer }} · {{ author.title }} →</a><small>{{ experience.internship.period }}</small></li></ul></article>
+  <article data-skill="teaching" data-trail="teaching" data-art="dsaa6100"><h3>{{ ui.teaching_branch }}</h3><ul class="atlas-list">{% for course in courses %}<li><a href="#experience/{{ course.slug_id }}">{{ course.title | escape }}</a><small>{{ course.term }}</small></li>{% endfor %}</ul></article>
+  <article data-skill="service" data-trail="service" data-art="reviewing"><h3>{{ ui.service }}</h3><ul class="atlas-list">{% for group in experience.service %}<li><a href="#experience/{{ group.key }}">{{ group[page.lang] }} →</a></li>{% endfor %}</ul></article>
+</div>

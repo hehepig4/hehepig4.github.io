@@ -1,0 +1,3 @@
+<ul>{% for group in site.data.academic_activities.service %}{% for record in group.records %}
+  <li><strong>{{ record.en }}</strong>: {{ record.entries | join: ', ' | escape }}</li>
+{% endfor %}{% endfor %}</ul>

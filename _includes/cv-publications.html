@@ -1,0 +1,25 @@
+{% assign groups = 'conference,journal,preprint,patent' | split: ',' %}
+{% assign headings = 'Conference Papers,Journal Papers,Preprints,Patents' | split: ',' %}
+{% assign sorted_papers = site.publications | sort: 'date' | reverse %}
+{% for group in groups %}
+<h3 id="{{ headings[forloop.index0] | slugify }}">{{ headings[forloop.index0] }}</h3>
+<ul class="cv-pubs">
+  {% for paper in sorted_papers %}
+    {% assign work = site.data.workbench | where: 'paper', paper.url | first %}
+    {% if work.category == group %}
+    <li>
+      <strong class="cv-paper-title">{{ paper.title | escape }}</strong>
+      <span class="cv-authors">{{ paper.byline | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span>
+      <span class="cv-citation">{{ paper.cv_reference | escape }}</span>
+      {% if paper.author_note %}<small class="cv-author-note">{{ paper.author_note }}</small>{% endif %}
+    </li>
+    {% endif %}
+  {% endfor %}
+  {% if group == 'patent' %}
+    {% assign patents = site.data.workbench | where: 'category', 'patent' %}
+    {% for item in patents %}
+    <li><strong class="cv-paper-title">{{ item.title | escape }}</strong><span class="cv-authors">{{ item.byline | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span><span class="cv-citation">{{ item.venue | escape }}</span></li>
+    {% endfor %}
+  {% endif %}
+</ul>
+{% endfor %}

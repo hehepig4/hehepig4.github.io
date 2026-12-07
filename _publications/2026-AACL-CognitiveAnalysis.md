@@ -2,8 +2,6 @@
 title: "Superficial Reflection or Genuine Thought? A Fine-Grained Cognitive Analysis of Large Reasoning Models"
 collection: publications
 permalink: /publication/2026-AACL-CognitiveAnalysis
-redirect_from:
-  - /publication/2025-arXiv-ProbingPsyche
 excerpt: 'A fine-grained taxonomy and the CAPO annotation framework reveal how large reasoning models organise information, reflect, and self-correct, with validation across model generations and reasoning domains.'
 # Website entry date; the proceedings publication month is recorded separately.
 date: 2026-09-07
@@ -17,6 +15,7 @@ anthologyurl: 'https://aclanthology.org/2026.findings-aacl.229/'
 arxivurl: 'https://arxiv.org/abs/2512.00729'
 arxiv_label: 'Earlier arXiv version'
 codeurl: 'https://github.com/hehepig4/psyche'
+cv_reference: "Findings of IJCNLP-AACL 2026 · pp. 4530–4548"
 short_venue: "Findings of IJCNLP-AACL 2026"
 issue_line: "pp. 4530–4548 · Nov 2026"
 byline: "Yuxiang Chen<sup>&#42;</sup>, **Zuohan Wu**<sup>&#42;</sup>, Ziwei Wang, Xiangning Yu, Xujia Li<sup>&#8224;</sup>, Linyi Yang, Mengyue Yang, Jun Wang, Lei Chen"

@@ -1,0 +1,117 @@
+/* These are nine-slice pixel borders. Only the long straight runs stretch. */
+:root {
+  --brass-border:url('media/frame-brass.svg') 11 / 11px stretch;
+  --paper-border:url('media/frame-paper.svg') 11 / 11px stretch;
+  --frame-cut:polygon(0 6px,2px 6px,2px 4px,4px 4px,4px 2px,6px 2px,6px 0,
+    calc(100% - 6px) 0,calc(100% - 6px) 2px,calc(100% - 4px) 2px,calc(100% - 4px) 4px,calc(100% - 2px) 4px,calc(100% - 2px) 6px,100% 6px,
+    100% calc(100% - 6px),calc(100% - 2px) calc(100% - 6px),calc(100% - 2px) calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) calc(100% - 2px),calc(100% - 6px) calc(100% - 2px),calc(100% - 6px) 100%,
+    6px 100%,6px calc(100% - 2px),4px calc(100% - 2px),4px calc(100% - 4px),2px calc(100% - 4px),2px calc(100% - 6px),0 calc(100% - 6px));
+}
+@media screen {
+  .board-shell::before,.panel-sheet,.quest-index,.paper-record,dialog#slip,dialog#slip[data-key],#sky-dialog {
+    border:5px solid transparent;border-image:var(--brass-border);border-radius:0;clip-path:var(--frame-cut);
+  }
+  dialog#slip,dialog#slip[data-key] {border-image:var(--paper-border)}
+  .board-shell {filter:drop-shadow(0 2px 0 #15142288)}
+  .panel-sheet {background-color:var(--paper);box-shadow:inset 0 0 12px #201c2b}
+  .board-shell::before {box-shadow:inset 0 0 0 5px #2b2734}
+  .board-shell::after {content:"";position:absolute;z-index:0;inset:0;pointer-events:none;
+    background:linear-gradient(#e2bd85,#e2bd85) 13px 7px / 4px 2px no-repeat,
+      linear-gradient(#97785c,#97785c) 11px 9px / 2px 4px no-repeat,
+      linear-gradient(#b59878,#b59878) calc(100% - 13px) calc(100% - 7px) / 4px 2px no-repeat}
+  #sky-dialog .sky-log {padding-top:2px}
+}
+/* A two-position language key, with a real alternate-language link in every context. */
+.locale-switch {
+  --track:#191727;--off:#c8c0ce;--latch:#c0dfc8;--latch-shade:#7fa9a5;
+  position:relative;isolation:isolate;display:inline-grid;grid-template-columns:1fr 1fr;align-items:center;
+  width:68px;max-width:100%;height:27px;flex:none;padding:3px;vertical-align:middle;
+  color:var(--off);background:var(--track);border:1px solid #877a83;
+  box-shadow:inset 1px 2px 0 #0f1020,1px 1px 0 #13111f,-1px -1px 0 #514653;
+}
+.locale-switch::before {content:"";position:absolute;z-index:-1;inset:3px 50% 3px 3px;
+  background:linear-gradient(var(--latch) 0 68%,var(--latch-shade) 68%);box-shadow:inset 1px 1px 0 #e0ebcb,1px 1px 0 #0f1a29;
+  clip-path:polygon(0 2px,2px 2px,2px 0,100% 0,100% calc(100% - 2px),calc(100% - 2px) calc(100% - 2px),calc(100% - 2px) 100%,0 100%);
+}
+.locale-switch[data-current="zh-CN"]::before {inset:3px 3px 3px 50%}
+.locale-option,.tasks .locale-option,.dialog-tools .locale-option,.sky-log-tools .locale-option {
+  position:static;display:grid;place-items:center;min-height:0;width:100%;height:100%;padding:0;margin:0;
+  font:650 11px/1 var(--sans);text-align:center;letter-spacing:.025em;text-decoration:none;color:var(--off);opacity:1;
+}
+.locale-option.selected,.tasks .locale-option.selected {color:#263439;text-shadow:0 1px #ecf0c954}
+.locale-switch .language::after {content:"";position:absolute;inset:-2px;z-index:1}
+.locale-switch:has(.language:is(:hover,:focus-visible)) {border-color:#e5cda3}
+.locale-option.language:hover,.tasks .locale-option.language:hover {color:#f8d69b}
+.locale-switch:has(.language:focus-visible) {outline:2px solid var(--gold);outline-offset:3px}
+.locale-option.language:focus-visible {outline:0}
+.dialog-tools .locale-switch {--track:#45383b;--off:#f1dfc9}
+#slip .dialog-tools {right:10px;top:8px}
+.nav-zone .tasks {padding-block-end:5px}
+.tasks a[data-view][aria-current]::after {height:3px;bottom:0;left:20%;right:20%;box-shadow:0 1px #8b613b}
+@media(min-width:821px) and (max-width:1100px) {
+  .nav-zone .tasks a[data-view] {padding-inline:3px;font-size:13px}
+  .nav-zone .tasks i {display:none}
+}
+@media(max-width:700px) {.locale-switch {width:57px;height:24px}.locale-option,.tasks .locale-option {font-size:10.5px}}
+@media(max-width:365px) {.nav-zone .tasks a[data-view] {font-size:11.5px;padding-inline:2px}.locale-switch {width:49px}}
+/* The ribbon reads continuously from left to right, independently of discovery order. */
+.field-progress {
+  --logged:0%;grid-area:2 / 2;justify-self:end;align-self:center;display:grid;grid-template-columns:auto 1fr;align-items:center;
+  gap:6px;min-width:0;width:clamp(143px,12vw,174px);padding:0 3px 0 0;color:#ecd6ad;
+}
+.journal-icon {display:block;width:32px;height:34px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(1px 2px 0 #191625)}
+.journal-page {min-width:0}
+.journal-line {display:flex;align-items:baseline;justify-content:space-between;gap:6px;line-height:1}
+.journal-label {font:600 clamp(11px,.83vw,14px)/1.15 var(--sans);color:#d5d5c6}
+.journal-total {display:inline-flex;align-items:baseline;gap:3px;white-space:nowrap;font:600 12px/1 var(--sans);font-variant-numeric:tabular-nums;color:#c5b2a5}
+.journal-total b {color:#fae7ba;font-size:15px}
+.journal-total>span {color:#94879a}
+.journal-track {position:relative;height:8px;margin:5px 1px 0 0;
+  background:linear-gradient(#786e78,#786e78) left center / 100% 1px no-repeat,
+    repeating-linear-gradient(90deg,#887c88 0 1px,transparent 1px 25%) left center / 100% 5px no-repeat}
+.journal-track::before {content:"";position:absolute;left:0;top:3px;width:3px;height:3px;background:#b79c77;box-shadow:0 0 0 1px #252032}
+.journal-ink {position:absolute;left:0;top:3px;width:var(--logged);height:3px;background:#d8ad72;box-shadow:inset 0 1px #f5d599}
+.journal-animated .journal-ink {transition:width .45s cubic-bezier(.17,.72,.23,1)}
+.journal-ink::after {content:"";position:absolute;right:-4px;top:-2px;width:7px;height:7px;background:#ffe4a3;clip-path:polygon(43% 0,64% 0,64% 27%,74% 27%,74% 41%,100% 41%,100% 60%,74% 60%,74% 74%,61% 74%,61% 100%,41% 100%,41% 74%,27% 74%,27% 61%,0 61%,0 41%,27% 41%,27% 26%,43% 26%)}
+.field-progress[data-stage=empty] .journal-ink::after {display:none}
+.field-progress[data-stage=complete] .journal-track {filter:drop-shadow(0 0 2px #ebc57575)}
+@media (max-width:620px) {
+  .nav-zone .tasks {padding-block:4px 2px}
+  .field-progress {width:135px;gap:4px}.journal-icon {width:24px;height:26px}
+  .journal-label,.journal-total {font-size:10px}.journal-total b {font-size:12px}.journal-track {height:5px;margin-top:2px}.journal-ink,.journal-track::before {top:2px}
+}
+@media (max-height:470px) and (min-width:621px) {.journal-icon{width:26px;height:27px}}
+@media (prefers-reduced-motion:reduce) {.journal-animated .journal-ink{transition:none}}
+@media (forced-colors:active) {
+  .locale-switch,.locale-option.selected,.board-shell::before,.panel-sheet,.paper-record {border:1px solid CanvasText}
+  .locale-option.selected {text-decoration:underline}.journal-ink {background:Highlight}
+}
+
+/* A dedicated archive plate stays in frame while a long publication record scrolls. */
+body[data-view=papers] {background:#211d2b}
+#papers {position:relative;isolation:isolate;background:transparent;padding-top:calc(var(--board-height,112px) + 12px)}
+#papers::before {content:"";position:fixed;z-index:-1;inset:0;pointer-events:none;background:
+  linear-gradient(90deg,#18172524,transparent 30%,transparent 75%,#18152528),
+  linear-gradient(#1917270a,#19172713 52%,#130f201b),url('media/publication-archive.webp') center / cover no-repeat}
+#papers .archive-heading,#papers .equipment {max-width:1240px;margin-inline:auto}
+#papers .archive-heading {min-height:clamp(68px,11vh,118px);display:flex;align-items:center}
+#papers-heading {width:fit-content;color:#ffedcf;margin:0 0 8px!important;padding:5px 14px 8px 1px;
+  font:400 clamp(30px,3.1vw,50px)/1.12 var(--display);letter-spacing:-.025em;text-shadow:2px 2px 0 #282130,0 2px 10px #1d182c,0 0 16px #1c1426}
+#papers .equipment {position:relative;grid-template-columns:minmax(236px,.37fr) minmax(0,1fr);gap:clamp(18px,3.5vw,62px)}
+#papers .quest-index {position:relative;background:linear-gradient(100deg,#342b32f5,#282532f5);padding:2px}
+#papers .quest-group {border-color:#8764517a;background:linear-gradient(105deg,#3b2e33f2,#282431f4)}
+#papers .quest-group[open] summary {color:#edd4b2}
+#papers .quest-group:last-child {border-bottom:0}
+#papers .paper-record {background:linear-gradient(115deg,#292735f7,#292836f7 70%,#302939f8);box-shadow:inset 0 0 22px #241f32}
+#papers .record-resources {border-top:2px solid #97816d5c}
+#papers .resource-item,.cv-print {
+  border-radius:0;box-shadow:inset 1px 1px 0 #b49a752b,inset -2px -2px 0 #171a2582;
+}
+@media (max-width:700px) {
+  #papers {padding-top:calc(var(--board-height,132px) + 5px)}
+  #papers .archive-heading {min-height:62px}.archive-heading h2 {font-size:29px}
+  #papers .index-fold>summary {border:4px solid transparent;border-image:var(--brass-border);clip-path:var(--frame-cut);padding:7px 10px}
+  #papers .index-fold>summary:focus-visible {color:#ffe1aa;box-shadow:inset 0 0 0 2px var(--gold)}
+  #papers .quest-index {padding:3px;gap:3px}
+  #papers .paper-record {padding:15px 14px}
+}

@@ -1,0 +1,104 @@
+internship:
+  period: 2023–2024
+  employer: CVTE
+  en:
+    title: Research Intern
+    institute: Central Research Institute, CVTE (Vision Technology Co., Ltd.)
+    summary: I developed computer vision algorithms to recognize chemical structures in images. The approach aligned image features, molecular graphs, and SMILES strings.
+  zh-CN:
+    title: 研究实习
+    institute: 视源股份中央研究院（CVTE）
+    summary: 我开发了从图像中识别化学结构的算法，将图像特征、分子图和 SMILES 字符串对齐，构建端到端识别流程。
+service:
+  - key: reviewing
+    en: Peer review
+    zh-CN: 学术审稿
+    records:
+      - en: Conference Reviewer
+        zh-CN: 会议审稿
+        entries: [WWW 2027]
+      - en: Journal Reviewer
+        zh-CN: 期刊审稿
+        entries: [IEEE Transactions on Knowledge and Data Engineering (TKDE)]
+  - key: conferences
+    en: Conferences
+    zh-CN: 会议活动
+    records:
+      - en: Conference Volunteer
+        zh-CN: 会议志愿者
+        entries: [VLDB 2024]
+      - en: Conference Attendance
+        zh-CN: 会议参会
+        entries: [AACL-IJCNLP 2026, VLDB 2026, ICDE 2026, ICDE 2023, NDBC 2023]
+awards:
+  - key: cumcm
+    icon: '&#xf091;'
+    en:
+      short: CUMCM
+      title: National First Prize
+      event: China Undergraduate Mathematical Contest in Modeling (CUMCM)
+      date: Nov. 2021
+      note: Ranked top 0.65% among approximately 49,000 participating teams nationwide.
+    zh-CN:
+      short: 数学建模
+      title: 全国一等奖
+      event: 全国大学生数学建模竞赛（CUMCM）
+      date: 2021 年 11 月
+      note: 在全国约 49,000 支参赛队伍中位列前 0.65%。
+  - key: programming
+    icon: '&#xf5a2;'
+    en:
+      short: Programming
+      title: National Bronze Prize
+      event: China Undergraduate Algorithm Design and Programming Challenge
+      date: '2020'
+    zh-CN:
+      short: 算法竞赛
+      title: 全国铜奖
+      event: 中国大学生算法设计与编程挑战赛
+      date: 2020 年
+  - key: scholarship
+    icon: '&#xf19d;'
+    en:
+      short: Scholarship
+      title: Outstanding Student Scholarship
+      event: Sun Yat-sen University
+      date: 2020, 2021 & 2022
+      note: Awarded three times.
+    zh-CN:
+      short: 学生奖学金
+      title: 优秀学生奖学金
+      event: 中山大学
+      date: 2020、2021、2022 年
+      note: 共获三次。
+collaborators:
+  - key: libin
+    en: Libin Zheng
+    zh-CN: 郑立彬
+    institution: { en: Sun Yat-sen University, zh-CN: 中山大学 }
+    relation: { en: Undergraduate thesis advisor, zh-CN: 本科毕业论文导师 }
+    links:
+      - url: https://libinzheng.github.io/
+        en: Homepage
+        zh-CN: 个人主页
+  - key: yongqi
+    en: Yongqi Zhang
+    zh-CN: 张永琪
+    institution: { en: HKUST (Guangzhou), zh-CN: 香港科技大学（广州） }
+    relation: { en: PhD co-advisor, zh-CN: 博士联合导师 }
+    links:
+      - url: https://yzhangee.github.io/
+        en: Homepage
+        zh-CN: 个人主页
+  - key: lei
+    en: Lei Chen
+    zh-CN: 陈雷
+    institution: { en: HKUST (Guangzhou), zh-CN: 香港科技大学（广州） }
+    relation: { en: PhD advisor, zh-CN: 博士导师 }
+    links:
+      - url: https://www.hkust-gz.edu.cn/people/lei-chen/
+        en: Faculty profile
+        zh-CN: 学校主页
+      - url: https://personal.hkust-gz.edu.cn/Chenlei/index.html?v=d443ad4914fd
+        en: Personal website
+        zh-CN: 个人网站

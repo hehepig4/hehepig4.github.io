@@ -1,8 +1,9 @@
 ---
-layout: profile
+room_route: home
+layout: room-link
 permalink: /
 lang: en
-title: "About"
+title: "Zuohan Wu · Personal Page"
 excerpt: "Zuohan Wu is a PhD candidate at HKUST(GZ) studying machine learning for data engineering and analytics."
 redirect_from:
   - /about/

@@ -1,33 +1,65 @@
 - month: "2026-11"
+  work: graphr2
+  headline_en: GraphR² accepted at KDD 2027
+  headline_zh: GraphR² 获 KDD 2027 接收
   en: "[GraphR²](/publication/2027-KDD-GraphR2), our work on generalizable and compositional graph reasoning, was accepted to **KDD 2027** (Research Track)."
   zh: "我们关于泛化与组合图推理的论文 [GraphR²](/publication/2027-KDD-GraphR2) 获 **KDD 2027**（Research Track）接收。"
 - month: "2026-10"
+  work: saturn
+  headline_en: Saturn accepted at VLDB 2027
+  headline_zh: Saturn 获 VLDB 2027 接收
   en: "**VLDB 2027** accepted [Saturn](/publication/2027-VLDB-Saturn), our system for natural-language table discovery. It appears in the [November 2026 issue of PVLDB](https://www.vldb.org/pvldb/volumes/20/#issue-3). [PDF](https://www.vldb.org/pvldb/vol20/p811-li.pdf) · [Code](https://github.com/hehepig4/saturn)"
   zh: "我们的自然语言表格发现系统 [Saturn](/publication/2027-VLDB-Saturn) 获 **VLDB 2027** 接收，论文发表于 [PVLDB 2026 年 11 月刊](https://www.vldb.org/pvldb/volumes/20/#issue-3)。[论文 PDF](https://www.vldb.org/pvldb/vol20/p811-li.pdf) · [代码](https://github.com/hehepig4/saturn)"
 - month: "2026-09"
+  work: reflection
+  headline_en: Reasoning study accepted in Findings
+  headline_zh: 推理行为研究获 Findings 接收
   en: "Our study of how reasoning models reflect, [Superficial Reflection or Genuine Thought?](/publication/2026-AACL-CognitiveAnalysis), was accepted to **Findings of IJCNLP-AACL 2026**. [ACL Anthology](https://aclanthology.org/2026.findings-aacl.229/) · [PDF](https://aclanthology.org/2026.findings-aacl.229.pdf) · [Code](https://github.com/hehepig4/psyche)"
   zh: "我们分析推理模型反思过程的论文 [Superficial Reflection or Genuine Thought?](/publication/2026-AACL-CognitiveAnalysis) 获 **Findings of IJCNLP-AACL 2026** 接收。[ACL Anthology](https://aclanthology.org/2026.findings-aacl.229/) · [论文 PDF](https://aclanthology.org/2026.findings-aacl.229.pdf) · [代码](https://github.com/hehepig4/psyche)"
 - month: "2026-09"
+  work: rulemem
+  headline_en: RuleMem preprint released
+  headline_zh: RuleMem 预印本发布
   en: "[RuleMem](/publication/2026-arXiv-RuleMem), our preprint on long-term memory for conversational agents, is available on [arXiv](https://arxiv.org/abs/2609.03915)."
   zh: "关于对话智能体长期记忆的预印本 [RuleMem](/publication/2026-arXiv-RuleMem) 已在 [arXiv](https://arxiv.org/abs/2609.03915) 发布。"
 - month: "2026-01"
+  work: da-rag
+  headline_en: DA-RAG accepted at WWW 2026
+  headline_zh: DA-RAG 获 WWW 2026 接收
   en: "[DA-RAG](/publication/2026-WWW-DARAG), our paper on dynamic attributed community search for retrieval-augmented generation, was accepted to **WWW 2026**. [DOI](https://doi.org/10.1145/3774904.3792430)"
   zh: "我们将动态属性社区搜索用于检索增强生成的论文 [DA-RAG](/publication/2026-WWW-DARAG) 获 **WWW 2026** 接收。[DOI](https://doi.org/10.1145/3774904.3792430)"
 - month: "2025-12"
+  work: vplight
+  headline_en: VPLight published in TKDE
+  headline_zh: VPLight 发表于 TKDE
   en: "**IEEE TKDE** published [VPLight](/publication/2025-TKDE-VPLight), our work on traffic signal control with pedestrian dynamics."
   zh: "我们结合行人动态进行交通信号控制的论文 [VPLight](/publication/2025-TKDE-VPLight) 在 **IEEE TKDE** 发表。"
 - month: "2025-11"
+  work: reflection
+  headline_en: Reasoning study posted on arXiv
+  headline_zh: 推理行为研究预印本发布
   en: "Our preprint [Probing the ‘Psyche’ of Large Reasoning Models](https://arxiv.org/abs/2512.00729) is available on arXiv."
   zh: "预印本 [Probing the ‘Psyche’ of Large Reasoning Models](https://arxiv.org/abs/2512.00729) 已在 arXiv 发布。"
 - month: "2025-10"
+  work: maidlog
+  headline_en: MaidLog accepted at ICDE 2026
+  headline_zh: MaidLog 获 ICDE 2026 接收
   en: "[MaidLog](/publication/2026-ICDE-MaidLog), our paper on zero-shot log anomaly detection, was accepted to **ICDE 2026**. [DOI](https://doi.org/10.1109/ICDE65706.2026.00056)"
   zh: "我们关于零样本日志异常检测的论文 [MaidLog](/publication/2026-ICDE-MaidLog) 获 **ICDE 2026** 接收。[DOI](https://doi.org/10.1109/ICDE65706.2026.00056)"
 - month: "2025-06"
+  work: drlpg
+  headline_en: DRLPG published in TKDE
+  headline_zh: DRLPG 发表于 TKDE
   en: "**IEEE TKDE** published [DRLPG](/publication/2025-TKDE-DRLPG), our work on reinforcement learning for order pricing."
   zh: "我们用强化学习研究订单定价的论文 [DRLPG](/publication/2025-TKDE-DRLPG) 在 **IEEE TKDE** 发表。"
 - month: "2024-09"
+  headline_en: Doctoral studies at HKUST(GZ)
+  headline_zh: 在香港科技大学（广州）开始博士学习
   en: "I started my PhD at HKUST(GZ)."
   zh: "我开始在香港科技大学（广州）攻读博士学位。"
 - month: "2023-04"
+  work: hub
+  headline_en: Hub pricing presented at ICDE 2023
+  headline_zh: 在 ICDE 2023 报告枢纽定价研究
   en: "I presented our [work on hub-oriented mobility services](/publication/2023-Hub) at **ICDE 2023**."
   zh: "我在 **ICDE 2023** 介绍了我们关于[枢纽型出行服务](/publication/2023-Hub)的研究。"

@@ -1,0 +1,14 @@
+<defs>
+  {% assign tones = 'amber:#ffda96,cool:#c6eaff,green:#85ffcd,red:#ff937d' | split: ',' %}
+  {% for tone in tones %}{% assign values = tone | split: ':' %}
+    <radialGradient id="soft-{{ values[0] }}"><stop offset="0" stop-color="{{ values[1] }}"/><stop offset=".36" stop-color="{{ values[1] }}" stop-opacity=".83"/><stop offset="1" stop-color="{{ values[1] }}" stop-opacity="0"/></radialGradient>
+    <linearGradient id="foil-{{ values[0] }}"><stop stop-color="{{ values[1] }}" stop-opacity="0"/><stop offset=".36" stop-color="{{ values[1] }}" stop-opacity=".13"/><stop offset=".55" stop-color="{{ values[1] }}" stop-opacity=".94"/><stop offset=".68" stop-color="{{ values[1] }}" stop-opacity=".33"/><stop offset="1" stop-color="{{ values[1] }}" stop-opacity="0"/></linearGradient>
+  {% endfor %}
+  {% for obj in site.data.night_room_objects %}
+    <clipPath id="surface-{{ obj.key }}"><path d="{{ obj.surface }}"/></clipPath>
+  {% endfor %}
+  <image id="gilt-texture" href="{{ room }}media/gilt-mask.webp" width="219" height="231"/>
+  <mask id="manual-gilt" maskUnits="userSpaceOnUse" x="435" y="420" width="97" height="97" style="mask-type:alpha"><use href="#gilt-texture" x="435" y="420"/></mask>
+  <mask id="book-gilt" maskUnits="userSpaceOnUse" x="0" y="737" width="219" height="133" style="mask-type:alpha"><use href="#gilt-texture" x="0" y="639"/></mask>
+  <path id="sight-corners" fill="currentColor" d="M-19 -10h2v-3h5v2h-4v4h-3ZM19 10h-2v3h-5v-2h4V7h3Z"/>
+</defs>

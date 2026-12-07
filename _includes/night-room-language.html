@@ -1,0 +1,9 @@
+<span class="locale-switch" data-current="{{ page.lang }}">
+  {% if page.lang == 'zh-CN' %}
+    <a class="language locale-option" href="{{ include.ui.other_path | relative_url }}" hreflang="en" lang="en" aria-label="{{ include.ui.other_label }}">EN</a>
+    <span class="locale-option selected" lang="zh-CN" aria-current="true">中文</span>
+  {% else %}
+    <span class="locale-option selected" lang="en" aria-current="true">EN</span>
+    <a class="language locale-option" href="{{ include.ui.other_path | relative_url }}" hreflang="zh-CN" lang="zh-CN" aria-label="{{ include.ui.other_label }}">中文</a>
+  {% endif %}
+</span>

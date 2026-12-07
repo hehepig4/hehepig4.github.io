@@ -1,0 +1,6 @@
+{% comment %}The marker stays at the chart coordinate. Its label has a separate hit area below it.{% endcomment %}
+<button type="button" class="sky-node {{ include.kind }}" data-node="{{ include.key }}" data-locus="{{ include.key }}" data-trail="{{ include.branch }}" {% if include.year %}data-year="{{ include.year }}"{% endif %} aria-pressed="false" aria-controls="experience-reading"
+  style="--x:{{ include.point.at[0] }}%;--y:{{ include.point.at[1] }}%;--px:{{ include.point.portrait[0] }}%;--py:{{ include.point.portrait[1] }}%">
+  <span class="sky-gem" aria-hidden="true">{% if include.emblem %}<span class="branch-art" data-emblem="{{ include.emblem }}"></span>{% elsif include.art %}<span class="item-art" data-art="{{ include.art }}"></span>{% elsif include.icon %}<i class="solid">{{ include.icon }}</i>{% else %}<i class="sky-jewel"></i>{% endif %}</span>
+  <span class="sky-label">{{ include.label | escape }}{% if include.note %}<small>{{ include.note }}</small>{% endif %}</span>
+</button>

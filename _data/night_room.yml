@@ -1,0 +1,124 @@
+en:
+  sections: { overview: Overview, abstract: Abstract, key-contributions: Key contributions, publication-details: Publication record, presentation: Presentation, related-work: Related work, bibtex: BibTeX }
+  categories: { conference: Conference, journal: Journal, preprint: Preprint, patent: Patent }
+  lab: Big Data Institute
+  thrust: Data Science & Analytics
+  keywords: Research keywords
+  resources: Resources
+  proceedings: Proceedings
+  earlier_arxiv: Earlier arXiv
+  status: { application: Published application, published: Published, accepted: Accepted, preprint: Preprint }
+  collaboration: Collaboration
+  sky_back: All branches
+  attendance_short: Attendee
+  volunteer_short: Volunteer
+  service: Academic service
+  teaching_branch: Teaching
+  other_locale: zh-CN
+  other_name: 中文
+  other_label: Switch to Chinese
+  other_path: /studies/night-room/zh/
+  title: Zuohan Wu · Personal Page
+  name: Zuohan Wu
+  other_author: 吴左晗
+  role: PhD candidate at HKUST (Guangzhou)
+  navigation: Main navigation
+  home: Home
+  publications: Publications
+  experience: Experience
+  internship: Internship
+  camera: Explore the room with the arrow keys, WASD, the edge of the scene, or a swipe.
+  cv: CV
+  email: Email
+  room: The study
+  room_alt: A study in Guangzhou on a rainy night. A desk lamp lights a punch-card reader and an open notebook. A violet CRT glows by the window.
+  inventory: Publication index
+  entry_details: View entry
+  activity_details: View experience
+  paper_details: Paper details
+  code: Code
+  patent_venue: Chinese patent
+  patent_action: View patent
+  course_info: Course information
+  profile: Profile
+  awards: Awards
+  honors: Awards & honors
+  service_short: Service
+  credential: B.Eng. in Artificial Intelligence
+  undergraduate: Sun Yat-sen University · 2024
+  advisors: Advisors
+  supervisor_lei: Lei Chen
+  supervisor_zhang: Yongqi Zhang
+  interest_labels: [Language models, Data mining, Deep learning, Reinforcement learning]
+  profile_more: Full biography
+  progress: Field notes
+  print_cv: Print A4
+  progress_label: Room objects inspected
+  interests: Research interests
+  avatar: Open personal profile
+  news: News
+  earlier: Earlier news
+  full_cv: Full CV
+  close: Close
+zh-CN:
+  sections: { overview: 研究概述, abstract: 摘要, key-contributions: 主要贡献, publication-details: 出版记录, presentation: 会议报告, related-work: 相关研究, bibtex: BibTeX }
+  categories: { conference: 会议论文, journal: 期刊论文, preprint: 预印本, patent: 专利 }
+  lab: 大数据研究所
+  thrust: 数据科学与分析学域
+  keywords: 研究关键词
+  resources: 研究资料
+  proceedings: 论文集
+  earlier_arxiv: 早期 arXiv 版本
+  status: { application: 申请已公开, published: 已发表, accepted: 已接收, preprint: 预印本 }
+  collaboration: 学术合作
+  sky_back: 返回全图
+  attendance_short: 参会
+  volunteer_short: 志愿者
+  service: 学术服务
+  teaching_branch: 教学
+  other_locale: en
+  other_name: EN
+  other_label: 切换到英文
+  other_path: /studies/night-room/en/
+  title: 吴左晗 · 个人主页
+  name: 吴左晗
+  other_author: Zuohan Wu
+  role: 香港科技大学（广州）博士候选人
+  navigation: 主导航
+  home: 首页
+  publications: 发表
+  experience: 经历
+  internship: 实习
+  camera: 靠近场景边缘，使用方向键、WASD，或滑动探索房间。
+  cv: 简历
+  email: 邮箱
+  room: 书房
+  room_alt: 雨夜的广州书房。台灯照着桌上的读卡机和打开的笔记本，窗边的旧显示器泛着紫光。
+  inventory: 发表目录
+  entry_details: 查看词条
+  activity_details: 查看经历
+  paper_details: 论文详情
+  code: 代码
+  patent_venue: 中国专利
+  patent_action: 专利全文
+  course_info: 课程信息
+  profile: 简介
+  awards: 奖项
+  honors: 奖项与荣誉
+  service_short: 学术服务
+  credential: 人工智能 · 工学学士
+  undergraduate: 中山大学 · 2024
+  advisors: 导师
+  supervisor_lei: 陈雷
+  supervisor_zhang: 张永琪
+  interest_labels: [语言模型, 数据挖掘, 深度学习, 强化学习]
+  profile_more: 完整介绍
+  progress: 探索手记
+  print_cv: 打印 A4
+  progress_label: 已查看的房间物件
+  interests: 研究兴趣
+  avatar: 打开个人简介
+  news: 近况
+  earlier: 往期动态
+  full_cv: 完整简历
+  close: 关闭

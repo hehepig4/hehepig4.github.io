@@ -1,37 +1,20 @@
 ---
-layout: archive
-title: "Sitemap"
+layout: room-link
+title: Sitemap
 permalink: /sitemap/
-author_profile: true
 ---
+- [Home]({{ '/' | relative_url }}) · [中文主页]({{ '/zh/' | relative_url }})
+- [Publications]({{ '/publications/' | relative_url }})
+- [Experience]({{ '/teaching/' | relative_url }})
+- [CV]({{ '/cv/' | relative_url }})
+- [XML sitemap]({{ '/sitemap.xml' | relative_url }})
 
-{% include base_path %}
+## Publications
 
-A list of all the posts and pages found on the site. For you robots out there is an [XML version]({{ base_path }}/sitemap.xml) available for digesting as well.
+{% assign publications = site.publications | sort: 'date' | reverse %}{% for paper in publications %}
+- [{{ paper.title | escape }}]({{ paper.url | relative_url }}){% endfor %}
 
-<h2>Pages</h2>
-{% for post in site.pages %}
-  {% include archive-single.html %}
-{% endfor %}
+## Courses
 
-<h2>Posts</h2>
-{% for post in site.posts %}
-  {% include archive-single.html %}
-{% endfor %}
-
-{% capture written_label %}'None'{% endcapture %}
-
-{% for collection in site.collections %}
-{% unless collection.output == false or collection.label == "posts" %}
-  {% capture label %}{{ collection.label }}{% endcapture %}
-  {% if label != written_label %}
-  <h2>{{ label }}</h2>
-  {% capture written_label %}{{ label }}{% endcapture %}
-  {% endif %}
-{% endunless %}
-{% for post in collection.docs %}
-  {% unless collection.output == false or collection.label == "posts" %}
-  {% include archive-single.html %}
-  {% endunless %}
-{% endfor %}
-{% endfor %}
+{% assign courses = site.teaching | sort: 'date' | reverse %}{% for course in courses %}
+- [{{ course.title | escape }}]({{ course.url | relative_url }}){% endfor %}

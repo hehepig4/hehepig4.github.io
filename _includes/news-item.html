@@ -1,4 +1,20 @@
+{% assign news_copy = include.item.en %}{% assign headline = include.item.headline_en %}
+{% if include.zh %}{% assign news_copy = include.item.zh %}{% assign headline = include.item.headline_zh %}{% endif %}
+{% for work in site.data.workbench %}
+  {% if work.paper %}
+    {% capture old_link %}]({{ work.paper }}){% endcapture %}
+    {% capture entry_link %}](#papers/{{ work.key }}){% endcapture %}
+    {% assign news_copy = news_copy | replace: old_link, entry_link %}
+  {% endif %}
+{% endfor %}
 <li>
-  <time datetime="{{ include.item.month }}">{% if include.zh %}{{ include.item.month | append: '-01' | date: '%Y 年 %-m 月' }}{% else %}{{ include.item.month | append: '-01' | date: '%b %Y' }}{% endif %}</time>
-  <div>{% if include.zh %}{{ include.item.zh | markdownify }}{% else %}{{ include.item.en | markdownify }}{% endif %}</div>
+  {% if headline %}
+    <details class="news-entry"><summary>
+      {% if include.item.work %}<img src="{{ include.item.work | append: '.webp' | prepend: '/images/workbench/' | relative_url }}" width="39" height="35" alt="">{% else %}<i class="solid" aria-hidden="true">&#xf19d;</i>{% endif %}
+      <span class="news-subject"><time datetime="{{ include.item.month }}">{{ include.item.month | replace: '-', '.' }}</time><strong>{{ headline | escape }}</strong></span>
+      <span class="dock-chevron" aria-hidden="true"></span>
+    </summary><div class="news-copy">{{ news_copy | markdownify }}</div></details>
+  {% else %}
+    <time datetime="{{ include.item.month }}">{{ include.item.month }}</time><div class="news-copy">{{ news_copy | markdownify }}</div>
+  {% endif %}
 </li>

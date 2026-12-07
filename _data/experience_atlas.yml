@@ -1,0 +1,57 @@
+# Percent coordinates are registered to the wide and portrait versions of the sky.
+# The same stops drive the luminous paths and the keyboard-accessible buttons.
+origin: { at: [50, 46], portrait: [50, 40] }
+branches:
+  - key: teaching
+    route: teaching
+    name: teaching_branch
+    at: [34, 30]
+    portrait: [18, 24]
+    nodes:
+      - { key: dsaa6100, at: [19, 18], portrait: [14, 9] }
+      - { key: ufug1601, at: [11, 39], portrait: [43, 16] }
+  - key: work
+    route: work
+    name: internship
+    at: [65, 21]
+    portrait: [73, 27]
+    nodes:
+      - { key: internship, at: [76, 10], portrait: [82, 13] }
+  - key: partners
+    route: collaboration
+    name: collaboration
+    at: [71, 47]
+    portrait: [73, 52]
+    nodes:
+      - { key: libin, at: [84, 29], portrait: [54, 62] }
+      - { key: yongqi, at: [89, 45], portrait: [84, 41] }
+      - { key: lei, at: [83, 65], portrait: [85, 65] }
+  - key: honors
+    route: awards
+    name: awards
+    at: [57, 67]
+    portrait: [34, 74]
+    nodes:
+      - { key: cumcm, at: [66, 85], portrait: [16, 85] }
+      - { key: programming, at: [48, 87], portrait: [47, 92] }
+      - { key: scholarship, at: [72, 70], portrait: [72, 83] }
+  - key: service
+    route: service
+    name: service
+    at: [32, 58]
+    portrait: [18, 47]
+    nodes:
+      - { key: reviewing, at: [13, 54], portrait: [37, 52] }
+      - { key: conferences, at: [23, 72], portrait: [16, 63] }
+# The three dates are non-interactive junctions. Routes come from the event year.
+conference_years:
+  '2023': { at: [29, 53], portrait: [25, 32] }
+  '2024': { at: [49, 34], portrait: [73, 44] }
+  '2026': { at: [69, 57], portrait: [48, 70] }
+conference_stops:
+  aacl-ijcnlp-2026: { at: [79, 39], portrait: [78, 62] }
+  vldb-2026: { at: [87, 64], portrait: [76, 85] }
+  icde-2026: { at: [66, 79], portrait: [23, 85] }
+  vldb-2024: { at: [59, 17], portrait: [79, 24] }
+  icde-2023: { at: [15, 40], portrait: [16, 16] }
+  ndbc-2023: { at: [16, 71], portrait: [16, 51] }

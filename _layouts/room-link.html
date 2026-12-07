@@ -1,0 +1,53 @@
+---
+layout: null
+---
+{% assign room_route = page.room_route %}
+{% if page.collection == 'publications' %}
+  {% assign work = site.data.workbench | where: 'paper', page.url | first %}
+  {% if work %}{% assign room_route = work.key | prepend: 'papers/' %}{% endif %}
+{% elsif page.collection == 'teaching' and page.slug_id %}
+  {% assign room_route = page.slug_id | prepend: 'experience/' %}
+{% endif %}
+{% assign zh_link = false %}
+{% assign room_path = '/studies/night-room/en/' %}
+{% if page.lang == 'zh-CN' %}{% assign zh_link = true %}{% assign room_path = '/studies/night-room/zh/' %}{% endif %}
+<!doctype html>
+<html lang="{{ page.lang | default: 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% if room_route %}{% include night-room-bridge.html route=room_route path=room_path %}{% endif %}
+  <title>{{ page.title | default: site.title | escape }}</title>
+  <meta name="description" content="{{ page.excerpt | default: site.description | strip_html | escape_once }}">
+  {% assign canonical = page.canonical_path | default: page.url | absolute_url %}
+  <link rel="canonical" href="{{ canonical }}">
+  <meta property="og:title" content="{{ page.title | default: site.title | escape }}">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta property="og:site_name" content="{{ site.title | escape }}">
+  <link rel="icon" href="{{ '/studies/night-room/media/pig.webp' | relative_url }}" type="image/webp">
+  <link rel="alternate" type="application/atom+xml" href="{{ '/feed.xml' | relative_url }}">
+  {% if room_route == 'cv' %}<link rel="stylesheet" href="{{ '/studies/night-room/vita.css' | relative_url }}">{% endif %}
+  <style>
+    :root {color-scheme: light dark} body {max-width:50rem;margin:2rem auto;padding:0 1rem;font:1rem/1.55 system-ui,sans-serif}
+    h1,h2 {line-height:1.2} a {text-underline-offset:3px} pre {overflow:auto;padding:1rem;background:#8882} img {max-width:100%;height:auto}
+    .cv-pubs li {margin:.6rem 0}.cv-pubs li>* {display:block}
+  </style>
+</head>
+<body{% if room_route == 'cv' %} class="cv-permalink"{% endif %}>
+  <nav aria-label="{% if zh_link %}页面导航{% else %}Page navigation{% endif %}">
+    <a href="{{ room_path | relative_url }}#{{ room_route | default: 'home' }}">{% if zh_link %}个人主页{% else %}Personal Page{% endif %}</a>
+  </nav>
+  <main>
+    {% if room_route == 'cv' %}{% include vita-sheet.html body=content %}{% else %}
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.collection == 'publications' %}
+      <p>{{ page.short_venue | default: page.venue | escape }} · {{ page.issue_line | escape }}</p>
+      <div id="authors">{% include paper-byline.html paper=page %}</div>
+      {% include publication-links.html publication=page %}
+    {% endif %}
+    {{ content }}
+    {% if page.citation %}<details><summary>Citation</summary><p>{{ page.citation }}</p></details>{% endif %}
+    {% endif %}
+  </main>
+</body>
+</html>

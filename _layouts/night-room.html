@@ -1,0 +1,119 @@
+---
+layout: null
+---
+{% assign ui = site.data.night_room[page.lang] %}
+{% assign zh = false %}
+{% assign about_url = '/' %}
+{% if page.lang == 'zh-CN' %}{% assign zh = true %}{% assign about_url = '/zh/' %}{% endif %}
+{% assign about = site.pages | where: 'url', about_url | first %}
+{% assign room = '/studies/night-room/' | relative_url %}
+<!doctype html>
+<html lang="{{ page.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#211c30">
+  {% if jekyll.environment == 'production' %}<link rel="canonical" href="{{ page.url | absolute_url }}">{% else %}<meta name="robots" content="noindex">{% endif %}
+  <meta name="description" content="{{ about.excerpt | escape }}">
+  <title>{{ ui.title }}</title>
+  <link rel="alternate" hreflang="en" href="{{ '/studies/night-room/en/' | absolute_url }}">
+  <link rel="alternate" hreflang="zh-CN" href="{{ '/studies/night-room/zh/' | absolute_url }}">
+  <link rel="alternate" hreflang="x-default" href="{{ '/studies/night-room/en/' | absolute_url }}">
+  <link rel="icon" href="{{ room }}media/pig.webp" type="image/webp">
+  <link rel="stylesheet" href="{{ room }}study.css">
+  <link rel="stylesheet" href="{{ room }}interiors.css">
+  <link rel="stylesheet" href="{{ room }}interaction.css">
+  <link rel="stylesheet" href="{{ room }}sky.css">
+  <link rel="stylesheet" href="{{ room }}frames.css">
+  <link rel="stylesheet" href="{{ room }}vita.css">
+  <script src="{{ room }}study.js" defer></script>
+</head>
+<body data-view="home">
+<header class="board">
+<div class="board-shell">
+  <div class="board-zone identity-zone">
+    <button type="button" class="avatar profile-open" aria-controls="profile-panel" aria-expanded="false" aria-label="{{ ui.avatar }}"><img src="{{ room }}media/pig.webp" width="70" height="70" alt=""></button>
+    <div class="intro"><h1>{{ ui.name }} <span lang="{{ ui.other_locale }}">{{ ui.other_author }}</span></h1><p>{{ ui.role }}</p></div>
+    <div class="socials">
+        <a href="https://github.com/{{ site.author.github }}" aria-label="GitHub" data-tip="GitHub"><span class="brand" aria-hidden="true">&#xf09b;</span></a>
+        <a href="{{ site.author.orcid }}" aria-label="ORCID" data-tip="ORCID"><span class="academic-icon" aria-hidden="true">&#xe840;</span></a>
+        <a href="{{ site.author.googlescholar }}" aria-label="Google Scholar" data-tip="Google Scholar"><span class="academic-icon" aria-hidden="true">&#xe828;</span></a>
+        <a href="mailto:{{ site.author.email }}" aria-label="{{ ui.email }}" data-tip="{{ ui.email }}"><span class="solid" aria-hidden="true">&#xf0e0;</span></a>
+      </div>
+    {% include night-room-panels.html kind="profile" %}
+  </div>
+  <div class="affiliation">
+    <a href="https://www.hkust-gz.edu.cn/research/"><i class="solid" aria-hidden="true">&#xf19c;</i>{{ ui.lab }}</a>
+    <a href="https://www.hkust-gz.edu.cn/academics/hubs-and-thrust-areas/information-hub/data-science-and-analytics/"><i class="solid" aria-hidden="true">&#xf126;</i>{{ ui.thrust }}</a>
+  </div>
+  <div class="board-zone nav-zone">
+  <nav class="tasks" aria-label="{{ ui.navigation }}">
+    <a href="#home" data-view="home" aria-current="page"><i aria-hidden="true">&#xf015;</i>{{ ui.home }}</a>
+    <a href="#papers" data-view="papers"><i aria-hidden="true">&#xf518;</i>{{ ui.publications }}</a>
+    <a href="#experience" data-view="experience"><i aria-hidden="true">&#xf51b;</i>{{ ui.experience }}</a>
+    <a href="#cv" data-view="cv"><i aria-hidden="true">&#xf2c2;</i>{{ ui.cv }}</a>
+    {% include night-room-language.html ui=ui %}
+  </nav>
+    {% include night-room-panels.html kind="news" %}
+    <div class="field-progress" role="progressbar" aria-label="{{ ui.progress_label }}" aria-valuemin="0" aria-valuemax="{{ site.data.night_room_objects.size }}" aria-valuenow="0">
+      <img class="journal-icon" src="{{ room }}media/field-journal.webp" alt="" width="34" height="34">
+      <div class="journal-page" aria-hidden="true">
+        <div class="journal-line"><span class="journal-label">{{ ui.progress }}</span><span class="journal-total"><b class="inspected-count">0</b><span>/</span>{{ site.data.night_room_objects.size }}</span></div>
+        <div class="journal-track"><span class="journal-ink"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</header>
+<main>
+  <section id="home" aria-label="{{ ui.room }}">
+    <div class="scene-scroll" tabindex="0" role="region" aria-label="{{ ui.camera }}">
+      <div class="playfield" id="playfield">
+        <picture>
+          <source srcset="{{ room }}media/study-room.webp 1672w, {{ room }}media/study-room-hd.webp 3344w" sizes="(min-aspect-ratio: 1672/941) 100vw, 177.6833dvh">
+          <img class="scene-base" src="{{ room }}media/study-room.webp" width="1672" height="941" alt="{{ ui.room_alt }}" fetchpriority="high" draggable="false">
+        </picture>
+        <div aria-hidden="true" class="lamp-light"></div>
+        <div aria-hidden="true" class="lamp-reflection"></div>
+        <canvas id="weather" aria-hidden="true"></canvas>
+        <svg class="scene-targets" viewBox="0 0 1672 941" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="{{ ui.room }}">
+          {% include night-room-light.html %}
+          {% for obj in site.data.night_room_objects %}
+            <a href="#home/{{ obj.key }}" data-item="{{ obj.key }}" tabindex="0" aria-haspopup="dialog" aria-label="{{ obj[page.lang] | escape }}">
+              <g class="material-light" clip-path="url(#surface-{{ obj.key }})" aria-hidden="true">
+                {% include night-room-prop-detail.html key=obj.key room=room %}
+              </g>
+              <path class="surface-accent" d="{{ obj.accent }}" aria-hidden="true"/>
+              <use class="focus-corners" href="#sight-corners" transform="translate({{ obj.focus }})" aria-hidden="true"/>
+              {% if obj.extra_shape %}<path class="paper-target" d="{{ obj.extra_shape }}"/>{% endif %}
+              <path class="object-shape" d="{{ obj.shape }}"/>
+            </a>
+          {% endfor %}
+        </svg>
+      </div>
+    </div>
+    <div class="pan-feedback" aria-hidden="true">
+      <span data-edge="left"></span><span data-edge="right"></span>
+      <span data-edge="top"></span><span data-edge="bottom"></span>
+    </div>
+    <div class="study-cursor" aria-hidden="true" hidden><i></i><span class="cursor-lens"></span></div>
+  </section>
+  <section id="papers" class="station" aria-labelledby="papers-heading" hidden>
+    {% include night-room-catalogue.html ui=ui zh=zh %}
+  </section>
+  <section id="experience" class="station" aria-labelledby="experience-heading" hidden>
+    {% include night-room-skills.html ui=ui zh=zh %}
+  </section>
+  <section id="cv" class="station" aria-label="{{ ui.cv }}" lang="en" hidden>
+    {% capture cv_markdown %}{% include cv-content.md %}{% endcapture %}
+    {% assign cv_body = cv_markdown | markdownify %}
+    {% include vita-sheet.html body=cv_body print_label=ui.print_cv %}
+  </section>
+</main>
+<dialog id="slip" data-entry-label="{{ ui.activity_details }}" aria-labelledby="slip-title">
+  <div class="dialog-tools">{% include night-room-language.html ui=ui %}<button type="button" class="close" aria-label="{{ ui.close }}" autofocus>×</button></div>
+  <div id="slip-content"></div>
+</dialog>
+
+</body>
+</html>

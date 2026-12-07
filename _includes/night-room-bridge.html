@@ -1,0 +1,12 @@
+<script>
+  (() => {
+    let view = {{ include.route | jsonify }};
+    const anchor = location.hash.slice(1);
+    if (['home','papers','experience','teaching','cv'].includes(anchor.split('/')[0])) view = anchor;
+    else if (view === 'home' && anchor.startsWith('work-')) view += '/' + anchor.slice(5);
+    else if (view === 'home' && ['news','recent-news','research','education','biography','interests'].includes(anchor)) {
+      view += ['news','recent-news'].includes(anchor) ? '/news' : '/profile';
+    } else if ((view.startsWith('papers/') || view === 'cv') && /^[a-z][a-z0-9-]*$/.test(anchor)) view += '/' + anchor;
+    location.replace({{ include.path | relative_url | jsonify }} + '#' + view);
+  })();
+</script>

@@ -1,0 +1,60 @@
+/* The CV keeps its conventional document typography in both languages. */
+.cv-toolbar,.vita-sheet {max-width:860px;margin-inline:auto}
+.cv-toolbar {display:flex;justify-content:flex-end;padding:0 0 8px}
+.cv-print {display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:5px 12px;
+  border:2px solid #92816f;background:#2d2938;color:#f1dbb2;font:600 13px/1.25 var(--sans,system-ui);cursor:pointer}
+.cv-print:hover,.cv-print:focus-visible {color:#fff0ca;background:#473746;border-color:#d0af78}
+.vita-header .vita-contact {display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 0;margin:7px 0 1px;
+  font-size:.9em;font-style:normal;line-height:1.4;font-variant-numeric:tabular-nums;color:#4e4849}
+.vita-contact span {display:inline-block;overflow-wrap:anywhere}
+.vita-contact span+span::before {content:"·";padding:0 8px;color:#968b7e}
+@media(max-width:510px) {
+  .vita-header .vita-contact {display:grid;gap:1px;font-size:.88em}
+  .vita-contact span+span::before {content:none}
+}
+.cv-permalink .vita-header {display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #a3998c;padding-bottom:11px}
+.cv-permalink .vita-header img {object-fit:cover;align-self:flex-start}
+.cv-permalink .vita-header h1,.cv-permalink .vita-header p {margin:4px 0}
+@page {size:A4 portrait;margin:10mm 11mm}
+@media print {
+  html:root {color-scheme:only light;background:white}
+  html,body,body[data-view],body.cv-permalink {width:auto;height:auto;min-height:0;max-width:none;margin:0;padding:0;overflow:visible;background:white;color:#25282c;color-scheme:light}
+  body[data-view] main,body.cv-permalink main {height:auto;min-height:0;position:static;overflow:visible}
+  body[data-view] #cv {display:block!important;position:static;min-height:0;height:auto;margin:0;padding:0;background:white}
+  .board,#home,#papers,#experience,dialog,.cv-toolbar,.cv-permalink>nav {display:none!important}
+  #cv .vita-sheet,.cv-permalink .vita-sheet {display:block;max-width:none;margin:0;padding:0;border:0;box-shadow:none;background:white;color:#25282c;font:9pt/1.2 Arial,"PingFang SC",sans-serif}
+  .vita-sheet .vita-header {display:flex;justify-content:space-between;align-items:flex-start;gap:4mm;padding:0 0 2mm;margin:0 0 2.5mm;border:0;border-bottom:1.15pt solid #373f43}
+  .vita-sheet .vita-header .vita-label {font-size:7.2pt;letter-spacing:.14em;text-transform:uppercase;margin:0 0 1mm;color:#50575a}
+  .vita-sheet .vita-header h1 {font-size:20pt;line-height:1.04;margin:0 0 1.4mm}
+  .vita-sheet .vita-header h1 span {font-size:14.5pt}
+  .vita-sheet .vita-header p {font-size:9.5pt;line-height:1.24;margin:.7mm 0}
+  .vita-sheet .vita-header img {width:18mm;height:21.5mm;object-fit:cover}
+  .vita-sheet .vita-header .vita-contact {display:flex;gap:0;font-size:8.8pt;margin:1.3mm 0 0}
+  .vita-contact span+span::before {content:"·";padding:0 2mm}
+  .vita-sheet .vita-copy {display:grid;grid-template-columns:minmax(0,76mm) minmax(0,1fr);grid-template-rows:repeat(5,min-content) 1fr;
+    align-items:start;column-gap:4mm;row-gap:.9mm}
+  .cv-education,.cv-internship,.cv-teaching,.cv-awards,.cv-service {grid-column:1}
+  .cv-education {grid-row:1}.cv-internship {grid-row:2}.cv-teaching {grid-row:3}.cv-awards {grid-row:4}.cv-service {grid-row:5}
+  .cv-works {grid-column:2;grid-row:1 / span 6;border-inline-start:.45pt solid #c2c2b9;padding-inline-start:3.3mm}
+  .vita-updated {grid-column:1;grid-row:6;align-self:start;color:#555d60;font-size:7.9pt}
+  .cv-section {min-width:0}
+  .vita-sheet .vita-copy h2 {font-size:12.1pt;line-height:1.1;margin:0 0 .85mm;color:#212b31}
+  .vita-sheet .vita-copy h3 {font-size:9.6pt;margin:2mm 0 .55mm;color:#434c51}
+  .vita-sheet .vita-copy p {margin:.5mm 0}
+  .vita-sheet .vita-copy ul {padding-left:3.2mm;margin:.5mm 0}
+  .vita-sheet .vita-copy li {margin:.3mm 0}
+  .vita-sheet .vita-copy ul ul {margin:.45mm 0;padding-left:2.9mm}
+  .cv-section:not(.cv-works) ul {list-style:none}
+  .cv-section:not(.cv-works) li {position:relative}
+  .cv-section:not(.cv-works) li::before {content:"";position:absolute;left:-2.7mm;top:.53em;width:.75mm;height:.75mm;background:#54585b;print-color-adjust:exact}
+  .cv-section:not(.cv-works) li li::before {width:.55mm;height:.55mm;left:-2.25mm;background:#82868a}
+  .vita-sheet .vita-copy .cv-pubs {list-style:none;padding:0;margin:0}
+  .vita-sheet .vita-copy .cv-pubs li {padding:0 0 .65mm;margin:0 0 .65mm;border:0;border-bottom:.35pt solid #d9d9d0;break-inside:avoid}
+  .vita-sheet .cv-pubs li>* {display:block}
+  .vita-sheet .cv-paper-title {font-size:9.2pt;line-height:1.15}
+  .vita-sheet .cv-authors {font-size:8.4pt;line-height:1.15}
+  .vita-sheet .cv-citation {font-size:8.2pt;color:#37434a;line-height:1.14}
+  .vita-sheet .cv-author-note {font-size:7.7pt;color:#4d5052;line-height:1.16}
+  .vita-sheet sup {font-size:.7em;line-height:0}
+  .vita-sheet a {color:inherit;text-decoration:none}
+}

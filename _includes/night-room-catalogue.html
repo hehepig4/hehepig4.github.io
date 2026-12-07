@@ -1,0 +1,35 @@
+{% assign ui = include.ui %}
+{% assign types = 'conference,journal,preprint,patent' | split: ',' %}
+<header class="archive-heading"><h2 id="papers-heading">{{ ui.publications }}</h2></header>
+<div class="equipment">
+  <aside class="drawer">
+    <details class="index-fold" open>
+      <summary><span>{{ ui.inventory }}</span><strong class="chosen-name"></strong><span aria-hidden="true">⌄</span></summary>
+    <div class="quest-index" id="slots" role="group" aria-label="{{ ui.inventory }}">
+      {% for type in types %}
+        {% assign group = site.data.workbench | where: 'category', type %}
+        <details class="quest-group" data-group="{{ type }}"{% if forloop.first %} open{% endif %}>
+          <summary><span class="group-rune" aria-hidden="true"></span><span>{{ ui.categories[type] }}</span><span class="group-count">{{ group.size }}</span><span class="caret" aria-hidden="true">⌄</span></summary>
+          <div class="quest-list">
+            {% for item in group %}
+              {% assign terms = item.keywords %}{% assign name = item.name %}
+              {% if include.zh %}{% assign terms = item.keywords_zh %}{% assign name = item.name_zh | default: item.name %}{% endif %}
+              <button class="quest-choice" type="button" data-key="{{ item.key }}" aria-pressed="false">
+                <img src="{{ item.key | append: '.webp' | prepend: '/images/workbench/' | relative_url }}" width="34" height="34" alt="">
+                <span><strong>{{ terms[0] | escape }}</strong><small>{{ name | escape }}</small></span>
+              </button>
+            {% endfor %}
+          </div>
+        </details>
+      {% endfor %}
+    </div>
+    </details>
+  </aside>
+  <div id="records" aria-live="polite">
+    {% for item in site.data.workbench %}
+      {% assign paper = nil %}
+      {% if item.paper %}{% assign paper = site.publications | where: 'url', item.paper | first %}{% endif %}
+      {% include night-room-record.html paper=paper item=item ui=ui zh=include.zh %}
+    {% endfor %}
+  </div>
+</div>

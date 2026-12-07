@@ -1,0 +1,46 @@
+{% assign item = include.item %}
+{% assign paper = include.paper %}
+{% assign ui = include.ui %}
+{% assign keywords = item.keywords %}
+{% assign summary = item.summary | default: paper.excerpt %}
+{% if include.zh %}
+  {% assign keywords = item.keywords_zh %}
+  {% assign summary = item.summary_zh %}
+{% endif %}
+{% assign status_key = paper.publication_status | default: 'published' %}
+{% if item.category == 'patent' %}{% assign status_key = 'application' %}{% endif %}
+<article class="paper-record" data-record="{{ item.key }}"{% if paper %} data-permalink="{{ paper.url | relative_url }}"{% endif %} aria-labelledby="title-{{ item.key }}" hidden>
+  <header class="entry-top">
+    <img class="entry-art" src="{{ item.key | append: '.webp' | prepend: '/images/workbench/' | relative_url }}" width="82" height="70" alt="">
+    <div class="entry-imprint"><span class="entry-venue">{{ paper.short_venue | default: ui.patent_venue | escape }}</span><span>{{ paper.issue_line | default: item.issue_line | escape }}</span></div>
+    {% if paper.ccf_rank %}<span class="rank-token" title="{{ paper.ccf_venue | default: paper.short_venue | escape }} · CCF-{{ paper.ccf_rank }}"><span aria-hidden="true">✦</span> CCF-{{ paper.ccf_rank }}</span>{% endif %}
+  </header>
+  <h3 id="title-{{ item.key }}" lang="en">{{ paper.title | default: item.title | escape }}</h3>
+  {% if paper %}{% include paper-byline.html paper=paper %}{% else %}<div class="byline" lang="en">{{ item.byline | markdownify }}</div>{% endif %}
+  {% unless paper %}<p class="entry-summary">{{ summary | escape }}</p>{% endunless %}
+  <ul class="traits" aria-label="{{ ui.keywords }}"><li class="status-trait">{{ ui.status[status_key] }}</li>{% for term in keywords %}<li>{{ term | escape }}</li>{% endfor %}</ul>
+  {% if paper %}<div class="quest-chapters">{% include night-room-chapters.html paper=paper item=item ui=ui zh=include.zh %}</div>{% endif %}
+  <section class="record-resources" aria-label="{{ ui.resources }}">
+    <h4>{{ ui.resources }}</h4>
+    <div class="resource-tray">
+      {% if paper %}
+        {% if paper.pdfurl %}{% include night-room-reward.html kind="pdf" href=paper.pdfurl icon="&#xf1c1;" label="PDF" %}{% endif %}
+        {% if paper.codeurl %}{% include night-room-reward.html kind="code" href=paper.codeurl icon="&#xf121;" label=ui.code %}{% endif %}
+        {% if paper.proceedingsurl %}{% include night-room-reward.html kind="catalog" href=paper.proceedingsurl icon="&#xf518;" label=ui.proceedings %}{% endif %}
+        {% if paper.anthologyurl %}{% include night-room-reward.html kind="catalog" href=paper.anthologyurl icon="&#xf5da;" label="ACL Anthology" %}{% endif %}
+        {% if paper.arxivurl %}{% assign arxiv_label = 'arXiv' %}{% if paper.arxiv_label %}{% assign arxiv_label = ui.earlier_arxiv %}{% endif %}{% include night-room-reward.html kind="catalog" href=paper.arxivurl icon="&#xf1c6;" label=arxiv_label %}{% endif %}
+        {% if paper.doi %}{% assign doi_url = paper.doi | prepend: 'https://doi.org/' %}{% include night-room-reward.html kind="identifier" href=doi_url icon="&#xf084;" label="DOI" %}{% endif %}
+        {% if paper.dblpurl %}{% include night-room-reward.html kind="index" href=paper.dblpurl icon="&#xf02e;" label="DBLP" %}{% endif %}
+      {% else %}
+        {% include night-room-reward.html kind="file" href=item.url icon="&#xf56c;" label=ui.patent_action %}
+      {% endif %}
+    </div>
+  </section>
+</article>
+<template id="slip-{{ item.key }}">
+  <p class="imprint">{{ paper.short_venue | default: ui.patent_venue | escape }}</p>
+  <h2 class="inspection-title">{% if include.zh %}{{ item.name_zh | default: item.name | escape }}{% else %}{{ item.name | escape }}{% endif %}</h2>
+  <p class="inspection-subtitle" lang="en">{{ paper.title | default: item.title | escape }}</p>
+  <p class="inspection-description">{{ summary | escape }}</p>
+  <div class="action-links"><a href="#papers/{{ item.key }}">{% if paper %}{{ ui.paper_details }}{% else %}{{ ui.entry_details }}{% endif %}</a>{% if paper.pdfurl %}<a href="{{ paper.pdfurl }}">PDF</a>{% endif %}{% if paper.codeurl %}<a href="{{ paper.codeurl }}">{{ ui.code }}</a>{% endif %}</div>
+</template>

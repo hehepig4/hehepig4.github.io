@@ -6,9 +6,9 @@
       <span class="wordmark-sign" aria-hidden="true">ZW</span><span>{% if zh %}吴左晗{% else %}Zuohan Wu{% endif %}</span>
     </a>
     <nav class="main-links" aria-label="{% if zh %}主导航{% else %}Main navigation{% endif %}">
-      <a href="{{ home_url | relative_url }}"{% if page.layout == 'profile' %} aria-current="page"{% endif %}>{% if zh %}首页{% else %}Home{% endif %}</a>
+      <a href="{{ home_url | relative_url }}"{% if page.layout == 'profile' %} aria-current="page"{% endif %}><i class="fas fa-home" aria-hidden="true"></i>{% if zh %}首页{% else %}Home{% endif %}</a>
       {% for item in site.data.navigation.main %}
-        <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% elsif item.url == '/publications/' and page.collection == 'publications' %} aria-current="location"{% elsif item.url == '/teaching/' and page.collection == 'teaching' %} aria-current="location"{% endif %}>{% if zh %}{% case item.title %}{% when 'Publications' %}论文{% when 'Teaching' %}教学{% when 'CV' %}简历{% else %}{{ item.title }}{% endcase %}{% else %}{{ item.title }}{% endif %}</a>
+        <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% elsif item.url == '/publications/' and page.collection == 'publications' %} aria-current="location"{% elsif item.url == '/teaching/' and page.collection == 'teaching' %} aria-current="location"{% endif %}><i class="fas {% case item.title %}{% when 'Publications' %}fa-book-open{% when 'Teaching' %}fa-chalkboard{% when 'CV' %}fa-id-card{% endcase %}" aria-hidden="true"></i>{% if zh %}{% case item.title %}{% when 'Publications' %}论文{% when 'Teaching' %}教学{% when 'CV' %}简历{% else %}{{ item.title }}{% endcase %}{% else %}{{ item.title }}{% endif %}</a>
       {% endfor %}
     </nav>
     {% if zh %}<a class="language-switch" href="{{ '/' | relative_url }}" lang="en" hreflang="en" aria-label="English homepage">English</a>{% else %}<a class="language-switch" href="{{ '/zh/' | relative_url }}" lang="zh-CN" hreflang="zh-CN" aria-label="中文首页">中文</a>{% endif %}

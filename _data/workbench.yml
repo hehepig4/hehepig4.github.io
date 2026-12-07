@@ -1,40 +1,41 @@
-# Positions are measured at the foot of each object, as percentages of the room.
+# Each key selects images/workbench/<key>.webp. Coordinates are percentages of the entire room.
+# x is the horizontal centre, y the bottom edge, width the image width. Depth sets overlap order.
 - key: saturn
   paper: /publication/2027-VLDB-Saturn
   name: Saturn
   object: punch-card reader
   object_zh: 读卡机
   summary_zh: 用自然语言描述想找的数据，Saturn 借助可复用的表格画像，在数据湖中寻找相关表格。
-  half: left
+  topic: Table discovery
   x: 15
-  y: 80
-  width: 11
-  phone_x: 19
-  phone_width: 23
+  y: 76
+  width: 13.2
+  turn: -3
+  depth: 5
 - key: graphr2
   paper: /publication/2027-KDD-GraphR2
   name: GraphR²
   object: graph pegboard
   object_zh: 节点板
   summary_zh: 按图任务的计算复杂度组织训练，让模型从简单任务逐步学会组合推理。
-  half: left
-  x: 24
-  y: 50
-  width: 7
-  phone_x: 26
-  phone_width: 17
+  topic: Graph reasoning
+  x: 30
+  y: 39
+  width: 6.9
+  turn: -6
+  depth: 2
 - key: maidlog
   paper: /publication/2026-ICDE-MaidLog
   name: MaidLog
   object: log monitor
   object_zh: 日志显示器
   summary_zh: 训练时借助大语言模型生成伪标签，再由轻量检测器识别新系统中的日志异常。
-  half: left
-  x: 32
-  y: 78.4
-  width: 8.1
-  phone_x: 51
-  phone_width: 20
+  topic: Anomaly detection
+  x: 48.2
+  y: 55.4
+  width: 9.0
+  turn: 2
+  depth: 3
 - key: reflection
   paper: /publication/2026-AACL-CognitiveAnalysis
   name: Reflection
@@ -42,12 +43,12 @@
   object: tabletop mirror
   object_zh: 桌镜
   summary_zh: 将推理过程拆成细粒度步骤，研究大推理模型在什么情况下会反思并修正答案。
-  half: left
-  x: 42
-  y: 50
-  width: 5.6
-  phone_x: 66
-  phone_width: 14
+  topic: Model cognition
+  x: 63.6
+  y: 49.9
+  width: 4.5
+  turn: -5
+  depth: 2
 - key: patent
   name: Essay review
   name_zh: 作文批改
@@ -58,60 +59,60 @@
   url: https://patents.google.com/patent/CN115952789A/en
   summary: A method for reviewing Chinese essays through collocation, rhetoric, and grammar correction.
   summary_zh: 一项围绕搭配、修辞与语法纠错的中文作文评阅方法与框架专利。
-  half: left
-  x: 46
-  y: 80
-  width: 8.5
-  phone_x: 80
-  phone_width: 19
+  topic: Chinese essay review
+  x: 34
+  y: 81.2
+  width: 9.1
+  turn: -11
+  depth: 6
 - key: rulemem
   paper: /publication/2026-arXiv-RuleMem
   name: RuleMem
   object: index-card box
   object_zh: 索引卡盒
   summary_zh: 把过往对话提炼成可复用的自然语言规则，用于长期对话中的记忆检索和回答生成。
-  half: right
-  x: 61
-  y: 50
-  width: 6.6
-  phone_x: 26
-  phone_width: 17
+  topic: Agent memory
+  x: 21.1
+  y: 48
+  width: 5.4
+  turn: -1
+  depth: 2
 - key: vplight
   paper: /publication/2025-TKDE-VPLight
   name: VPLight
   object: traffic light
   object_zh: 交通信号灯
   summary_zh: 将行人的动态纳入交通信号控制，用强化学习协调路口车辆和行人的通行。
-  half: right
-  x: 57
-  y: 78.5
-  width: 3.9
-  phone_x: 19
-  phone_width: 10
+  topic: Signal control
+  x: 80.1
+  y: 50.5
+  width: 2.9
+  turn: 0
+  depth: 2
 - key: drlpg
   paper: /publication/2025-TKDE-DRLPG
   name: DRLPG
   object: fare meter
   object_zh: 计价器
   summary_zh: 在存在平台竞争的枢纽出行场景下，用强化学习与多策略融合学习订单定价。
-  half: right
-  x: 70
-  y: 80
-  width: 6.6
-  phone_x: 49
-  phone_width: 17
+  topic: Dynamic pricing
+  x: 88.7
+  y: 58.4
+  width: 4.3
+  turn: 1
+  depth: 3
 - key: da-rag
   paper: /publication/2026-WWW-DARAG
   name: DA-RAG
   object: layered maps
   object_zh: 分层地图库
   summary_zh: 在带属性的图中动态寻找互补社区，为检索增强生成提供上下文。
-  half: right
-  x: 78
-  y: 50
-  width: 7
-  phone_x: 66
-  phone_width: 18
+  topic: Graph retrieval
+  x: 45.6
+  y: 64.5
+  width: 4.8
+  turn: -5
+  depth: 4
 - key: hub
   paper: /publication/2023-Hub
   name: Hub pricing
@@ -119,9 +120,9 @@
   object: shuttle bus
   object_zh: 接驳车
   summary_zh: 面向枢纽出行服务，在订单定价中考虑竞争平台的行为。
-  half: right
-  x: 86
-  y: 79.5
-  width: 9
-  phone_x: 79
-  phone_width: 23
+  topic: Mobility services
+  x: 72.3
+  y: 50.2
+  width: 5.5
+  turn: 2
+  depth: 3

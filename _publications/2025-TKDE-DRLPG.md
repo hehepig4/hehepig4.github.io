@@ -6,6 +6,7 @@ excerpt: 'This paper develops a deep reinforcement learning model with a multi-p
 date: 2025-06-01
 venue: 'IEEE Transactions on Knowledge and Data Engineering (TKDE)'
 paperurl: 'https://doi.org/10.1109/TKDE.2025.3551147'
+ccf_rank: A
 short_venue: "IEEE TKDE"
 issue_line: "37(6), 3298–3311"
 byline: "**Zuohan Wu**, Chen Jason Zhang, Han Yin, Rui Meng, Libin Zheng, Huaijie Zhu, Wei Liu"

@@ -8,6 +8,7 @@ venue: 'IEEE Transactions on Knowledge and Data Engineering (TKDE)'
 publication_status: published
 paperurl: 'https://doi.org/10.1109/TKDE.2025.3641213'
 dblpurl: 'https://dblp.org/rec/journals/tkde/ZhangWZZCYS26.html'
+ccf_rank: A
 short_venue: "IEEE TKDE"
 issue_line: "38(3), 2079–2093"
 byline: "Xinyu Zhang, **Zuohan Wu**, Chen Jason Zhang, Libin Zheng, Peng Cheng, Jian Yin, Cyrus Shahabi"

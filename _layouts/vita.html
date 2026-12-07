@@ -1,0 +1,16 @@
+---
+layout: default
+---
+<main id="main" class="vita-page">
+  <article class="vita-sheet">
+    <header class="vita-header">
+      <div>
+        <p class="vita-label">Curriculum vitae</p>
+        <h1>{{ site.author.name }} <span lang="zh-CN">吴左晗</span></h1>
+        <p>PhD candidate in Data Science and Analytics<br>The Hong Kong University of Science and Technology (Guangzhou)</p>
+      </div>
+      <img src="{{ site.author.avatar | prepend: '/images/' | relative_url }}" alt="Zuohan Wu" width="82" height="98">
+    </header>
+    <div class="vita-copy">{{ content }}</div>
+  </article>
+</main>

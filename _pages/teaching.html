@@ -7,10 +7,10 @@ permalink: /teaching/
   {% assign courses = site.teaching | sort: 'date' | reverse %}
   {% for course in courses %}
     <article class="course-row">
-      <div class="course-term"><span>{{ course.term }}</span><small>{{ course.venue }}</small></div>
+      <div class="course-term"><span>{{ course.term }}</span><small>{{ course.venue }}</small><span class="lab-tag">Weekly labs</span></div>
       <div class="course-copy">
         {% assign course_parts = course.title | split: ' — ' %}
-        <p class="course-code">{{ course_parts | first | escape }}</p>
+        <p class="course-code"><i class="fas fa-book" aria-hidden="true"></i> {{ course_parts | first | escape }}</p>
         <h2><a href="{{ course.url | relative_url }}" aria-label="{{ course.title | escape }}">{{ course_parts | last | escape }}</a></h2>
         <p>{{ course.excerpt | escape }}</p>
       </div>

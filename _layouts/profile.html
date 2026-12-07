@@ -18,10 +18,7 @@ layout: default
 
   <div class="profile-intro">
     <section class="profile-bio prose" aria-labelledby="biography">
-      <div class="bio-heading">
-        <img src="{{ site.author.avatar | prepend: '/images/' | relative_url }}" width="56" height="66" loading="lazy" alt="{% if zh %}吴左晗{% else %}Zuohan Wu{% endif %}">
-        <h2 id="biography">{% if zh %}个人简介{% else %}Biography{% endif %}</h2>
-      </div>
+      <h2 id="biography">{% if zh %}个人简介{% else %}Biography{% endif %}</h2>
       {{ content }}
       <div class="contact-links">
         <a href="mailto:{{ site.author.email }}">{% if zh %}邮箱{% else %}Email{% endif %} <span aria-hidden="true">↗</span></a>

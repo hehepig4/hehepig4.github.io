@@ -15,6 +15,8 @@ layout: default
         <p class="record-venue">{{ page.venue | escape }}{% if page.issue_line %} · {{ page.issue_line | escape }}{% endif %}</p>
         <div id="authors">{% include paper-byline.html paper=page %}</div>
         {% include publication-links.html publication=page %}
+        {% assign room_item = site.data.workbench | where: 'paper', page.url | first %}
+        {% if room_item %}<a class="room-return" href="{{ '/' | relative_url }}#work-{{ room_item.key }}"><i class="fas fa-crosshairs" aria-hidden="true"></i> Locate in the lab</a>{% endif %}
       {% else %}
         <p class="record-venue">{{ page.term }} · {{ page.venue }}</p>
       {% endif %}

@@ -1,6 +1,11 @@
-<article class="paper-row">
-  <p class="paper-meta"><span class="venue-tag">{{ include.paper.short_venue | default: include.paper.venue | escape }}</span>{% if include.paper.issue_line %}<span>{{ include.paper.issue_line | escape }}</span>{% endif %}</p>
-  <h3><a href="{{ include.paper.url | relative_url }}">{{ include.paper.title | escape }}</a></h3>
-  {% include paper-byline.html paper=include.paper %}
-  {% include publication-links.html publication=include.paper %}
+{% assign work = site.data.workbench | where: 'paper', include.paper.url | first %}
+<article class="paper-row{% if work %} illustrated-row{% endif %}">
+  {% if work %}<div class="paper-object" aria-hidden="true"><img src="{{ work.key | append: '.webp' | prepend: '/images/workbench/' | relative_url }}" alt="" loading="lazy" width="48" height="48"></div>{% endif %}
+  <div class="paper-copy">
+    <p class="paper-meta"><span class="venue-tag">{{ include.paper.short_venue | default: include.paper.venue | escape }}</span>{% if include.paper.ccf_rank %}<span class="ccf-tag" title="{{ include.paper.ccf_venue | default: include.paper.short_venue | escape }} · CCF venue category {{ include.paper.ccf_rank }}">CCF-{{ include.paper.ccf_rank }}</span>{% endif %}{% if work.topic %}<span class="topic-tag">{{ work.topic }}</span>{% endif %}</p>
+    <h3><a href="{{ include.paper.url | relative_url }}">{{ include.paper.title | escape }}</a></h3>
+    {% include paper-byline.html paper=include.paper %}
+    {% if include.paper.issue_line %}<p class="paper-issue">{{ include.paper.issue_line | escape }}</p>{% endif %}
+    {% include publication-links.html publication=include.paper %}
+  </div>
 </article>

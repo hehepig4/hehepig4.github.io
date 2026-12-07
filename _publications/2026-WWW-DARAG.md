@@ -12,6 +12,7 @@ doi: '10.1145/3774904.3792430'
 arxivurl: 'https://arxiv.org/abs/2602.08545'
 codeurl: 'https://doi.org/10.5281/zenodo.18296495'
 dblpurl: 'https://dblp.org/rec/conf/www/ZengWWZYZY26.html'
+ccf_rank: A
 short_venue: "WWW 2026"
 issue_line: "pp. 2195–2206"
 byline: "Xingyuan Zeng, **Zuohan Wu**, Yue Wang, Chen Zhang, Quanming Yao, Libin Zheng, Jian Yin"

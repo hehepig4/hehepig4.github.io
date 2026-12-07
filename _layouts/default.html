@@ -8,11 +8,11 @@ layout: compress
     {% include head.html %}
     {% include head/custom.html %}
   </head>
-  <body class="academic-site{% if page.layout == 'profile' or page.layout == 'academic' or page.layout == 'record' %} workbench-site{% endif %}">
+  <body class="academic-site{% if page.layout == 'profile' or page.layout == 'academic' or page.layout == 'record' %} workbench-site{% elsif page.layout == 'vita' %} vita-site{% endif %}">
     <a class="skip-content" href="#main">{% if page.lang == 'zh-CN' %}跳至正文{% else %}Skip to content{% endif %}</a>
     {% include masthead.html %}
     {{ content }}
-    {% include footer.html %}
+    {% unless page.layout == 'vita' %}{% include footer.html %}{% endunless %}
     {% include scripts.html %}
   </body>
 </html>

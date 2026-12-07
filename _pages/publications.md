@@ -29,9 +29,9 @@ You can also find my articles on [Google Scholar](https://scholar.google.com/cit
 
 * **[Saturn: Agentic Natural Language-Driven Tabular Data Discovery](/publication/2027-VLDB-Saturn)**  
   ***Zuohan Wu***, Jiachuan Wang, Jiake Ge, Xujia Li, Libin Zheng, Yongqi Zhang, Shuangyin Li, Lei Chen  
-  *Proceedings of the VLDB Endowment (PVLDB)*, vol. 20, no. 3, pp. 811-825, 2026 (**VLDB 2027**), **Accepted; to appear**  
+  *Proceedings of the VLDB Endowment (PVLDB)*, vol. 20, no. 3, pp. 811–825, November 2026 (**VLDB 2027**)  
   DOI: `10.14778/3860016.3860042`  
-  [[PDF]](/files/2026-PVLDB-Saturn.pdf) [[Code]](https://github.com/hehepig4/saturn)
+  [[PDF]](https://www.vldb.org/pvldb/vol20/p811-li.pdf) [[Proceedings]](https://www.vldb.org/pvldb/volumes/20/#issue-3) [[Code]](https://github.com/hehepig4/saturn)
 
 * **[Superficial Reflection or Genuine Thought? A Fine-Grained Cognitive Analysis of Large Reasoning Models](/publication/2026-AACL-CognitiveAnalysis)**  
   Yuxiang Chen<sup>&#42;</sup>, ***Zuohan Wu***<sup>&#42;</sup>, Ziwei Wang, Xiangning Yu, Xujia Li, Linyi Yang, Mengyue Yang, Jun Wang, Lei Chen  
@@ -93,4 +93,4 @@ My research spans several interconnected areas:
 
 ---
 
-*Last updated: November 2026*
+*Last updated: December 2026*

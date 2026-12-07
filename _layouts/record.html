@@ -1,0 +1,41 @@
+---
+layout: default
+---
+<main id="main" class="academic-main record-page">
+  <article itemscope itemtype="https://schema.org/{% if page.collection == 'publications' %}ScholarlyArticle{% else %}Course{% endif %}">
+    {% if page.excerpt %}<meta itemprop="description" content="{{ page.excerpt | strip_html | escape }}">{% endif %}
+    <header class="record-heading">
+      {% if page.collection == 'publications' %}
+        <a class="back-link" href="{{ '/publications/' | relative_url }}"><span aria-hidden="true">←</span> Publications</a>
+      {% else %}
+        <a class="back-link" href="{{ '/teaching/' | relative_url }}"><span aria-hidden="true">←</span> Teaching</a>
+      {% endif %}
+      <h1 itemprop="name">{{ page.title | escape }}</h1>
+      {% if page.collection == 'publications' %}
+        <p class="record-venue">{{ page.venue | escape }}{% if page.issue_line %} · {{ page.issue_line | escape }}{% endif %}</p>
+        <div id="authors">{% include paper-byline.html paper=page %}</div>
+        {% include publication-links.html publication=page %}
+      {% else %}
+        <p class="record-venue">{{ page.term }} · {{ page.venue }}</p>
+      {% endif %}
+    </header>
+    <div class="record-text prose">
+      {{ content }}
+      {% if page.citation %}<details class="citation"><summary>Recommended citation</summary><p>{{ page.citation }}</p></details>{% endif %}
+      {% if page.share %}
+        <details class="earlier-news record-share"><summary>Share this paper</summary>
+          {% assign share_url = page.url | absolute_url | url_encode %}
+          <p><a href="https://twitter.com/intent/tweet?url={{ share_url }}">X</a><a href="https://www.facebook.com/sharer/sharer.php?u={{ share_url }}">Facebook</a><a href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url }}">LinkedIn</a></p>
+        </details>
+      {% endif %}
+      {% if page.previous or page.next %}
+        {% if page.collection == 'publications' %}{% assign kind = 'paper' %}{% else %}{% assign kind = 'course' %}{% endif %}
+        <nav class="record-nav" aria-label="Other {{ page.collection }}">
+          {% if page.previous %}<a href="{{ page.previous.url | relative_url }}" title="{{ page.previous.title | escape }}">← Previous {{ kind }}</a>{% endif %}
+          {% if page.next %}<a href="{{ page.next.url | relative_url }}" title="{{ page.next.title | escape }}">Next {{ kind }} →</a>{% endif %}
+        </nav>
+      {% endif %}
+    </div>
+    {% if site.comments.provider and page.comments %}{% include comments.html %}{% endif %}
+  </article>
+</main>

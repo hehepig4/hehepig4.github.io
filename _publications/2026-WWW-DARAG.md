@@ -12,6 +12,9 @@ doi: '10.1145/3774904.3792430'
 arxivurl: 'https://arxiv.org/abs/2602.08545'
 codeurl: 'https://doi.org/10.5281/zenodo.18296495'
 dblpurl: 'https://dblp.org/rec/conf/www/ZengWWZYZY26.html'
+short_venue: "WWW 2026"
+issue_line: "pp. 2195–2206"
+byline: "Xingyuan Zeng, **Zuohan Wu**, Yue Wang, Chen Zhang, Quanming Yao, Libin Zheng, Jian Yin"
 citation: 'Xingyuan Zeng, Zuohan Wu, Yue Wang, Chen Zhang, Quanming Yao, Libin Zheng, Jian Yin. &quot;DA-RAG: Dynamic Attributed Community Search for Retrieval-Augmented Generation.&quot; <i>Proceedings of the ACM Web Conference 2026</i>, pp. 2195-2206, 2026.'
 ---
 
@@ -35,10 +38,6 @@ We evaluate DA-RAG on multiple datasets, demonstrating that it outperforms exist
 - **Paper**: [PDF](https://arxiv.org/pdf/2602.08545) · [arXiv:2602.08545](https://arxiv.org/abs/2602.08545)
 - **Code**: [Archived release on Zenodo](https://doi.org/10.5281/zenodo.18296495)
 - **DBLP**: [Publication record](https://dblp.org/rec/conf/www/ZengWWZYZY26.html)
-
-## Authors
-
-Xingyuan Zeng, **Zuohan Wu**, Yue Wang, Chen Zhang, Quanming Yao, Libin Zheng, Jian Yin
 
 ## BibTeX
 

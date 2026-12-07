@@ -1,0 +1,4 @@
+<li>
+  <time datetime="{{ include.item.month }}">{% if include.zh %}{{ include.item.month | append: '-01' | date: '%Y 年 %-m 月' }}{% else %}{{ include.item.month | append: '-01' | date: '%b %Y' }}{% endif %}</time>
+  <div>{% if include.zh %}{{ include.item.zh | markdownify }}{% else %}{{ include.item.en | markdownify }}{% endif %}</div>
+</li>

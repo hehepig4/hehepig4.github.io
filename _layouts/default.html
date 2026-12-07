@@ -1,31 +1,18 @@
 ---
 layout: compress
 ---
-
 {% include base_path %}
-
 <!doctype html>
-<html lang="{{ site.locale | slice: 0,2 }}" class="no-js">
+<html lang="{{ page.lang | default: site.locale }}" class="no-js">
   <head>
     {% include head.html %}
     {% include head/custom.html %}
   </head>
-
-  <body>
-
-    {% include browser-upgrade.html %}
+  <body class="academic-site">
+    <a class="skip-content" href="#main">{% if page.lang == 'zh-CN' %}跳至正文{% else %}Skip to content{% endif %}</a>
     {% include masthead.html %}
-
     {{ content }}
-
-    <div class="page__footer">
-      <footer>
-        {% include footer/custom.html %}
-        {% include footer.html %}
-      </footer>
-    </div>
-
+    {% include footer.html %}
     {% include scripts.html %}
-
   </body>
 </html>

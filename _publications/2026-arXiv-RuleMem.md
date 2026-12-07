@@ -9,6 +9,9 @@ publication_status: preprint
 paperurl: 'https://arxiv.org/abs/2609.03915'
 pdfurl: 'https://arxiv.org/pdf/2609.03915'
 arxivurl: 'https://arxiv.org/abs/2609.03915'
+short_venue: "arXiv preprint"
+issue_line: "arXiv:2609.03915"
+byline: "Xingyuan Zeng, **Zuohan Wu**, Yue Wang, Chen Zhang, Quanming Yao, Wei Liu, Jiuke Wang, Libin Zheng, Jian Yin"
 citation: 'Xingyuan Zeng, Zuohan Wu, Yue Wang, Chen Zhang, Quanming Yao, Wei Liu, Jiuke Wang, Libin Zheng, Jian Yin. &quot;RuleMem: Active Rule Memory for Long-Term Conversational Agents.&quot; <i>arXiv preprint arXiv:2609.03915</i>, 2026.'
 ---
 
@@ -31,10 +34,6 @@ The framework is evaluated on LoCoMo and LongMemEval_s*, with comparisons to exi
 - **Submitted**: September 3, 2026
 - **arXiv**: [2609.03915](https://arxiv.org/abs/2609.03915)
 - **Paper**: [PDF](https://arxiv.org/pdf/2609.03915)
-
-## Authors
-
-Xingyuan Zeng, **Zuohan Wu**, Yue Wang, Chen Zhang, Quanming Yao, Wei Liu, Jiuke Wang, Libin Zheng, Jian Yin
 
 ## BibTeX
 

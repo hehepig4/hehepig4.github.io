@@ -6,6 +6,11 @@ excerpt: 'This paper develops a deep reinforcement learning model with a multi-p
 date: 2025-06-01
 venue: 'IEEE Transactions on Knowledge and Data Engineering (TKDE)'
 paperurl: 'https://doi.org/10.1109/TKDE.2025.3551147'
+short_venue: "IEEE TKDE"
+issue_line: "37(6), 3298–3311"
+byline: "**Zuohan Wu**, Chen Jason Zhang, Han Yin, Rui Meng, Libin Zheng, Huaijie Zhu, Wei Liu"
+doi: "10.1109/TKDE.2025.3551147"
+dblpurl: "https://dblp.org/rec/journals/tkde/WuZYMZZL25.html"
 citation: 'Zuohan Wu, Chen Jason Zhang, Han Yin, Rui Meng, Libin Zheng, Huaijie Zhu, Wei Liu. &quot;DRLPG: Reinforced Opponent-Aware Order Pricing for Hub Mobility Services.&quot; <i>IEEE Transactions on Knowledge and Data Engineering</i>, vol. 37, no. 6, pp. 3298-3311, 2025.'
 ---
 
@@ -29,10 +34,6 @@ Building upon our previous work on opponent-aware pricing for hub mobility servi
 - **Year**: 2025
 - **DOI**: [10.1109/TKDE.2025.3551147](https://doi.org/10.1109/TKDE.2025.3551147)
 - **DBLP**: [Link](https://dblp.org/rec/journals/tkde/WuZYMZZL25.html)
-
-## Authors
-
-**Zuohan Wu**, Chen Jason Zhang, Han Yin, Rui Meng, Libin Zheng, Huaijie Zhu, Wei Liu
 
 ## Related Work
 

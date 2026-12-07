@@ -8,6 +8,10 @@ date: 2026-11-16
 venue: 'KDD 2027 (Research Track)'
 publication_status: accepted
 accepted: 'November 2026'
+short_venue: "KDD 2027"
+issue_line: "Research Track · Accepted"
+byline: "Liping Wang, **Zuohan Wu**, Cheng Zhang, Xujia Li<sup>&#42;</sup>, Lei Chen"
+author_note: "<sup>&#42;</sup>Corresponding author."
 citation: 'Liping Wang, Zuohan Wu, Cheng Zhang, Xujia Li, Lei Chen. &quot;GraphR²: Complexity-Aligned Hierarchical Learning for Generalizable and Compositional Graph Reasoning.&quot; <i>KDD 2027 (Research Track)</i>, accepted; to appear.'
 ---
 
@@ -20,9 +24,3 @@ GraphR² connects graph-task complexity to model and training design for general
 - **Venue**: KDD 2027 (Research Track)
 - **Status**: Accepted; to appear
 - **Accepted**: {{ page.accepted }}
-
-## Authors
-
-Liping Wang, **Zuohan Wu**, Cheng Zhang, Xujia Li<sup>&#42;</sup>, Lei Chen
-
-<sup>&#42;</sup>Corresponding author.

@@ -8,6 +8,10 @@ venue: 'IEEE Transactions on Knowledge and Data Engineering (TKDE)'
 publication_status: published
 paperurl: 'https://doi.org/10.1109/TKDE.2025.3641213'
 dblpurl: 'https://dblp.org/rec/journals/tkde/ZhangWZZCYS26.html'
+short_venue: "IEEE TKDE"
+issue_line: "38(3), 2079–2093"
+byline: "Xinyu Zhang, **Zuohan Wu**, Chen Jason Zhang, Libin Zheng, Peng Cheng, Jian Yin, Cyrus Shahabi"
+doi: "10.1109/TKDE.2025.3641213"
 citation: 'Xinyu Zhang, Zuohan Wu, Chen Jason Zhang, Libin Zheng, Peng Cheng, Jian Yin, Cyrus Shahabi. &quot;VPLight: A Reinforcement Learning Approach for Traffic Signal Control With Pedestrian Dynamics.&quot; <i>IEEE Transactions on Knowledge and Data Engineering</i>, vol. 38, no. 3, pp. 2079-2093, 2026.'
 ---
 
@@ -31,10 +35,6 @@ This paper proposes VPLight, a novel reinforcement learning approach for traffic
 - **Pages**: 2079-2093
 - **DOI**: [10.1109/TKDE.2025.3641213](https://doi.org/10.1109/TKDE.2025.3641213)
 - **DBLP**: [Publication record](https://dblp.org/rec/journals/tkde/ZhangWZZCYS26.html)
-
-## Authors
-
-Xinyu Zhang, **Zuohan Wu**, Chen Jason Zhang, Libin Zheng, Peng Cheng, Jian Yin, Cyrus Shahabi
 
 ## BibTeX
 

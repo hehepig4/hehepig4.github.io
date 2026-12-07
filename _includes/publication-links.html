@@ -2,25 +2,25 @@
 {% if publication.pdfurl or publication.doi or publication.proceedingsurl or publication.anthologyurl or publication.arxivurl or publication.codeurl or publication.dblpurl %}
 <p class="publication__links">
   {% if publication.pdfurl %}
-    <a class="btn btn--inverse btn--small" href="{% unless publication.pdfurl contains '://' %}{{ site.baseurl }}{% endunless %}{{ publication.pdfurl }}">PDF</a>
+    <a class="resource-link" href="{% unless publication.pdfurl contains '://' %}{{ site.baseurl }}{% endunless %}{{ publication.pdfurl }}">PDF</a>
   {% endif %}
   {% if publication.doi %}
-    <a class="btn btn--inverse btn--small" href="https://doi.org/{{ publication.doi }}">DOI</a>
+    <a class="resource-link" href="https://doi.org/{{ publication.doi }}">DOI</a>
   {% endif %}
   {% if publication.proceedingsurl %}
-    <a class="btn btn--inverse btn--small" href="{{ publication.proceedingsurl }}">Proceedings</a>
+    <a class="resource-link" href="{{ publication.proceedingsurl }}">Proceedings</a>
   {% endif %}
   {% if publication.anthologyurl %}
-    <a class="btn btn--inverse btn--small" href="{{ publication.anthologyurl }}">ACL Anthology</a>
+    <a class="resource-link" href="{{ publication.anthologyurl }}">ACL Anthology</a>
   {% endif %}
   {% if publication.arxivurl %}
-    <a class="btn btn--inverse btn--small" href="{{ publication.arxivurl }}">{{ publication.arxiv_label | default: 'arXiv' }}</a>
+    <a class="resource-link" href="{{ publication.arxivurl }}">{{ publication.arxiv_label | default: 'arXiv' }}</a>
   {% endif %}
   {% if publication.codeurl %}
-    <a class="btn btn--inverse btn--small" href="{{ publication.codeurl }}">Code</a>
+    <a class="resource-link" href="{{ publication.codeurl }}">Code</a>
   {% endif %}
   {% if publication.dblpurl %}
-    <a class="btn btn--inverse btn--small" href="{{ publication.dblpurl }}">DBLP</a>
+    <a class="resource-link" href="{{ publication.dblpurl }}">DBLP</a>
   {% endif %}
 </p>
 {% endif %}

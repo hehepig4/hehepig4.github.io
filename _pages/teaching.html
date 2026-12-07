@@ -1,13 +1,18 @@
 ---
-layout: archive
-title: "Teaching"
+layout: academic
+title: Teaching
 permalink: /teaching/
-author_profile: true
 ---
-
-{% include base_path %}
-
-{% assign courses = site.teaching | sort: 'date' | reverse %}
-{% for post in courses %}
-  {% include archive-single.html %}
-{% endfor %}
+<div class="course-index">
+  {% assign courses = site.teaching | sort: 'date' | reverse %}
+  {% for course in courses %}
+    <article class="course-row">
+      <div class="course-term"><span>{{ course.term }}</span><small>{{ course.venue }}</small></div>
+      <div class="course-copy">
+        <h2><a href="{{ course.url | relative_url }}">{{ course.title | escape }}</a></h2>
+        <p>{{ course.excerpt | escape }}</p>
+      </div>
+      <span class="course-arrow" aria-hidden="true">→</span>
+    </article>
+  {% endfor %}
+</div>

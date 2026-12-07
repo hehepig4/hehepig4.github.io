@@ -14,6 +14,10 @@ proceedingsurl: 'https://www.vldb.org/pvldb/volumes/20/#issue-3'
 # The publisher lists this DOI. Enable the DOI button once it resolves.
 assigned_doi: '10.14778/3860016.3860042'
 codeurl: 'https://github.com/hehepig4/saturn'
+short_venue: "PVLDB · VLDB 2027"
+issue_line: "20(3), 811–825 · Nov 2026"
+byline: "**Zuohan Wu**, Jiachuan Wang, Jiake Ge, Xujia Li<sup>&#42;</sup>, Libin Zheng, Yongqi Zhang, Shuangyin Li, Lei Chen"
+author_note: "<sup>&#42;</sup>Corresponding author."
 citation: 'Zuohan Wu, Jiachuan Wang, Jiake Ge, Xujia Li, Libin Zheng, Yongqi Zhang, Shuangyin Li, Lei Chen. &quot;Saturn: Agentic Natural Language-Driven Tabular Data Discovery.&quot; <i>Proceedings of the VLDB Endowment</i>, vol. 20, no. 3, pp. 811–825, November 2026 (VLDB 2027). DOI: 10.14778/3860016.3860042.'
 ---
 
@@ -30,12 +34,6 @@ Saturn is an expert-inspired, training-free pipeline for natural-language-driven
 - **Paper**: [Official PVLDB PDF]({{ page.pdfurl }}) · [Camera-ready PDF](/files/2026-PVLDB-Saturn.pdf)
 - **DOI**: {{ page.assigned_doi }}
 - **Code**: [GitHub](https://github.com/hehepig4/saturn)
-
-## Authors
-
-**Zuohan Wu**, Jiachuan Wang, Jiake Ge, Xujia Li<sup>&#42;</sup>, Libin Zheng, Yongqi Zhang, Shuangyin Li, Lei Chen
-
-<sup>&#42;</sup>Corresponding author.
 
 ## BibTeX
 

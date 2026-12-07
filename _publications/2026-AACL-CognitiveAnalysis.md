@@ -17,6 +17,10 @@ anthologyurl: 'https://aclanthology.org/2026.findings-aacl.229/'
 arxivurl: 'https://arxiv.org/abs/2512.00729'
 arxiv_label: 'Earlier arXiv version'
 codeurl: 'https://github.com/hehepig4/psyche'
+short_venue: "Findings of IJCNLP-AACL 2026"
+issue_line: "pp. 4530–4548 · Nov 2026"
+byline: "Yuxiang Chen<sup>&#42;</sup>, **Zuohan Wu**<sup>&#42;</sup>, Ziwei Wang, Xiangning Yu, Xujia Li<sup>&#8224;</sup>, Linyi Yang, Mengyue Yang, Jun Wang, Lei Chen"
+author_note: "<sup>&#42;</sup>Equal contribution. <sup>&#8224;</sup>Corresponding author."
 citation: 'Yuxiang Chen<sup>&#42;</sup>, Zuohan Wu<sup>&#42;</sup>, Ziwei Wang, Xiangning Yu, Xujia Li, Linyi Yang, Mengyue Yang, Jun Wang, Lei Chen. &quot;Superficial Reflection or Genuine Thought? A Fine-Grained Cognitive Analysis of Large Reasoning Models.&quot; <i>Findings of the Association for Computational Linguistics: IJCNLP-AACL 2026</i>, pp. 4530-4548, 2026. Association for Computational Linguistics. DOI: 10.18653/2026.findings-aacl.229. <sup>&#42;</sup>Equal contribution.'
 ---
 
@@ -44,12 +48,6 @@ Motivated by the observed human-like behaviours in Large Reasoning Models (LRMs)
 - **Paper**: [Official proceedings PDF](https://aclanthology.org/2026.findings-aacl.229.pdf)
 - **Code and data**: [GitHub](https://github.com/hehepig4/psyche)
 - **Earlier version**: [arXiv:2512.00729](https://arxiv.org/abs/2512.00729), originally titled *Probing the "Psyche" of Large Reasoning Models: Understanding Through a Human Lens* (2025).
-
-## Authors
-
-Yuxiang Chen<sup>&#42;</sup>, **Zuohan Wu**<sup>&#42;</sup>, Ziwei Wang, Xiangning Yu, Xujia Li<sup>&#8224;</sup>, Linyi Yang, Mengyue Yang, Jun Wang, Lei Chen
-
-<sup>&#42;</sup>Equal contribution. <sup>&#8224;</sup>Corresponding author.
 
 ## BibTeX
 

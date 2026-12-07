@@ -11,6 +11,9 @@ pdfurl: 'https://dominatorx.github.io/files/26ICDE-p.pdf'
 doi: '10.1109/ICDE65706.2026.00056'
 codeurl: 'https://github.com/hehepig4/maidlog'
 dblpurl: 'https://dblp.org/rec/conf/icde/WuWZZLC26.html'
+short_venue: "ICDE 2026"
+issue_line: "pp. 671–684"
+byline: "**Zuohan Wu**, Jiachuan Wang, Libin Zheng, Yongqi Zhang, Shuangyin Li, Lei Chen"
 citation: 'Zuohan Wu, Jiachuan Wang, Libin Zheng, Yongqi Zhang, Shuangyin Li, Lei Chen. &quot;Efficient Zero-Shot and Label-free Log Anomaly Detection for Resource-Constrained Systems.&quot; <i>2026 IEEE 42nd International Conference on Data Engineering (ICDE)</i>, pp. 671-684, 2026.'
 ---
 
@@ -38,10 +41,6 @@ This design combines zero-shot transfer and label-free training with efficient i
 - **Paper**: [PDF](https://dominatorx.github.io/files/26ICDE-p.pdf)
 - **Code**: [GitHub](https://github.com/hehepig4/maidlog)
 - **DBLP**: [Publication record](https://dblp.org/rec/conf/icde/WuWZZLC26.html)
-
-## Authors
-
-**Zuohan Wu**, Jiachuan Wang, Libin Zheng, Yongqi Zhang, Shuangyin Li, Lei Chen
 
 ## BibTeX
 

@@ -1,23 +1,19 @@
-{% include base_path %}
-
-<div class="masthead">
-  <div class="masthead__inner-wrap">
-    <div class="masthead__menu">
-      <nav id="site-nav" class="greedy-nav">
-        <button><div class="navicon"></div></button>
-        <ul class="visible-links">
-          <li class="masthead__menu-item masthead__menu-item--lg"><a href="{{ base_path }}/">{{ site.title }}</a></li>
-          {% for link in site.data.navigation.main %}
-            {% if link.url contains 'http' %}
-              {% assign domain = '' %}
-              {% else %}
-              {% assign domain = base_path %}
-            {% endif %}
-            <li class="masthead__menu-item"><a href="{{ domain }}{{ link.url }}">{{ link.title }}</a></li>
-          {% endfor %}
-        </ul>
-        <ul class="hidden-links hidden"></ul>
-      </nav>
-    </div>
+{% assign zh = false %}
+{% if page.lang == 'zh-CN' %}{% assign zh = true %}{% endif %}
+{% assign is_home = false %}
+{% if page.layout == 'profile' %}{% assign is_home = true %}{% endif %}
+<header class="site-bar">
+  <div class="site-width site-bar-inner">
+    <a class="wordmark" href="{% if zh %}{{ '/zh/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}" aria-label="{% if zh %}吴左晗 · 首页{% else %}Zuohan Wu · Home{% endif %}">
+      <span class="monogram" aria-hidden="true">Zw</span>
+      <span>{% if zh %}吴左晗{% else %}Zuohan Wu{% endif %}</span>
+    </a>
+    <nav class="main-links" aria-label="{% if zh %}主导航{% else %}Main navigation{% endif %}">
+      <a href="{% if zh %}{{ '/zh/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}"{% if is_home %} aria-current="page"{% endif %}>{% if zh %}首页{% else %}About{% endif %}</a>
+      {% for item in site.data.navigation.main %}
+        <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% elsif item.url == '/publications/' and page.collection == 'publications' %} aria-current="location"{% elsif item.url == '/teaching/' and page.collection == 'teaching' %} aria-current="location"{% endif %}>{% if zh %}{% case item.title %}{% when 'Publications' %}论文{% when 'Teaching' %}教学{% when 'CV' %}简历{% else %}{{ item.title }}{% endcase %}{% else %}{{ item.title }}{% endif %}</a>
+      {% endfor %}
+      {% if zh %}<a class="language-link" href="{{ '/' | relative_url }}" hreflang="en" lang="en">English</a>{% else %}<a class="language-link" href="{{ '/zh/' | relative_url }}" hreflang="zh-CN" lang="zh-CN" aria-label="中文首页">中文</a>{% endif %}
+    </nav>
   </div>
-</div>
+</header>

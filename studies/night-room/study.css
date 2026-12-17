@@ -39,9 +39,4 @@ dialog::backdrop{background:#17122230}
 .paper-record{align-self:start;background:linear-gradient(110deg,#272432f3,#302735e8);padding:clamp(23px,3.7vw,63px);box-shadow:0 12px 30px #110f2338;border-top:1px solid #b49681}
 .paper-record .imprint{color:var(--gold)}.paper-record h3{font-size:clamp(24px,2.7vw,42px);letter-spacing:-.025em;line-height:1.16;margin:.45em 0}
 .paper-record .byline{font-size:15px;color:var(--muted);line-height:1.6}.paper-record p{margin:1em 0}.paper-record .action-links{color:var(--mint)}
-#cv{background:linear-gradient(115deg,#1c1929e0,#302b3ba3);padding-bottom:70px}.vita-sheet{max-width:860px;margin:auto;color:#302e32;font:15px/1.46 var(--sans);padding:clamp(20px,4.2vw,60px);box-shadow:0 9px 38px #16132768;background-color:#f5f2e9;background-image:repeating-linear-gradient(112deg,#7a725405 0 1px,transparent 1px 5px),repeating-linear-gradient(6deg,transparent 0 3px,#9b8d7106 4px,transparent 5px),radial-gradient(ellipse at 90% 3%,#cedbd943,transparent 38%)}
-.vita-header{display:flex;justify-content:space-between;gap:15px;align-items:flex-start;border-bottom:1px solid #a4a19a;padding-bottom:9px}.vita-header img{object-fit:cover}.vita-header h1,.vita-header p,.vita-copy p{margin:3px 0}.vita-label{font-size:13px;text-transform:uppercase;letter-spacing:.075em}.vita-sheet .vita-copy h2{font-size:21px;margin:20px 0 5px}.vita-copy h3{font-size:16px;margin:.6em 0 .25em}.vita-copy ul{padding-left:20px;margin:.3em 0}.vita-copy li{margin:.20em 0}
-
-
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
-@media(max-width:650px){.vita-sheet{font-size:13px;padding:18px}.vita-header img{width:54px;height:65px}.vita-header h1{font-size:23px}}

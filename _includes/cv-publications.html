@@ -1,25 +1,53 @@
-{% assign groups = 'conference,journal,preprint,patent' | split: ',' %}
-{% assign headings = 'Conference Papers,Journal Papers,Preprints,Patents' | split: ',' %}
 {% assign sorted_papers = site.publications | sort: 'date' | reverse %}
+{% assign saw_journal = false %}
+{% assign saw_conference = false %}
+{% assign groups = 'papers,preprint' | split: ',' %}
 {% for group in groups %}
-<h3 id="{{ headings[forloop.index0] | slugify }}">{{ headings[forloop.index0] }}</h3>
-<ul class="cv-pubs">
-  {% for paper in sorted_papers %}
-    {% assign work = site.data.workbench | where: 'paper', paper.url | first %}
-    {% if work.category == group %}
-    <li>
-      <strong class="cv-paper-title">{{ paper.title | escape }}</strong>
-      <span class="cv-authors">{{ paper.byline | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span>
-      <span class="cv-citation">{{ paper.cv_reference | escape }}</span>
-      {% if paper.author_note %}<small class="cv-author-note">{{ paper.author_note }}</small>{% endif %}
-    </li>
-    {% endif %}
-  {% endfor %}
-  {% if group == 'patent' %}
-    {% assign patents = site.data.workbench | where: 'category', 'patent' %}
-    {% for item in patents %}
-    <li><strong class="cv-paper-title">{{ item.title | escape }}</strong><span class="cv-authors">{{ item.byline | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span><span class="cv-citation">{{ item.venue | escape }}</span></li>
+  <div class="cv-pubs cv-{{ group }}"{% if group == 'preprint' %} id="preprints"{% endif %}>
+    {% for paper in sorted_papers %}
+      {% assign work = site.data.workbench | where: 'paper', paper.url | first %}
+      {% if group == 'preprint' and work.category != 'preprint' %}{% continue %}{% endif %}
+      {% if group == 'papers' and work.category == 'preprint' %}{% continue %}{% endif %}
+      {% assign venue = paper.cv_reference | default: paper.short_venue | split: ' · ' %}
+      {% comment %}Keep the previous section links pointing at the first work of each type.{% endcomment %}
+      {% assign anchor = nil %}
+      {% if work.category == 'journal' and saw_journal == false %}
+        {% assign anchor = 'journal-papers' %}{% assign saw_journal = true %}
+      {% elsif work.category == 'conference' and saw_conference == false %}
+        {% assign anchor = 'conference-papers' %}{% assign saw_conference = true %}
+      {% endif %}
+      <div class="cv-row"{% if anchor %} id="{{ anchor }}"{% endif %}>
+        <div class="cv-label">{{ venue[0] | escape }}{% for detail in venue offset:1 %}<small>{{ detail | escape }}</small>{% endfor %}</div>
+        <div>
+          {%- assign words = paper.title | split: ' ' -%}
+          <strong class="cv-paper-title">
+            {%- for word in words -%}
+              {%- if word contains '-' -%}<span>{{ word | escape }}</span>{%- else -%}{{ word | escape }}{%- endif -%}
+              {%- unless forloop.last %}{{ ' ' }}{% endunless -%}
+            {%- endfor -%}
+          </strong>
+          {% assign byline = paper.byline | replace: '<sup>&#8224;</sup>', '' %}
+          {% unless paper.author_note contains 'Equal contribution' %}{% assign byline = byline | replace: '<sup>&#42;</sup>', '' %}{% endunless %}
+          <div class="cv-authors">
+            {% include byline-names.html names=byline %}
+            {% if paper.author_note contains 'Equal contribution' %}<small><sup>*</sup> Equal contribution</small>{% endif %}
+          </div>
+        </div>
+      </div>
     {% endfor %}
-  {% endif %}
-</ul>
+  </div>
 {% endfor %}
+{% assign patents = site.data.workbench | where: 'category', 'patent' %}
+{% if patents.size > 0 %}
+<div class="cv-pubs cv-patent" id="patents">
+  {% for work in patents %}
+    <div class="cv-row">
+      <div class="cv-label">Patent application<small>{{ work.issue_line | escape }}</small></div>
+      <div>
+        <strong class="cv-paper-title">{{ work.title | escape }}</strong>
+        <div class="cv-authors">{% include byline-names.html names=work.byline %}</div>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+{% endif %}

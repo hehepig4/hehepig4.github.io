@@ -8,7 +8,7 @@ branches:
     at: [34, 30]
     portrait: [18, 24]
     nodes:
-      - { key: dsaa6100, at: [19, 18], portrait: [14, 9] }
+      - { key: dsaa6100, at: [21, 19], portrait: [14, 9] }
       - { key: ufug1601, at: [11, 39], portrait: [43, 16] }
   - key: work
     route: work
@@ -41,7 +41,7 @@ branches:
     at: [32, 58]
     portrait: [18, 47]
     nodes:
-      - { key: reviewing, at: [13, 54], portrait: [37, 52] }
+      - { key: reviewing, at: [13, 54], portrait: [40, 51] }
       - { key: conferences, at: [23, 72], portrait: [16, 63] }
 # The three dates are non-interactive junctions. Routes come from the event year.
 conference_years:
@@ -49,9 +49,15 @@ conference_years:
   '2024': { at: [49, 34], portrait: [73, 44] }
   '2026': { at: [69, 57], portrait: [48, 70] }
 conference_stops:
-  aacl-ijcnlp-2026: { at: [79, 39], portrait: [78, 62] }
-  vldb-2026: { at: [87, 64], portrait: [76, 85] }
-  icde-2026: { at: [66, 79], portrait: [23, 85] }
-  vldb-2024: { at: [59, 17], portrait: [79, 24] }
-  icde-2023: { at: [15, 40], portrait: [16, 16] }
-  ndbc-2023: { at: [16, 71], portrait: [16, 51] }
+  adc-2026:
+    at: [71, 22]
+    portrait: [18, 65]
+    name: Australasian Database Conference
+    date: { en: "15–17 December 2026", zh-CN: 2026 年 12 月 15–17 日 }
+    url: https://adc-conference.github.io/2026/
+  aacl-ijcnlp-2026: { at: [84, 39], portrait: [80, 64] }
+  vldb-2026: { at: [86, 68], portrait: [75, 86] }
+  icde-2026: { at: [65, 81], portrait: [24, 86] }
+  vldb-2024: { at: [55, 15], portrait: [80, 20] }
+  icde-2023: { at: [15, 36], portrait: [16, 17] }
+  ndbc-2023: { at: [16, 71], portrait: [15, 45] }

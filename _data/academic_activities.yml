@@ -19,17 +19,20 @@ service:
         entries: [WWW 2027]
       - en: Journal Reviewer
         zh-CN: 期刊审稿
+        cv_label: TKDE
         entries: [IEEE Transactions on Knowledge and Data Engineering (TKDE)]
   - key: conferences
     en: Conferences
     zh-CN: 会议活动
     records:
       - en: Conference Volunteer
+        kind: volunteer
         zh-CN: 会议志愿者
         entries: [VLDB 2024]
       - en: Conference Attendance
-        zh-CN: 会议参会
-        entries: [AACL-IJCNLP 2026, VLDB 2026, ICDE 2026, ICDE 2023, NDBC 2023]
+        kind: attendance
+        zh-CN: 参会记录
+        entries: [ADC 2026, AACL-IJCNLP 2026, VLDB 2026, ICDE 2026, ICDE 2023, NDBC 2023]
 awards:
   - key: cumcm
     icon: '&#xf091;'
@@ -38,6 +41,7 @@ awards:
       title: National First Prize
       event: China Undergraduate Mathematical Contest in Modeling (CUMCM)
       date: Nov. 2021
+      cv_date: "2021"
       note: Ranked top 0.65% among approximately 49,000 participating teams nationwide.
     zh-CN:
       short: 数学建模
@@ -64,6 +68,7 @@ awards:
       title: Outstanding Student Scholarship
       event: Sun Yat-sen University
       date: 2020, 2021 & 2022
+      cv_date: 2020–2022
       note: Awarded three times.
     zh-CN:
       short: 学生奖学金

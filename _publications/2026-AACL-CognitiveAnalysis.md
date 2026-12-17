@@ -15,7 +15,7 @@ anthologyurl: 'https://aclanthology.org/2026.findings-aacl.229/'
 arxivurl: 'https://arxiv.org/abs/2512.00729'
 arxiv_label: 'Earlier arXiv version'
 codeurl: 'https://github.com/hehepig4/psyche'
-cv_reference: "Findings of IJCNLP-AACL 2026 · pp. 4530–4548"
+cv_reference: "IJCNLP-AACL 2026 · Findings"
 short_venue: "Findings of IJCNLP-AACL 2026"
 issue_line: "pp. 4530–4548 · Nov 2026"
 byline: "Yuxiang Chen<sup>&#42;</sup>, **Zuohan Wu**<sup>&#42;</sup>, Ziwei Wang, Xiangning Yu, Xujia Li<sup>&#8224;</sup>, Linyi Yang, Mengyue Yang, Jun Wang, Lei Chen"

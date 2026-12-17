@@ -1,4 +1,10 @@
 {% assign courses = site.teaching | sort: 'date' | reverse %}
-<ul>{% for course in courses %}
-  <li><strong>{{ course.title | escape }}</strong> · {{ course.term | escape }} · {{ course.venue | escape }}<br>{{ course.excerpt | escape }}</li>
-{% endfor %}</ul>
+{% for course in courses %}
+  {% assign parts = course.title | split: ' — ' %}
+  <div class="cv-row">
+    <span class="cv-label">{{ course.term | escape }}</span>
+    <div>
+      <strong>{{ parts[0] | escape }}</strong>{% if parts[1] %} · {{ parts[1] | escape }}{% endif %}
+    </div>
+  </div>
+{% endfor %}

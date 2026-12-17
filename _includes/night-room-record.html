@@ -16,12 +16,9 @@
     {% if paper.ccf_rank %}<span class="rank-token" title="{{ paper.ccf_venue | default: paper.short_venue | escape }} · CCF-{{ paper.ccf_rank }}"><span aria-hidden="true">✦</span> CCF-{{ paper.ccf_rank }}</span>{% endif %}
   </header>
   <h3 id="title-{{ item.key }}" lang="en">{{ paper.title | default: item.title | escape }}</h3>
-  {% if paper %}{% include paper-byline.html paper=paper %}{% else %}<div class="byline" lang="en">{{ item.byline | markdownify }}</div>{% endif %}
-  {% unless paper %}<p class="entry-summary">{{ summary | escape }}</p>{% endunless %}
-  <ul class="traits" aria-label="{{ ui.keywords }}"><li class="status-trait">{{ ui.status[status_key] }}</li>{% for term in keywords %}<li>{{ term | escape }}</li>{% endfor %}</ul>
-  {% if paper %}<div class="quest-chapters">{% include night-room-chapters.html paper=paper item=item ui=ui zh=include.zh %}</div>{% endif %}
+  {% if paper %}{% include paper-byline.html paper=paper %}{% else %}<div class="byline" lang="en">{% include byline-names.html names=item.byline %}</div>{% endif %}
+  {% if paper.pdfurl or paper.codeurl or paper.proceedingsurl or paper.anthologyurl or paper.arxivurl or paper.doi or paper.dblpurl or item.url %}
   <section class="record-resources" aria-label="{{ ui.resources }}">
-    <h4>{{ ui.resources }}</h4>
     <div class="resource-tray">
       {% if paper %}
         {% if paper.pdfurl %}{% include night-room-reward.html kind="pdf" href=paper.pdfurl icon="&#xf1c1;" label="PDF" %}{% endif %}
@@ -36,6 +33,10 @@
       {% endif %}
     </div>
   </section>
+  {% endif %}
+  {% unless paper %}<p class="entry-summary">{{ summary | escape }}</p>{% endunless %}
+  <ul class="traits" aria-label="{{ ui.keywords }}"><li class="status-trait">{{ ui.status[status_key] }}</li>{% for term in keywords %}<li>{{ term | escape }}</li>{% endfor %}</ul>
+  {% if paper %}<div class="quest-chapters">{% include night-room-chapters.html paper=paper item=item ui=ui zh=include.zh %}</div>{% endif %}
 </article>
 <template id="slip-{{ item.key }}">
   <p class="imprint">{{ paper.short_venue | default: ui.patent_venue | escape }}</p>

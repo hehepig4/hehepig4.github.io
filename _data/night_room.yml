@@ -5,18 +5,22 @@ en:
   thrust: Data Science & Analytics
   keywords: Research keywords
   resources: Resources
+  copy_bibtex: Copy BibTeX
+  copied: Copied
+  select_copy: Selected. Copy the text.
   proceedings: Proceedings
   earlier_arxiv: Earlier arXiv
   status: { application: Published application, published: Published, accepted: Accepted, preprint: Preprint }
   collaboration: Collaboration
   sky_back: All branches
   attendance_short: Attendee
+  conference_site: Conference website
   volunteer_short: Volunteer
   service: Academic service
   teaching_branch: Teaching
   other_locale: zh-CN
   other_name: 中文
-  other_label: Switch to Chinese
+  other_label: 中文 · 切换到中文
   other_path: /studies/night-room/zh/
   title: Zuohan Wu · Personal Page
   name: Zuohan Wu
@@ -32,7 +36,7 @@ en:
   email: Email
   room: The study
   room_alt: A study in Guangzhou on a rainy night. A desk lamp lights a punch-card reader and an open notebook. A violet CRT glows by the window.
-  inventory: Publication index
+  inventory: Browse by category
   entry_details: View entry
   activity_details: View experience
   paper_details: Paper details
@@ -53,11 +57,20 @@ en:
   profile_more: Full biography
   progress: Field notes
   print_cv: Print A4
-  progress_label: Room objects inspected
   interests: Research interests
   game: { open: Play the pig runner, title: Moonlit Garden, start: Start, retry: Try again, over: Run complete, paused: Paused, resume: Resume, jump: Jump, duck: Duck, score: Distance, unavailable: Could not load the garden. Click to retry. }
-  game_hint: Hold jump to go higher. Press down in the air to dive.
-  notes_empty: Open an object in the study to add it here.
+  welcome_title: Welcome to my study
+  welcome_text: Pick an object to explore my work. Open Field notes for a clue, or tap the pig to play.
+  welcome_enter: Explore the room
+  welcome_papers: Browse publications
+  notes_next: Next clue
+  notes_show: Show me
+  notes_complete: You found everything!
+  notes_guide: How to explore
+  arcade_prompt: Hold to jump higher. Press ↓ to land early.
+  arcade_replay: Distance
+  arcade_pause: Pause
+  arcade_best: Best
   news: News
   earlier: Earlier news
   full_cv: Full CV
@@ -68,19 +81,23 @@ zh-CN:
   lab: 大数据研究所
   thrust: 数据科学与分析学域
   keywords: 研究关键词
-  resources: 研究资料
+  resources: 相关资源
+  copy_bibtex: 复制 BibTeX
+  copied: 已复制
+  select_copy: 已选中，请复制
   proceedings: 论文集
   earlier_arxiv: 早期 arXiv 版本
   status: { application: 申请已公开, published: 已发表, accepted: 已接收, preprint: 预印本 }
   collaboration: 学术合作
   sky_back: 返回全图
   attendance_short: 参会
+  conference_site: 会议官网
   volunteer_short: 志愿者
   service: 学术服务
   teaching_branch: 教学
   other_locale: en
   other_name: EN
-  other_label: 切换到英文
+  other_label: EN · Switch to English
   other_path: /studies/night-room/en/
   title: 吴左晗 · 个人主页
   name: 吴左晗
@@ -117,11 +134,20 @@ zh-CN:
   profile_more: 完整介绍
   progress: 探索手记
   print_cv: 打印 A4
-  progress_label: 已查看的房间物件
   interests: 研究兴趣
   game: { open: 玩小猪跑酷, title: 月下菜园, start: 开始, retry: 再跑一次, over: 本次结束, paused: 已暂停, resume: 继续, jump: 跳跃, duck: 低伏, score: 距离, unavailable: 菜园加载失败，点击重试。 }
-  game_hint: 长按跳得更高，空中按下可快速落地。
-  notes_empty: 点开房间里的物件，就会记在这里。
+  welcome_title: 欢迎来我的书房
+  welcome_text: 点选物件，看看我的研究和经历。翻开手记找线索，点小猪玩一局。
+  welcome_enter: 探索书房
+  welcome_papers: 查看论文
+  notes_next: 下一条线索
+  notes_show: 指给我看
+  notes_complete: 全部找到了！
+  notes_guide: 探索指南
+  arcade_prompt: 长按高跳，空中按下快速落地。
+  arcade_replay: 本次距离
+  arcade_pause: 暂停
+  arcade_best: 最远
   news: 近况
   earlier: 往期动态
   full_cv: 完整简历

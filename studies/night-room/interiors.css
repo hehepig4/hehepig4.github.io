@@ -41,22 +41,23 @@
 .rank-token {display:inline-flex;align-items:center;gap:.4em;margin-left:auto;flex:none;padding:4px 9px;color:#ffe0a5;background:#4c3e31;border:1px solid #bb9864;border-radius:1px;box-shadow:inset 0 0 0 2px #483e3b;font-weight:650;font-size:14px}
 .rank-token span {color:#f4c679}
 .paper-record h3 {margin:.65em 0 .4em;font-size:clamp(26px,2.84vw,46px);line-height:1.12;text-wrap:pretty;overflow-wrap:break-word}
-.paper-record .byline p {line-height:1.5;margin:.6em 0 0}.paper-record .author-note {color:#cbbfcb;font-size:12px;margin:.35em 0}
+.paper-record .byline p span {white-space:nowrap}
+.paper-record .byline p {line-height:1.5;margin:.6em 0 0}
+.paper-record .author-note {color:#cbbfcb;font-size:12px;margin:.35em 0}
 .paper-record .entry-summary {line-height:1.58;max-width:70ch;margin:1em 0}
 .traits {list-style:none;display:flex;gap:6px 8px;flex-wrap:wrap;padding:0;margin:16px 0 23px}
 .traits li {color:#cfdfdf;border:1px solid #817f8a75;padding:2px 8px;font-size:13px;border-radius:2px;background:linear-gradient(135deg,#34313f,#302c3a)}
 .traits .status-trait {color:#e1ca9f;border-color:#a88c5e80}
-.record-resources {border-top:1px solid #9681856e;padding-top:13px}
-.record-resources h4 {font-size:15px;color:var(--muted);margin:0 0 8px;letter-spacing:.02em}
+.record-resources {margin-block:17px 15px}
 .resource-tray {display:flex;flex-wrap:wrap;gap:7px 10px}
-.resource-item {display:inline-flex;align-items:center;gap:7px;min-height:37px;color:#ede1d0;background:#302d39;border:1px solid #82716e99;border-radius:2px;padding:2px 10px 2px 4px;text-decoration:none;font-weight:600;font-size:14px}
+.resource-item {display:inline-flex;align-items:center;gap:7px;min-height:40px;color:#f8edde;background:#36323f;border:1px solid #a58e8199;border-radius:2px;padding:2px 10px 2px 4px;text-decoration:none;font-weight:600;font-size:14px}
 .resource-glyph {display:grid;place-items:center;min-width:26px;height:26px;background:#493c48;color:#d9badc;box-shadow:inset 0 0 0 1px #9c89904f;font:14px Solid}
 .resource-item.pdf .resource-glyph {color:#ebafb0;background:#523b44}
 .resource-item.code .resource-glyph {color:#abded3;background:#304744}
 .resource-item.catalog .resource-glyph,.resource-item.index .resource-glyph {color:#bdc9f3;background:#374053}
 .resource-item.identifier .resource-glyph,.resource-item.file .resource-glyph {color:#e8c68c;background:#4e4237}
 .resource-item:is(:hover,:focus-visible) {border-color:var(--gold);color:#ffe1a8;transform:translateY(-1px)}
-#cv #internship {scroll-margin-top:calc(var(--board-height,120px) + 15px)}
+
 @media(max-width:700px) {
  .station {padding:calc(var(--board-height,150px) + 10px) 12px 35px}
  .equipment {display:block}
@@ -69,7 +70,7 @@
  .entry-top {gap:8px}.entry-art {width:40px;height:38px}.entry-imprint {font-size:12px}.entry-venue {font-size:14px}.rank-token {font-size:12px;padding:3px 5px}
  .paper-record h3 {font-size:clamp(23px,6.7vw,32px)}.paper-record .byline {font-size:14px}.paper-record .entry-summary {font-size:15px}
  .traits {margin:12px 0 16px}.traits li {font-size:12px}
- .resource-tray {gap:6px}.resource-item {font-size:13px}
+ .resource-tray {gap:7px}.resource-item {font-size:13px;padding:4px 8px 4px 5px;min-height:41px}
 
 }
 @media(prefers-reduced-motion:reduce) {.resource-item {transition:none}}

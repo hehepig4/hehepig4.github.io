@@ -11,6 +11,30 @@ const paperCards = all('[data-record]');
 const skillCards = all('[data-skill]');
 let activePaper = paperCards[0].dataset.record;
 let inspectionTrigger = null;
+// Clipboard writes need a secure context. Leave the exact citation selected on older browsers.
+for (const copy of all('.copy-bib')) {
+  const label = copy.querySelector('[aria-live]');
+  const original = label.textContent;
+  let timer;
+  copy.addEventListener('click',async () => {
+    const code = copy.closest('.quest-file').querySelector('pre code,pre');
+    if (!code) return;
+    try {
+      await navigator.clipboard.writeText(code.textContent.trim());
+      label.textContent = copy.dataset.done;
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(code);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      label.textContent = copy.dataset.fallback;
+    }
+    clearTimeout(timer);
+    timer = setTimeout(() => { label.textContent = original; },2200);
+  });
+}
+
 const indexFold = one('.index-fold');
 const narrowPage = matchMedia('(max-width: 700px)');
 function sizeIndex() { indexFold.open = !narrowPage.matches; }
@@ -69,81 +93,218 @@ function updateLanguageLinks(hash) {
   for (const link of languages) link.hash = hash;
 }
 
+const welcome = one('#welcome');
+const welcomedKey = 'night-room.welcomed';
 const progressMeter = one('.field-progress');
-const discoverable = new Set(all('.scene-targets [data-item]').map(item => item.dataset.item));
+const sceneLinks = all('.scene-targets a[data-item]');
+const objects = new Map(sceneLinks.map(link => [link.dataset.item, link]));
 const visitPrefix = 'night-room.inspected.';
 const inspected = new Set();
-const lastVisitKey = 'night-room.last-object';
-let lastVisit = null;
 const notes = one('.field-notes');
 const notesToggle = one('.notes-toggle');
 const spread = one('.journal-spread');
+const findButton = one('.notes-find');
+const beacon = one('.clue-beacon');
 let notesPinned = false;
+let fromGuide = false;
 let bookCloseTimer;
+let beaconTimer;
+let markedObject = null;
+
 function showNotes(open, pinned = false) {
   clearTimeout(bookCloseTimer);
   notesPinned = open && pinned;
   spread.hidden = !open;
-  notesToggle.setAttribute('aria-expanded',String(open));
+  notesToggle.setAttribute('aria-expanded', String(open));
+  if (open) {
+    dismissPanel();
+    stopCamera();
+    clearPointer();
+    hoverItem = null;
+    lightItem();
+  }
 }
-function enterNotes() { if (openPanel) dismissPanel(); showNotes(true,notesPinned); }
-notes.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') enterNotes(); });
-notes.addEventListener('pointerleave', () => {
-  if (!notesPinned) bookCloseTimer = setTimeout(() => showNotes(false),180);
+
+notes.addEventListener('pointerenter', event => {
+  if (event.pointerType === 'mouse') showNotes(true, notesPinned);
 });
-notesToggle.addEventListener('focus', () => { if (notesToggle.matches(':focus-visible')) enterNotes(); });
-notes.addEventListener('focusout', e => { if (!notes.contains(e.relatedTarget)) showNotes(false); });
-notesToggle.addEventListener('click', () => showNotes(!notesPinned,!notesPinned));
-document.addEventListener('pointerdown', e => { if (!notes.contains(e.target)) showNotes(false); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !spread.hidden) showNotes(false); });
+notes.addEventListener('pointerleave', () => {
+  if (!notesPinned && !spread.contains(document.activeElement)) {
+    bookCloseTimer = setTimeout(() => showNotes(false), 240);
+  }
+});
+notesToggle.addEventListener('focus', () => {
+  if (notesToggle.matches(':focus-visible')) showNotes(true, notesPinned);
+});
+notes.addEventListener('focusout', event => {
+  if (!notes.contains(event.relatedTarget) && !notes.matches(':hover')) showNotes(false);
+});
+notesToggle.addEventListener('click', () => showNotes(!notesPinned, !notesPinned));
+document.addEventListener('pointerdown', event => {
+  if (!notes.contains(event.target)) showNotes(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !spread.hidden) {
+    event.preventDefault();
+    notesToggle.focus({preventScroll:true});
+    showNotes(false);
+  }
+});
+
+function nextClue() {
+  return sceneLinks.find(item => !inspected.has(item.dataset.item));
+}
+
+function propIcon(key) {
+  const thumbnail = one('.quest-choice[data-key="' + CSS.escape(key) + '"] img');
+  if (thumbnail) return thumbnail.cloneNode();
+  const icon = document.createElement('span');
+  icon.className = 'item-art';
+  icon.dataset.art = key;
+  return icon;
+}
 
 function paintProgress() {
-  const fraction = discoverable.size ? inspected.size / discoverable.size : 0;
-  progressMeter.style.setProperty('--logged', (fraction * 100) + '%');
-  progressMeter.dataset.stage = inspected.size === 0 ? 'empty' : inspected.size === discoverable.size ? 'complete' : 'started';
+  const total = objects.size;
+  const target = nextClue();
+  const count = inspected.size + ' / ' + total;
+  progressMeter.style.setProperty('--logged', (total ? inspected.size / total * 100 : 0) + '%');
+  progressMeter.dataset.stage = !target ? 'complete' : inspected.size ? 'started' : 'empty';
   one('.inspected-count').textContent = inspected.size;
-  one('.notes-counter').textContent = inspected.size + ' / ' + discoverable.size;
-  const key = inspected.has(lastVisit) ? lastVisit : Array.from(inspected).pop();
-  const entry = key ? one('.scene-targets [data-item="' + CSS.escape(key) + '"]') : null;
-  const mark = one('.notes-mark');
-  if (entry) {
-    const paperIcon = one('.quest-choice[data-key="'+CSS.escape(key)+'"] img');
-    const icon = paperIcon ? paperIcon.cloneNode() : document.createElement('span');
-    if (!paperIcon) { icon.className='item-art'; icon.dataset.art=key; }
-    mark.replaceChildren(icon);
-  } else mark.textContent='✦';
-  one('.notes-last').textContent = entry?.getAttribute('aria-label') || one('.notes-last').dataset.empty;
-  progressMeter.setAttribute('aria-valuenow', inspected.size);
-  notesToggle.setAttribute('aria-label',one('.journal-label').textContent+' · '+inspected.size+' / '+discoverable.size);
+  one('.notes-counter').textContent = count;
+  one('.notes-specimen').hidden = !target;
+  one('.notes-complete').hidden = Boolean(target);
+  if (markedObject && markedObject !== target) clearClue();
+  if (target) {
+    const key = target.dataset.item;
+    one('.notes-mark').replaceChildren(propIcon(key));
+    one('.notes-clue').textContent = target.dataset.clue;
+    findButton.setAttribute('aria-label', findButton.firstChild.textContent.trim() + ' · ' + target.getAttribute('aria-label'));
+  }
 }
+
 function restoreProgress() {
   try {
-    lastVisit = localStorage.getItem(lastVisitKey);
-    for (const key of discoverable) {
+    for (const key of objects.keys()) {
       if (localStorage.getItem(visitPrefix + key) === '1') inspected.add(key);
     }
-  } catch { /* The in-memory record also works when browser storage is unavailable. */ }
+  } catch { /* The book still works in memory with browser storage disabled. */ }
   paintProgress();
 }
+
 function recordInspection(key) {
-  if (!discoverable.has(key)) return;
-  lastVisit = key;
+  if (!objects.has(key) || inspected.has(key)) return;
   inspected.add(key);
   paintProgress();
-  try { localStorage.setItem(visitPrefix + key, '1'); localStorage.setItem(lastVisitKey,key); } catch { /* Keep this visit for this page. */ }
+  try { localStorage.setItem(visitPrefix + key, '1'); } catch { /* Keep the in-memory entry. */ }
 }
+
 window.addEventListener('storage', event => {
   if (event.key === null) {
     inspected.clear();
     restoreProgress();
-  } else if (event.key === lastVisitKey) {
-    lastVisit = event.newValue; paintProgress();
   } else if (event.key.startsWith(visitPrefix)) {
     const key = event.key.slice(visitPrefix.length);
-    if (!discoverable.has(key)) return;
+    if (!objects.has(key)) return;
     if (event.newValue === '1') inspected.add(key);
     else inspected.delete(key);
     paintProgress();
+  }
+});
+
+function clearClue() {
+  clearTimeout(beaconTimer);
+  beacon.hidden = true;
+  markedObject?.removeAttribute('data-clue-active');
+  markedObject = null;
+}
+
+function pointToClue() {
+  const item = nextClue();
+  if (!item) return;
+  showNotes(false);
+  if (document.body.dataset.view !== 'home') switchTo('#home');
+  stopPassage();
+  stopCamera();
+  clearClue();
+  frameRoom();
+  const [x,y] = item.dataset.focus.split(' ').map(Number);
+  const vertical = cameraAxis === 'y';
+  const offset = vertical ? y / worldHeight * field.offsetHeight : x / worldWidth * field.offsetWidth;
+  const center = vertical ? (one('.board').getBoundingClientRect().bottom + viewport.clientHeight)/2 : viewport.clientWidth/2;
+  const destination = Math.max(0, Math.min(range(), offset-center));
+  const position = vertical ? {top:destination} : {left:destination};
+  viewport.scrollTo({...position, behavior:reducedMotion.matches ? 'instant' : 'smooth'});
+  markedObject = item;
+  item.setAttribute('data-clue-active','');
+  beacon.style.left = (x/worldWidth*100) + '%';
+  beacon.style.top = (y/worldHeight*100) + '%';
+  beacon.hidden = false;
+  item.focus({preventScroll:true});
+  beaconTimer = setTimeout(clearClue, 6000);
+}
+
+findButton.addEventListener('click',pointToClue);
+viewport.addEventListener('pointerdown',clearClue);
+viewport.addEventListener('wheel',clearClue,{passive:true});
+
+function rememberWelcome() {
+  try { localStorage.setItem(welcomedKey,'1'); } catch { /* Browsing without persistent storage. */ }
+}
+
+function openWelcome() {
+  if (welcome.open) return;
+  fromGuide = !spread.hidden;
+  showNotes(false);
+  dismissPanel();
+  stopCamera();
+  clearPointer();
+  // The guide can be revisited from any chapter, including after the first visit.
+  const translation = one('#welcome .language');
+  const destination = new URL(translation.href);
+  destination.searchParams.set('welcome','1');
+  translation.href = destination;
+  welcome.showModal();
+  updateWeather();
+}
+
+function closeWelcome() {
+  if (!welcome.open) return;
+  rememberWelcome();
+  welcome.close();
+  if (fromGuide) {
+    notesToggle.focus({preventScroll:true});
+    showNotes(false);
+  }
+  updateWeather();
+}
+
+function welcomeVisitor() {
+  const url = new URL(location.href);
+  if (url.searchParams.get('welcome') === '1') {
+    url.searchParams.delete('welcome');
+    history.replaceState(history.state, '', url);
+    if (!slip.open && !skyDialog.open) openWelcome();
+    return;
+  }
+  if (location.hash && location.hash !== '#home') return;
+  try { if (localStorage.getItem(welcomedKey)) return; } catch { /* Show once for this page. */ }
+  openWelcome();
+}
+
+one('.notes-guide').addEventListener('click', openWelcome);
+one('#welcome .welcome-enter').addEventListener('click', () => {
+  closeWelcome();
+  if (document.body.dataset.view !== 'home') switchTo('#home');
+  pointToClue();
+});
+one('#welcome .close').addEventListener('click',closeWelcome);
+welcome.addEventListener('cancel',event => {event.preventDefault();closeWelcome();});
+welcome.addEventListener('click',event => {
+  if (event.target.closest('a[href^="#"]')) closeWelcome();
+  else if (event.target === welcome) {
+    const {left,top,right,bottom} = welcome.getBoundingClientRect();
+    if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) closeWelcome();
   }
 });
 restoreProgress();
@@ -271,7 +432,7 @@ function inspectionContent(key) {
 }
 
 function placeInspection(key) {
-  const obj = document.querySelector('.scene-targets a[data-item="' + CSS.escape(key) + '"] .object-shape');
+  const obj = objects.get(key)?.querySelector('.object-shape');
   const bounds = obj?.getBoundingClientRect();
   slip.dataset.side = bounds && bounds.left + bounds.width / 2 > innerWidth / 2 ? 'left' : 'right';
 }
@@ -281,6 +442,8 @@ function route() {
   if (view === 'teaching') view = 'experience';
   if (!panels.includes(view)) view = 'home';
   const before = document.body.dataset.view;
+  if (welcome.open) closeWelcome();
+  clearClue();
   showNotes(false);
   document.body.dataset.view = view;
   for (const name of panels) document.getElementById(name).hidden = name !== view;
@@ -295,7 +458,10 @@ function route() {
     const selected = paperCards.find(card => card.dataset.record === key);
     activePaper = selected ? key : activePaper;
     const choice = one('.quest-choice[data-key="' + activePaper + '"]');
-    choice.closest('details').open = true;
+    const group = choice.closest('.quest-group');
+    if (!group.open || before !== 'papers') {
+      for (const entry of all('.quest-group')) entry.open = entry === group;
+    }
     selectEntry(paperCards, all('.quest-choice'), activePaper, 'record', 'key');
     state += '/' + activePaper;
     one('.chosen-name').textContent = choice.querySelector('small').textContent;
@@ -330,7 +496,15 @@ function route() {
   } else if (inspection) {
     slip.dataset.key = key;
     placeInspection(key);
-    one('#slip-content').replaceChildren(inspection);
+    const icon = propIcon(key);
+    icon.classList.add('slip-art');
+    icon.setAttribute('aria-hidden','true');
+    const caption = inspection.querySelector('.imprint') || inspection.querySelector('h2');
+    const heading = document.createElement('div');
+    heading.className = 'slip-heading';
+    heading.append(icon,caption);
+    one('#slip-content').replaceChildren(heading,inspection);
+    slip.scrollTop = 0;
     if (!slip.open) slip.showModal();
     recordInspection(key);
     state += '/' + key;
@@ -342,7 +516,22 @@ function route() {
   }
   updateLanguageLinks('#' + state);
   if (before !== view || (view === 'papers' && previousPaper !== activePaper)) window.scrollTo(0, 0);
-  if (sectionTarget) requestAnimationFrame(() => sectionTarget.scrollIntoView({block:'start'}));
+  if (view === 'papers' && !narrowPage.matches) {
+    // Keep the current entry visible inside a short or scrolled inventory.
+    const drawer = one('.drawer');
+    const selected = drawer.querySelector('[aria-pressed=true]');
+    const box = drawer.getBoundingClientRect(), row = selected.getBoundingClientRect();
+    if (row.top < box.top || row.bottom > box.bottom) drawer.scrollTop += row.top - box.top - box.height/2;
+  }
+  if (sectionTarget) {
+    const anchor = location.hash;
+    requestAnimationFrame(() => {
+      if (location.hash !== anchor) return;
+      // A deep link can arrive before the floating bar's first ResizeObserver callback.
+      measureHeader();
+      sectionTarget.scrollIntoView({block:'start'});
+    });
+  }
   if (view === 'home' && !key && before !== 'home') viewport.focus({preventScroll:true});
   if (view === 'papers' && !sectionTarget && narrowPage.matches && key && before === view) {
     const details = one('.paper-record:not([hidden])');
@@ -376,7 +565,7 @@ document.addEventListener('click', (event) => {
   if (!hash.startsWith('#')) return;
   event.preventDefault();
   if (link.matches('.scene-targets a')) inspectionTrigger = link;
-  if (link.matches('.tasks [data-view],.panel-cv')) travelTo(hash);
+  if (link.matches('.tasks [data-view],.panel-cv,.welcome-actions a')) travelTo(hash);
   else switchTo(hash);
 });
 
@@ -395,7 +584,6 @@ slip.addEventListener('click', event => {
 
 const worldWidth = 1672;
 const worldHeight = 941;
-const sceneLinks = all('.scene-targets a');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const precisePointer = matchMedia('(any-hover: hover) and (any-pointer: fine)');
 const cursor = one('.study-cursor');
@@ -412,7 +600,7 @@ let cameraAxis = 'x', previousRange = -1;
 let activeItem = null;
 
 function canMove() {
-  return document.body.dataset.view === 'home' && !slip.open && !one('#pig-arcade').open && !document.hidden;
+  return document.body.dataset.view === 'home' && !welcome.open && !slip.open && !one('#pig-arcade').open && !document.hidden;
 }
 function range() {
   return cameraAxis === 'x' ? Math.max(0, viewport.scrollWidth-viewport.clientWidth) : Math.max(0, viewport.scrollHeight-viewport.clientHeight);
@@ -451,7 +639,7 @@ function requestMove() {
 }
 function moveCamera(now) {
   frame = 0;
-  if (!canMove() || openPanel) { stopCamera(); return; }
+  if (!canMove() || openPanel || !spread.hidden) { stopCamera(); return; }
   const elapsed = lastTime ? Math.min((now-lastTime)/1000,.045) : .016;
   lastTime = now;
   let targetSpeed = edgeSpeed * 830;
@@ -495,17 +683,18 @@ function updateEdges(event, overItem) {
 function keyName(event) { return event.key.length === 1 ? event.key.toLowerCase() : event.key; }
 document.addEventListener('keydown', event => {
   const key = keyName(event), step = keys.get(key);
-  if (!step || !step[cameraAxis === 'x' ? 0 : 1] || !range() || !canMove() || openPanel || event.metaKey || event.ctrlKey || event.altKey ||
+  if (!step || !step[cameraAxis === 'x' ? 0 : 1] || !range() || !canMove() || openPanel || !spread.hidden || event.metaKey || event.ctrlKey || event.altKey ||
       event.target.closest('input,textarea,select,[contenteditable=true]')) return;
   event.preventDefault();
   clearPointer();
+  clearClue();
   held.add(key);
   requestMove();
 });
 document.addEventListener('keyup', event => { held.delete(keyName(event)); });
 window.addEventListener('blur', () => { stopCamera(); clearPointer(); });
 viewport.addEventListener('pointermove', event => {
-  if (!canMove() || openPanel || event.pointerType !== 'mouse' || !precisePointer.matches) { clearPointer(); return; }
+  if (!canMove() || openPanel || !spread.hidden || event.pointerType !== 'mouse' || !precisePointer.matches) { clearPointer(); return; }
   const overItem = Boolean(event.target.closest('[data-item]'));
   cursor.hidden = false;
   viewport.classList.add('has-pointer');
@@ -532,7 +721,9 @@ function frameRoom() {
   const currentRange = range();
   if (priorAxis === nextAxis && previousRange === currentRange) return;
   stopCamera();
-  const aim = savedFraming[nextAxis] ?? (viewport.clientWidth < 700 ? .36 : .5);
+  const portrait = field.clientWidth > viewport.clientWidth * 1.85;
+  const desk = (field.clientWidth * .26 - viewport.clientWidth/2) / Math.max(1,currentRange);
+  const aim = savedFraming[nextAxis] ?? (portrait && nextAxis === 'x' ? desk : .5);
   placeCamera(currentRange*aim);
   previousRange = currentRange;
 }
@@ -541,7 +732,7 @@ function frameRoom() {
 let hoverItem = null;
 let keyboardItem = null;
 function lightItem() {
-  const next = canMove() && !openPanel ? hoverItem || keyboardItem : null;
+  const next = canMove() && !openPanel && spread.hidden ? hoverItem || keyboardItem : null;
   if (activeItem === next) return;
   activeItem?.removeAttribute('data-lit');
   activeItem = next;
@@ -554,7 +745,7 @@ function lightItem() {
 for (const item of sceneLinks) {
   item.addEventListener('pointerenter', event => {
     if (event.pointerType === 'mouse' || event.pointerType === 'pen') {
-      if (event.pointerType === 'mouse' && precisePointer.matches && !openPanel && canMove()) {
+      if (event.pointerType === 'mouse' && precisePointer.matches && !openPanel && spread.hidden && canMove()) {
         cursor.style.transform = 'translate3d(' + Math.round(event.clientX) + 'px,' + Math.round(event.clientY) + 'px,0)';
         cursor.classList.add('over-object');
         cursor.hidden = false;
@@ -570,7 +761,7 @@ for (const item of sceneLinks) {
   });
   item.addEventListener('focus', () => {
     keyboardItem = item.matches(':focus-visible') ? item : null;
-    if (keyboardItem && canMove()) revealFocusedItem(item);
+    if (keyboardItem && canMove() && markedObject !== item) revealFocusedItem(item);
     lightItem();
   });
   item.addEventListener('blur', () => { keyboardItem = null; lightItem(); });
@@ -645,7 +836,7 @@ skyDialog.addEventListener('click', event => {
 });
 meetingSky.querySelector('[data-back]').addEventListener('click', returnToAtlas);
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && document.body.dataset.view === 'experience' && !meetingSky.hidden && !skyDialog.open && !openPanel && !event.defaultPrevented) {
+  if (event.key === 'Escape' && document.body.dataset.view === 'experience' && !meetingSky.hidden && !one('dialog[open]') && !openPanel && !event.defaultPrevented) {
     event.preventDefault();
     returnToAtlas();
   }
@@ -766,7 +957,7 @@ function tick(now) {
 function updateWeather() {
   cancelAnimationFrame(frameId);
   if(!ctx) return;
-  const visible=canMove() && !reducedMotion.matches;
+  const visible=document.body.dataset.view === 'home' && !document.hidden && !slip.open && !one('#pig-arcade').open && !reducedMotion.matches;
   if(!visible){ctx.clearRect(0,0,worldWidth,worldHeight);return;}
   frameId=requestAnimationFrame(tick);
 }
@@ -780,10 +971,12 @@ function sizeCanvas(){
 
 const resizeObserver = new ResizeObserver(() => { sizeCanvas(); frameRoom(); });
 resizeObserver.observe(viewport);
-const headerObserver = new ResizeObserver(([entry]) => {
-  document.documentElement.style.setProperty('--board-height', entry.target.offsetHeight + 'px');
-});
-headerObserver.observe(one('.board'));
+const header = one('.board');
+function measureHeader() {
+  document.documentElement.style.setProperty('--board-height', header.offsetHeight + 'px');
+}
+const headerObserver = new ResizeObserver(measureHeader);
+headerObserver.observe(header);
 reducedMotion.addEventListener('change', () => {
   if (!reducedMotion.matches && activeItem) {
     activeItem.removeAttribute('data-lit');
@@ -796,3 +989,4 @@ document.addEventListener('visibilitychange', () => { stopCamera(); updateWeathe
 route();
 sizeCanvas();
 frameRoom();
+welcomeVisitor();

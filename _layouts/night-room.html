@@ -58,19 +58,32 @@ layout: null
   </nav>
     {% include night-room-panels.html kind="news" %}
     <div class="field-notes">
-      <button type="button" class="notes-toggle" aria-label="{{ ui.progress }}" aria-expanded="false" aria-controls="journal-spread">
-        <span class="field-progress" role="progressbar" aria-label="{{ ui.progress_label }}" aria-valuemin="0" aria-valuemax="{{ site.data.night_room_objects.size }}" aria-valuenow="0">
+      <button type="button" class="notes-toggle" aria-expanded="false" aria-controls="journal-spread">
+        <span class="field-progress">
           <img class="journal-icon" src="{{ room }}media/field-journal.webp" alt="" width="34" height="34">
-          <span class="journal-page" aria-hidden="true">
-            <span class="journal-line"><span class="journal-label">{{ ui.progress }}</span><span class="journal-total"><b class="inspected-count">0</b><span>/</span>{{ site.data.night_room_objects.size }}</span></span>
+          <span class="journal-page">
+            <span class="journal-line"><span class="journal-label">{{ ui.progress }}</span><span class="journal-total" aria-live="polite" aria-atomic="true"><b class="inspected-count">0</b><span> / </span>{{ site.data.night_room_objects.size }}</span></span>
             <span class="journal-track"><span class="journal-ink"></span></span>
           </span>
         </span>
       </button>
-      <div class="journal-spread" id="journal-spread" hidden>
-        <div class="notes-leaf"><strong>{{ ui.progress }}</strong><span class="notes-counter"></span></div>
-        <div class="notes-specimen"><span class="notes-mark" aria-hidden="true">✦</span><span class="notes-last" data-empty="{{ ui.notes_empty }}"></span></div>
-      </div>
+      <section class="journal-spread" id="journal-spread" aria-label="{{ ui.progress }}" hidden>
+        <div class="notes-leaf">
+          <strong>{{ ui.progress }}</strong>
+          <span class="notes-counter"></span>
+          <button type="button" class="notes-guide" aria-haspopup="dialog">{{ ui.notes_guide }}</button>
+        </div>
+        <div class="notes-specimen">
+          <strong class="notes-next">{{ ui.notes_next }}</strong>
+          <span class="notes-mark" aria-hidden="true"></span>
+          <span class="notes-clue"></span>
+          <button type="button" class="notes-find">{{ ui.notes_show }} <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="notes-complete" hidden>
+          <img src="{{ room }}media/welcome-pig.webp" alt="" width="68" height="68">
+          <strong>{{ ui.notes_complete }}</strong>
+        </div>
+      </section>
     </div>
   </div>
 </div>
@@ -89,7 +102,7 @@ layout: null
         <svg class="scene-targets" viewBox="0 0 1672 941" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="{{ ui.room }}">
           {% include night-room-light.html %}
           {% for obj in site.data.night_room_objects %}
-            <a href="#home/{{ obj.key }}" data-item="{{ obj.key }}" tabindex="0" aria-haspopup="dialog" aria-label="{{ obj[page.lang] | escape }}">
+            <a href="#home/{{ obj.key }}" data-item="{{ obj.key }}" tabindex="0" aria-haspopup="dialog" aria-label="{{ obj[page.lang] | escape }}" data-clue="{{ obj.clue[page.lang] | escape }}" data-focus="{{ obj.focus }}">
               <g class="material-light" clip-path="url(#surface-{{ obj.key }})" aria-hidden="true">
                 {% include night-room-prop-detail.html key=obj.key room=room %}
               </g>
@@ -100,6 +113,7 @@ layout: null
             </a>
           {% endfor %}
         </svg>
+        <div class="clue-beacon" hidden aria-hidden="true"><i></i></div>
       </div>
     </div>
     <div class="pan-feedback" aria-hidden="true">
@@ -120,6 +134,26 @@ layout: null
     {% include vita-sheet.html body=cv_body print_label=ui.print_cv %}
   </section>
 </main>
+<dialog id="welcome" aria-labelledby="welcome-title" aria-describedby="welcome-text">
+  <div class="welcome-tools">
+    {% include night-room-language.html ui=ui %}
+    <button class="close" type="button" aria-label="{{ ui.close }}">×</button>
+  </div>
+  <div class="welcome-intro">
+    <button class="welcome-art" type="button" aria-haspopup="dialog" aria-controls="pig-arcade" aria-label="{{ ui.game.open }}">
+      <img src="{{ room }}media/welcome-pig.webp" width="150" height="150" alt="">
+    </button>
+    <div class="welcome-copy">
+      <h2 id="welcome-title">{{ ui.welcome_title }}</h2>
+      <p id="welcome-text">{{ ui.welcome_text }}</p>
+    </div>
+  </div>
+  <div class="welcome-actions">
+    <button class="welcome-enter" type="button" autofocus>{{ ui.welcome_enter }} <span aria-hidden="true">→</span></button>
+    <a href="#papers">{{ ui.welcome_papers }}</a>
+    <a href="#cv">{{ ui.cv }}</a>
+  </div>
+</dialog>
 <dialog id="slip" data-entry-label="{{ ui.activity_details }}" aria-labelledby="slip-title">
   <div class="dialog-tools">{% include night-room-language.html ui=ui %}<button type="button" class="close" aria-label="{{ ui.close }}" autofocus>×</button></div>
   <div id="slip-content"></div>
@@ -129,13 +163,24 @@ layout: null
   <div class="arcade-case">
     <div class="arcade-screen">
       <canvas width="320" height="320" aria-hidden="true"></canvas>
-      <div class="arcade-hud"><output class="arcade-score" aria-live="off" aria-label="{{ ui.game.score }}">0000</output><button class="arcade-close" type="button" aria-label="{{ ui.close }}">×</button></div>
+      <div class="arcade-hud">
+        <div class="arcade-results">
+          <output class="arcade-score" aria-live="off" aria-label="{{ ui.game.score }}">0000</output>
+          <span class="arcade-best" hidden>{{ ui.arcade_best }} <b></b></span>
+        </div>
+        <button class="arcade-pause" type="button" aria-label="{{ ui.arcade_pause }}" aria-keyshortcuts="P" hidden><span aria-hidden="true"></span></button>
+        <button class="arcade-close" type="button" aria-label="{{ ui.close }}">×</button>
+      </div>
       <div class="arcade-prompt">
         <strong data-state="ready">{{ ui.game.title }}</strong><strong data-state="over">{{ ui.game.over }}</strong><strong data-state="paused">{{ ui.game.paused }}</strong>
-        <p class="arcade-hint" data-state="ready">{{ ui.game_hint }}</p>
+        <p class="arcade-hint" data-state="ready">{{ ui.arcade_prompt }}</p>
+        <p class="arcade-hint" data-state="over">{{ ui.arcade_replay }} <b class="arcade-finish"></b></p>
         <button class="arcade-start" type="button" autofocus><span data-state="ready">{{ ui.game.start }}</span><span data-state="over">{{ ui.game.retry }}</span><span data-state="paused">{{ ui.game.resume }}</span></button>
       </div>
-      <div class="arcade-controls"><button type="button" data-move="jump">↑ {{ ui.game.jump }}</button><button type="button" data-move="duck">↓ {{ ui.game.duck }}</button></div>
+      <div class="arcade-controls">
+        <button type="button" data-move="jump" aria-keyshortcuts="ArrowUp W Space"><kbd aria-hidden="true">↑</kbd>{{ ui.game.jump }}</button>
+        <button type="button" data-move="duck" aria-keyshortcuts="ArrowDown S"><kbd aria-hidden="true">↓</kbd>{{ ui.game.duck }}</button>
+      </div>
       <span class="sr-arcade" role="status"></span>
     </div>
   </div>

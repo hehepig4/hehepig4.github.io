@@ -1,6 +1,10 @@
 Pig avatar and animation
 
-The pixel-art avatar (pig.webp) and the running, jumping and crouching poses (pig-poses.png) adapt the Noto Emoji pig, U+1F416, by Google. The palette, pixel artwork and animated poses were changed for this personal website.
+The pixel-art avatar (pig.webp), welcome illustration (welcome-pig.webp)
+and running, jumping and crouching poses (pig-poses.png) adapt the Noto
+Emoji pig, U+1F416, by Google. The palette, pixel artwork and poses were
+changed for this personal website. The welcome illustration adds the
+journal and magnifying glass.
 
 Source: https://github.com/googlefonts/noto-emoji/blob/v2.047/svg/emoji_u1f416.svg
 Original asset license: https://github.com/googlefonts/noto-emoji/blob/v2.047/svg/LICENSE

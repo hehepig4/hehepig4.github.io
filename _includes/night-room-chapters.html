@@ -14,6 +14,9 @@
   {% if anchor == 'bibtex' or anchor == 'publication-details' %}
     <details class="quest-file" id="{{ include.item.key }}-{{ anchor }}" data-section="{{ anchor }}">
       <summary>{{ label }}</summary>
+      {% if anchor == 'bibtex' %}
+        <button type="button" class="copy-bib" data-done="{{ include.ui.copied }}" data-fallback="{{ include.ui.select_copy }}"><span class="solid" aria-hidden="true">&#xf0c5;</span> <span aria-live="polite">{{ include.ui.copy_bibtex }}</span></button>
+      {% endif %}
       <div class="chapter-copy" lang="en">{{ fragment }}</div>
     </details>
   {% else %}

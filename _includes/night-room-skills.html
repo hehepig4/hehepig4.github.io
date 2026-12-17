@@ -36,7 +36,7 @@
         <span class="sky-year" data-year-joint="{{ pair[0] }}" aria-hidden="true" style="--x:{{ point.at[0] }}%;--y:{{ point.at[1] }}%;--px:{{ point.portrait[0] }}%;--py:{{ point.portrait[1] }}%"><i></i><b>{{ pair[0] }}</b></span>
       {% endfor %}
       {% for role in meetings.records %}{% for meeting in role.entries %}
-        {% assign slug = meeting | slugify %}{% assign place = atlas.conference_stops[slug] %}{% assign year = meeting | split:' ' | last %}{% if role.en == 'Conference Volunteer' %}{% assign note = ui.volunteer_short %}{% else %}{% assign note = ui.attendance_short %}{% endif %}{% capture key %}conferences/{{ meeting | slugify }}{% endcapture %}
+        {% assign slug = meeting | slugify %}{% assign place = atlas.conference_stops[slug] %}{% assign year = meeting | split:' ' | last %}{% assign note_key = role.kind | append: '_short' %}{% assign note = ui[note_key] %}{% capture key %}conferences/{{ meeting | slugify }}{% endcapture %}
         {% include night-room-node.html key=key point=place kind="sky-event" label=meeting note=note year=year branch="service" %}
       {% endfor %}{% endfor %}
     </div>
@@ -66,10 +66,19 @@
   </article>
   <article data-skill="conferences" data-trail="service" data-art="conferences">
     <p class="imprint">{{ ui.service }}</p><h3>{{ meetings[page.lang] }}</h3>
-    <dl class="service-facts">{% for role in meetings.records %}<div><dt>{{ role[page.lang] }}</dt><dd>{{ role.entries | join:' · ' | escape }}</dd></div>{% endfor %}</dl>
+    <dl class="service-facts">{% for role in meetings.records %}<div><dt>{{ role[page.lang] }}</dt><dd>{% for meeting in role.entries %}<span class="meeting-name">{{ meeting | escape }}</span>{% unless forloop.last %} {% endunless %}{% endfor %}</dd></div>{% endfor %}</dl>
   </article>
   {% for role in meetings.records %}{% for meeting in role.entries %}
-    <article data-skill="conferences/{{ meeting | slugify }}" data-trail="service" data-art="conferences"><p class="imprint">{{ meetings[page.lang] }}</p><h3>{{ meeting }}</h3><p>{{ role[page.lang] }}</p></article>
+    {% assign slug = meeting | slugify %}
+    {% assign stop = atlas.conference_stops[slug] %}
+    {% assign note_key = role.kind | append: '_short' %}{% assign note = ui[note_key] %}
+    <article data-skill="conferences/{{ slug }}" data-trail="service" data-art="conferences">
+      <p class="imprint">{{ meetings[page.lang] }}</p>
+      <h3>{{ meeting }}</h3>
+      {% if stop.name %}<h4 lang="en">{{ stop.name | escape }}</h4>{% endif %}
+      <p>{{ note }}{% if stop.date %} · {{ stop.date[page.lang] }}{% endif %}</p>
+      {% if stop.url %}<div class="action-links"><a href="{{ stop.url }}">{{ ui.conference_site }} ↗</a></div>{% endif %}
+    </article>
   {% endfor %}{% endfor %}
   <article data-skill="awards" data-trail="honors" data-art="awards">
     <h3>{{ ui.honors }}</h3>

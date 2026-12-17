@@ -1,68 +1,124 @@
-/* The CV keeps its conventional document typography in both languages. */
-.cv-toolbar,.vita-sheet {max-width:860px;margin-inline:auto}
-.cv-toolbar {display:flex;justify-content:flex-end;padding:0 0 8px}
-.cv-print {display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:5px 12px;
-  border:2px solid #92816f;background:#2d2938;color:#f1dbb2;font:600 13px/1.25 var(--sans,system-ui);cursor:pointer}
-.cv-print:hover,.cv-print:focus-visible {color:#fff0ca;background:#473746;border-color:#d0af78}
-.vita-header .vita-contact {display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 0;margin:7px 0 1px;
-  font-size:.9em;font-style:normal;line-height:1.4;font-variant-numeric:tabular-nums;color:#4e4849}
-.vita-contact span {display:inline-block;overflow-wrap:anywhere}
-.vita-contact span+span::before {content:"·";padding:0 8px;color:#968b7e}
-@media(max-width:510px) {
-  .vita-header .vita-contact {display:grid;gap:1px;font-size:.88em}
-  .vita-contact span+span::before {content:none}
+/* The CV shares one reading order, date column and source of truth in both modes. */
+.cv-toolbar,.vita-sheet {max-width:948px;margin-inline:auto}
+.cv-toolbar {display:flex;justify-content:flex-end;padding:0 0 9px}
+.cv-print {
+  display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:5px 13px;
+  border:2px solid #92816f;background:#2d2938;color:#f1dbb2;font:600 13px/1.25 var(--sans);cursor:pointer
 }
-.cv-permalink .vita-header {display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #a3998c;padding-bottom:11px}
-.cv-permalink .vita-header img {object-fit:cover;align-self:flex-start}
-.cv-permalink .vita-header h1,.cv-permalink .vita-header p {margin:4px 0}
+.cv-print:is(:hover,:focus-visible) {color:#fff0ca;background:#473746;border-color:#d0af78}
+.vita-sheet {
+  --cv-ink:#222b33;--cv-dim:#46515a;--cv-accent:#24544f;--cv-rule:#c2c3b7;
+  --cv-gutter:clamp(127px,13vw,151px);
+  color:var(--cv-ink);font:15px/1.47 var(--sans,system-ui,sans-serif);font-variant-numeric:tabular-nums;
+}
+.vita-sheet :is(h1,h2,p,address) {margin:0}
+.vita-header {display:flex;justify-content:space-between;gap:18px;align-items:flex-start;padding-bottom:19px;border-bottom:2px solid var(--cv-accent)}
+.vita-header h1 {font-size:clamp(32px,3.55vw,44px);line-height:1.08;letter-spacing:-.035em}
+.vita-header h1 span {margin-left:6px;font-size:.7em;letter-spacing:.035em;font-weight:500;color:var(--cv-accent)}
+.vita-header .vita-role {margin-top:8px;font-size:1.13em;font-weight:620}
+.vita-header .vita-focus {color:var(--cv-dim)}
+.vita-role span {white-space:nowrap}
+.vita-header img {flex:none;display:block;object-fit:cover;align-self:center;width:91px;height:109px}
+.vita-header .vita-contact {
+  display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 0;margin-top:9px;color:var(--cv-accent);
+  font-style:normal;font-size:.94em;font-weight:540
+}
+.vita-contact span+span::before {content:"·";padding:0 11px;color:#777f7c}
+.vita-sheet .cv-section h2 {
+  display:flex;gap:16px;align-items:center;color:var(--cv-accent);
+  font-size:1.22em;font-weight:700;line-height:1.25;margin:26px 0 12px;letter-spacing:.005em
+}
+.vita-sheet .cv-section h2::after {content:"";height:1px;background:var(--cv-rule);flex:1}
+.cv-row {display:grid;grid-template-columns:var(--cv-gutter) minmax(0,1fr);align-items:baseline;break-inside:avoid}
+.cv-row+.cv-row,.cv-pubs+.cv-pubs {margin-top:11px}
+.cv-label {color:var(--cv-accent);font-size:.92em;font-weight:625}
+.cv-label small {display:block;font-size:.9em;font-weight:480;color:var(--cv-dim)}
+.cv-row strong {font-weight:660}
+.cv-paper-title span {white-space:nowrap}
+.cv-row p {color:var(--cv-dim)}
+.cv-authors {font-size:.92em;color:var(--cv-dim);line-height:1.44}
+.cv-authors p {display:inline}
+.cv-authors p span,.cv-meeting,.cv-education p span {white-space:nowrap}
+.cv-authors strong {font-weight:740;color:var(--cv-ink)}
+.cv-authors small {display:inline-block;margin-inline-start:10px;font-size:.90em}
+.cv-authors sup {line-height:0;font-size:.8em}
+.cv-section h2 small {font-size:.75em;font-weight:450;color:var(--cv-dim)}
+.cv-teaching .cv-row+.cv-row,.cv-awards .cv-row+.cv-row,.cv-service .cv-row+.cv-row {margin-top:5px}
+
 @media screen {
   body[data-view=cv] {background:#29272a url('media/writing-desk.webp') center / cover fixed no-repeat}
-  #cv.station {background:transparent}
-  #cv .vita-sheet {box-shadow:0 2px 0 #c6b7a0,0 5px 0 -2px #a5937f,2px 14px 30px #100f15a8}
+  #cv.station {background:transparent;padding-top:calc(var(--board-height,112px) + 14px)}
+  #cv [id] {scroll-margin-top:calc(var(--board-height,120px) + 18px)}
+  .vita-sheet {
+    padding:clamp(28px,4vw,52px) clamp(25px,4.4vw,62px) clamp(34px,5vw,68px);
+    background:repeating-linear-gradient(112deg,#7a725403 0 1px,transparent 1px 5px),
+      radial-gradient(ellipse at 95% 3%,#cedbd940,transparent 36%),#f9f6ee;
+    box-shadow:0 2px 0 #c6b7a0,0 5px 0 -2px #a5937f,2px 14px 30px #100f15a8
+  }
+  .cv-works .cv-row {line-height:1.35}
+  .cv-works .cv-row+.cv-row,.cv-pubs+.cv-pubs {margin-top:17px}
+  .cv-paper-title {display:block;text-wrap:balance;font-size:1.03em}
+  .cv-label {padding-right:9px}
+  .cv-preprint {border-top:1px solid #b9b6aa75;padding-top:15px}
+  .cv-education .cv-row p {text-wrap:pretty}
+  .cv-row .cv-label {font-variant-numeric:tabular-nums}
+  .cv-authors {margin-top:3px;text-wrap:pretty}
   .scene-passage {position:fixed;inset:0;z-index:5;pointer-events:none;overflow:hidden}
   .scene-passage img {position:absolute;display:block;max-width:none;transform-origin:0 0}
 }
-@media print {.scene-passage{display:none!important}}
-@page {size:A4 portrait;margin:10mm 11mm}
+@media screen and (max-width:670px) {
+  .vita-sheet {--cv-gutter:102px;font-size:14px;padding:23px 19px 34px}
+  .vita-header {display:block;position:relative;padding-bottom:14px}
+  .vita-header h1 {padding-right:60px;font-size:clamp(24px,6vw,32px);min-height:38px}
+  .vita-header img {position:absolute;right:0;top:0;width:55px;height:66px}
+  .vita-header .vita-role {font-size:1em;margin:0 62px 7px 0;min-height:23px}
+  .vita-header .vita-focus {clear:both;text-wrap:pretty}
+  .vita-header .vita-contact {font-size:.94em}
+  .vita-sheet .cv-section h2 {margin:22px 0 12px;font-size:1.27em}
+  .cv-works .cv-row,.cv-education .cv-row,.cv-internship .cv-row {display:block}
+  .cv-works .cv-label,.cv-education .cv-label,.cv-internship .cv-label {display:block;margin-bottom:3px}
+  .cv-label small {display:inline;font-size:1em}
+  .cv-label small::before {content:" · "}
+  .cv-authors {font-size:.93em}
+  .cv-authors small {display:block;margin:3px 0 0}
+  .cv-teaching .cv-row+.cv-row,.cv-awards .cv-row+.cv-row,.cv-service .cv-row+.cv-row {margin-top:9px}
+}
+@media screen and (max-width:430px) {
+  .vita-header .vita-contact {display:grid;gap:1px}
+  .vita-contact span+span::before {content:none}
+  .cv-row {display:block}
+  .cv-label {display:block;margin-bottom:2px}
+  .vita-sheet .cv-teaching h2 {display:block}
+  .cv-teaching h2 small {display:block;font-size:.81em;margin-top:3px}
+}
+@page {size:A4 portrait;margin:10mm 12mm}
 @media print {
   html:root {color-scheme:only light;background:white}
-  html,body,body[data-view],body.cv-permalink {width:auto;height:auto;min-height:0;max-width:none;margin:0;padding:0;overflow:visible;background:white;color:#25282c;color-scheme:light}
+  html,body,body[data-view],body.cv-permalink {width:auto;height:auto;min-height:0;max-width:none;margin:0;padding:0;overflow:visible;background:white;color:#25282c}
   body[data-view] main,body.cv-permalink main {height:auto;min-height:0;position:static;overflow:visible}
   body[data-view] #cv {display:block!important;position:static;min-height:0;height:auto;margin:0;padding:0;background:white}
-  .board,#home,#papers,#experience,dialog,.cv-toolbar,.cv-permalink>nav {display:none!important}
-  #cv .vita-sheet,.cv-permalink .vita-sheet {display:block;max-width:none;margin:0;padding:0;border:0;box-shadow:none;background:white;color:#25282c;font:9pt/1.2 Arial,"PingFang SC",sans-serif}
-  .vita-sheet .vita-header {display:flex;justify-content:space-between;align-items:flex-start;gap:4mm;padding:0 0 2mm;margin:0 0 2.5mm;border:0;border-bottom:1.15pt solid #373f43}
-  .vita-sheet .vita-header .vita-label {font-size:7.2pt;letter-spacing:.14em;text-transform:uppercase;margin:0 0 1mm;color:#50575a}
-  .vita-sheet .vita-header h1 {font-size:20pt;line-height:1.04;margin:0 0 1.4mm}
-  .vita-sheet .vita-header h1 span {font-size:14.5pt}
-  .vita-sheet .vita-header p {font-size:9.5pt;line-height:1.24;margin:.7mm 0}
-  .vita-sheet .vita-header img {width:18mm;height:21.5mm;object-fit:cover}
-  .vita-sheet .vita-header .vita-contact {display:flex;gap:0;font-size:8.8pt;margin:1.3mm 0 0}
-  .vita-contact span+span::before {content:"·";padding:0 2mm}
-  .vita-sheet .vita-copy {display:grid;grid-template-columns:minmax(0,76mm) minmax(0,1fr);grid-template-rows:repeat(5,min-content) 1fr;
-    align-items:start;column-gap:4mm;row-gap:.9mm}
-  .cv-education,.cv-internship,.cv-teaching,.cv-awards,.cv-service {grid-column:1}
-  .cv-education {grid-row:1}.cv-internship {grid-row:2}.cv-teaching {grid-row:3}.cv-awards {grid-row:4}.cv-service {grid-row:5}
-  .cv-works {grid-column:2;grid-row:1 / span 6;border-inline-start:.45pt solid #c2c2b9;padding-inline-start:3.3mm}
-  .vita-updated {grid-column:1;grid-row:6;align-self:start;color:#555d60;font-size:7.9pt}
-  .cv-section {min-width:0}
-  .vita-sheet .vita-copy h2 {font-size:12.1pt;line-height:1.1;margin:0 0 .85mm;color:#212b31}
-  .vita-sheet .vita-copy h3 {font-size:9.6pt;margin:2mm 0 .55mm;color:#434c51}
-  .vita-sheet .vita-copy p {margin:.5mm 0}
-  .vita-sheet .vita-copy ul {padding-left:3.2mm;margin:.5mm 0}
-  .vita-sheet .vita-copy li {margin:.3mm 0}
-  .vita-sheet .vita-copy ul ul {margin:.45mm 0;padding-left:2.9mm}
-  .cv-section:not(.cv-works) ul {list-style:none}
-  .cv-section:not(.cv-works) li {position:relative}
-  .cv-section:not(.cv-works) li::before {content:"";position:absolute;left:-2.7mm;top:.53em;width:.75mm;height:.75mm;background:#54585b;print-color-adjust:exact}
-  .cv-section:not(.cv-works) li li::before {width:.55mm;height:.55mm;left:-2.25mm;background:#82868a}
-  .vita-sheet .vita-copy .cv-pubs {list-style:none;padding:0;margin:0}
-  .vita-sheet .vita-copy .cv-pubs li {padding:0 0 .65mm;margin:0 0 .65mm;border:0;border-bottom:.35pt solid #d9d9d0;break-inside:avoid}
-  .vita-sheet .cv-pubs li>* {display:block}
-  .vita-sheet .cv-paper-title {font-size:9.2pt;line-height:1.15}
-  .vita-sheet .cv-authors {font-size:8.4pt;line-height:1.15}
-  .vita-sheet .cv-citation {font-size:8.2pt;color:#37434a;line-height:1.14}
-  .vita-sheet .cv-author-note {font-size:7.7pt;color:#4d5052;line-height:1.16}
-  .vita-sheet sup {font-size:.7em;line-height:0}
-  .vita-sheet a {color:inherit;text-decoration:none}
+  .board,#home,#papers,#experience,dialog,.cv-toolbar,.cv-permalink>nav,.scene-passage {display:none!important}
+  #cv .vita-sheet,.cv-permalink .vita-sheet {
+    --cv-gutter:33mm;--cv-ink:#15222b;--cv-accent:#234947;--cv-dim:#364148;
+    display:block;max-width:none;margin:0;padding:0;border:0;box-shadow:none;background:white;
+    font:9.75pt/1.2 Arial,"PingFang SC",sans-serif
+  }
+  .vita-header {gap:3mm;padding:0 0 2mm;border-bottom:1pt solid var(--cv-accent)}
+  .vita-header h1 {font-size:21pt}
+  .vita-header .vita-role {font-size:10.1pt;margin-top:1.1mm}
+  .vita-header .vita-contact {margin-top:1mm;font-size:9pt;font-weight:400}
+  .vita-header .vita-focus {font-size:9.5pt}
+  .vita-header img {width:18mm;height:21.5mm}
+  .vita-sheet .cv-section h2 {font-size:11.8pt;line-height:1.14;margin:2.85mm 0 1.1mm;gap:3mm}
+  .vita-sheet .cv-section h2::after {border-bottom:.5pt solid #b1bab7;height:0}
+  .cv-row+.cv-row,.cv-pubs+.cv-pubs {margin-top:1.68mm}
+  .cv-works .cv-row {line-height:1.17}
+  .cv-paper-title {display:block;text-wrap:balance}
+  .cv-preprint {padding-top:1.4mm;border-top:.4pt solid #b8c2ba}
+  .cv-label {font-size:8.8pt;padding-right:1.5mm}
+  .cv-authors {font-size:8.9pt;line-height:1.2;margin-top:.4mm;text-wrap:pretty}
+  .cv-label small {font-size:8.25pt}
+  .cv-teaching .cv-row+.cv-row,.cv-awards .cv-row+.cv-row,.cv-service .cv-row+.cv-row {margin-top:.95mm}
+  .cv-section h2 small {font-size:9.1pt}
+  .cv-row a {color:inherit;text-decoration:none}
 }

@@ -1,0 +1,2 @@
+{%- assign people = include.names | split: ', ' -%}
+<p>{% for person in people %}<span>{{ person | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span>{% unless forloop.last %}, {% endunless %}{% endfor %}</p>

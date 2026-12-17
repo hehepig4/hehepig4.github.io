@@ -3,12 +3,19 @@
 (() => {
   const dialog = document.getElementById('pig-arcade');
   const trigger = document.getElementById('arcade-trigger');
+  const guestTrigger = document.querySelector('.welcome-art');
   const host = dialog.querySelector('.arcade-case');
   const screen = dialog.querySelector('.arcade-screen');
   const canvas = screen.querySelector('canvas');
   const g = canvas.getContext('2d');
   const score = screen.querySelector('.arcade-score');
   const start = screen.querySelector('.arcade-start');
+  const pauseButton = screen.querySelector('.arcade-pause');
+  const result = screen.querySelector('.arcade-finish');
+  const bestLabel = screen.querySelector('.arcade-best');
+  const bestKey = 'night-room.garden.best';
+  let best = 0;
+  try { best = Math.max(0, parseInt(localStorage.getItem(bestKey),10) || 0); } catch { /* Session only. */ }
   const status = screen.querySelector('[role=status]');
   const duckButton = screen.querySelector('[data-move=duck]');
   const jumpButton = screen.querySelector('[data-move=jump]');
@@ -18,15 +25,17 @@
   const openingSpeed = 88, cruisingSpeed = 210, accelerationTime = 45;
   const physicsStep = 1/120;
   const carrotHeights = [20,32,46];
-  const firstHazards = ['carrot','drumstick','carrot'];
-  const takeoffSpeed = 246, riseGravity = 920, fallGravity = 650;
-  const holdAssist = 620, holdLimit = .19, fastFallSpeed = 375;
+  const firstHazards = ['carrot','drumstick','carrot','carrot'];
+  // Fast initial lift and extra impulse only during the first part of a held press.
+  const takeoffSpeed = 338, riseGravity = 1320, fallGravity = 920;
+  const holdAssist = 680, holdLimit = .18, fastFallSpeed = 430;
+  const jumpBuffer = .125, landingTime = .115;
   const jumpInputs = new Set(), downInputs = new Set();
   const poseHeights = [26,25,26,25,25,27,26,15];
   const poses = {run:[0,1,2,3], takeoff:4, air:5, landing:6, duck:7};
   const artwork = {};
   let artReady, flight, returningPose, sceneFrame = 0, lastFrame = 0;
-  let height, speedY, heldRise;
+  let height, speedY, heldRise, queuedJump, landing;
   let runTime, distance, obstacles, spawned, grownCarrots, elapsedRemainder;
   let state = 'ready';
   let entranceVersion = 0;
@@ -47,6 +56,16 @@
   function setState(next) {
     state = next;
     dialog.dataset.state = next;
+    pauseButton.hidden = next !== 'running';
+    if (next === 'over') {
+      result.textContent = Number(score.value);
+      if (Number(score.value) > best) {
+        best = Number(score.value);
+        try { localStorage.setItem(bestKey, String(best)); } catch { /* Session only. */ }
+      }
+    }
+    bestLabel.hidden = !best;
+    bestLabel.querySelector('b').textContent = best;
     if (next === 'running') status.textContent = '';
     else {
       const label = dialog.querySelector('strong[data-state="'+next+'"]');
@@ -56,6 +75,8 @@
 
   function clearInputs() {
     jumpInputs.clear();
+    jumpButton.setAttribute('aria-pressed','false');
+    queuedJump = 0;
     heldRise = holdLimit;
     downInputs.clear();
     duckButton.setAttribute('aria-pressed','false');
@@ -63,7 +84,7 @@
 
   function reset() {
     clearInputs();
-    height = 0; speedY = 0; heldRise = 0;
+    height = 0; speedY = 0; heldRise = 0; landing = 0;
     runTime = 0; distance = 0; spawned = 0; grownCarrots = 0; elapsedRemainder = 0;
     obstacles = [];
     score.value = '0000';
@@ -75,8 +96,13 @@
   }
 
   function currentPose() {
-    if (height > 0) return height < 8 ? (speedY > 0 ? poses.takeoff : poses.landing) : poses.air;
-    return downInputs.size ? poses.duck : poses.run[Math.floor(distance/12)%4];
+    if (height > 0 || speedY > 0) {
+      if (speedY > 190) return poses.takeoff;
+      return speedY < -185 ? poses.landing : poses.air;
+    }
+    if (downInputs.size) return poses.duck;
+    if (landing > landingTime-.045) return poses.landing;
+    return poses.run[Math.floor(distance/12)%4];
   }
 
   function draw(withPig = true) {
@@ -113,11 +139,29 @@
         g.drawImage(artwork.drumstick,x,y,ob.w,ob.h);
       }
     }
-    if (withPig) drawPig(g,currentPose(),pigX,floor-height);
+    if (withPig) {
+      // A stable contact point makes a high arc and a fast landing easier to judge.
+      const half = Math.max(7, 16-Math.round(height/8));
+      g.fillStyle = height > 30 ? '#42203875' : '#37192d9c';
+      g.fillRect(pigX+20-half,floor,half*2,2);
+      g.fillRect(pigX+23-half,floor+2,half*2-6,1);
+      if (landing > 0 && !still.matches) {
+        const progress = 1-landing/landingTime;
+        const lift = Math.round(Math.sin(Math.PI*progress)*4);
+        const span = Math.round(14+12*progress);
+        g.fillStyle = '#e3a45d';
+        for (const sign of [-1,1]) {
+          const x = pigX+20+span*sign;
+          g.fillRect(x,floor-2-lift,2,2);
+          g.fillRect(x-sign*5,floor-lift,2,1);
+        }
+      }
+      drawPig(g,currentPose(),pigX,floor-height);
+    }
   }
 
   function spawnObstacle() {
-    // Introduce the short jump, the duck and the medium jump before mixing hazards.
+    // Introduce a short jump, a duck, then medium and tall carrots before mixing hazards.
     const kind = firstHazards[spawned] || (Math.random() < .56 ? 'carrot' : 'drumstick');
     let width = 22, height = 49;
     if (kind === 'carrot') {
@@ -134,11 +178,18 @@
     // Loose leaves and the pig's tail aren't solid. Keep a comfortable timing window at walking pace.
     const carrot = ob.kind === 'carrot';
     const inset = carrot ? Math.round(ob.w*.3) : 4;
-    if (pigX+31 <= ob.x+inset || pigX+8 >= ob.x+ob.w-inset) return false;
-    if (carrot) return height < ob.h-6;
+    if (pigX+29 <= ob.x+inset || pigX+11 >= ob.x+ob.w-inset) return false;
+    if (carrot) return height < Math.round(ob.h*.72);
     const foot = floor-height;
     // The hanging cord continues above the drumstick. Passing underneath is the safe route.
     return foot-(!height && downInputs.size ? 13 : 23) < floor-19+Math.round(Math.sin(runTime*3.3+ob.phase))-1;
+  }
+
+  function takeOff() {
+    speedY = takeoffSpeed;
+    heldRise = jumpInputs.size ? 0 : holdLimit;
+    queuedJump = 0;
+    landing = 0;
   }
 
   function advance(dt) {
@@ -146,6 +197,7 @@
     // Smoothly approach cruising speed using active play time. Pausing never advances the ramp.
     const speed = openingSpeed + (cruisingSpeed-openingSpeed) * -Math.expm1(-runTime/accelerationTime);
     distance += speed*dt;
+    landing = Math.max(0,landing-dt);
     if (height > 0 || speedY !== 0) {
       let gravity = speedY > 0 ? riseGravity : fallGravity;
       if (speedY > 0 && jumpInputs.size && heldRise < holdLimit) {
@@ -153,12 +205,17 @@
         gravity -= holdAssist * assist/dt;
         heldRise += assist;
       }
+      // A softer apex leaves room to read the next obstacle, without delaying takeoff or diving.
+      if (Math.abs(speedY) < 95) gravity *= .62;
       height += speedY*dt - .5*gravity*dt*dt;
       speedY -= gravity*dt;
       if (height <= 0) {
         height = 0; speedY = 0;
+        landing = landingTime;
+        if (queuedJump > 0) takeOff();
       }
     }
+    queuedJump = Math.max(0,queuedJump-dt);
     const last = obstacles[obstacles.length-1];
     if (!last || last.x < size-Math.max(159,speed*1.32)) spawnObstacle();
     for (const ob of obstacles) ob.x -= speed*dt;
@@ -195,24 +252,29 @@
   }
 
   function pressJump(source) {
-    if (state !== 'running') { startRun(); return; }
-    if (jumpInputs.has(source)) return;
+    if (state === 'paused') { startRun(); return; }
+    if (state !== 'running') startRun();
+    if (state !== 'running' || jumpInputs.has(source)) return;
     jumpInputs.add(source);
-    if (height === 0 && speedY === 0 && !downInputs.size) {
-      speedY = takeoffSpeed;
-      heldRise = 0;
-    }
+    jumpButton.setAttribute('aria-pressed','true');
+    if (height === 0 && speedY === 0) takeOff();
+    // Only a fresh press just before landing can chain another jump.
+    else if (speedY < 0) queuedJump = jumpBuffer;
   }
 
   function pressDown(source) {
     if (state !== 'running' || downInputs.has(source)) return;
     downInputs.add(source);
+    queuedJump = 0;
     duckButton.setAttribute('aria-pressed','true');
     if (height > 0 || speedY > 0) speedY = Math.min(speedY,-fastFallSpeed);
   }
 
   function release(source) {
-    if (jumpInputs.delete(source) && !jumpInputs.size) heldRise = holdLimit;
+    if (jumpInputs.delete(source) && !jumpInputs.size) {
+      heldRise = holdLimit;
+      jumpButton.setAttribute('aria-pressed','false');
+    }
     if (downInputs.delete(source)) duckButton.setAttribute('aria-pressed',String(downInputs.size > 0));
   }
 
@@ -220,6 +282,7 @@
     if (state !== 'running') return;
     cancelAnimationFrame(sceneFrame);
     clearInputs(); setState('paused');
+    start.focus({preventScroll:true});
   }
 
   function flightGeometry() {
@@ -298,11 +361,12 @@
 
   async function open() {
     if (dialog.open || trigger.disabled) return;
+    const view = location.href;
     trigger.disabled = true;
     try {
-      await loadArt();
+      await Promise.all([loadArt(),trigger.querySelector('img').decode()]);
       trigger.removeAttribute('title');
-      if (dialog.open) return;
+      if (dialog.open || view !== location.href || document.querySelector('dialog[open]')) return;
       dismissPanel(); showNotes(false); stopPassage(); stopCamera(); clearPointer();
       returningPose = null; reset(); setState('ready'); dialog.showModal();
       document.body.classList.add('has-arcade'); updateWeather(); draw(false);
@@ -322,6 +386,11 @@
     transition(false);
   }
 
+  guestTrigger.addEventListener('click',() => {
+    closeWelcome();
+    open();
+  });
+  guestTrigger.addEventListener('pointerenter',()=>loadArt().catch(()=>{}),{once:true});
   trigger.addEventListener('click',open);
   trigger.addEventListener('pointerenter',()=>loadArt().catch(()=>{}),{once:true});
   trigger.addEventListener('focus',()=>loadArt().catch(()=>{}),{once:true});
@@ -329,6 +398,7 @@
   dialog.addEventListener('cancel',e=>{e.preventDefault();close();});
   dialog.addEventListener('click',e=>{if(e.target===dialog)close();});
   start.addEventListener('click',startRun);
+  pauseButton.addEventListener('click',pause);
   // Pointer capture keeps press duration accurate if the thumb slides off the control.
   function bindControl(control, action) {
     control.addEventListener('pointerdown', e => {
@@ -351,11 +421,18 @@
   dialog.addEventListener('keydown', e => {
     if (e.metaKey || e.ctrlKey || e.altKey || dialog.dataset.phase !== 'playing') return;
     const key = e.key.toLowerCase();
+    if (key === 'p') {
+      e.preventDefault();
+      if (!e.repeat && state === 'running') pause();
+      else if (!e.repeat && state === 'paused') startRun();
+      return;
+    }
     let action;
     if (key === 'arrowdown' || key === 's') action = pressDown;
     else if (key === 'arrowup' || key === 'w') action = pressJump;
     else if (key === ' ' || key === 'enter') {
-      if (e.target === duckButton) action = pressDown;
+      if (e.target === start && key === ' ' && state !== 'paused') action = pressJump;
+      else if (e.target === duckButton) action = pressDown;
       else if (e.target === jumpButton || (key === ' ' && !e.target.closest('button'))) action = pressJump;
     }
     if (!action) return;

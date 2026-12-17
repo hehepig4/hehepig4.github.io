@@ -54,12 +54,12 @@
   {% for group in activities.service %}
     {% if group.key == 'reviewing' %}
       <div class="cv-row"><span class="cv-label">Reviewer</span>
-        <div>{% for role in group.records %}{% if role.cv_label %}{{ role.cv_label | escape }}{% else %}{{ role.entries | join: ', ' | escape }}{% endif %}{% unless forloop.last %} · {% endunless %}{% endfor %}</div>
+        <div>{% for role in group.records %}{% if role.cv_label %}{{ role.cv_label | escape }}{% else %}{{ role.entries | join: ' · ' | escape }}{% endif %}{% unless forloop.last %} · {% endunless %}{% endfor %}</div>
       </div>
     {% else %}
       {% for role in group.records %}
         <div class="cv-row"><span class="cv-label">{{ role.kind | capitalize }}</span>
-          <div>{% for meeting in role.entries %}<span class="cv-meeting">{{ meeting | escape }}</span>{% unless forloop.last %}, {% endunless %}{% endfor %}</div>
+          <div>{% for meeting in role.entries %}<span class="cv-meeting">{{ meeting | escape }}</span>{% unless forloop.last %}&nbsp;· {% endunless %}{% endfor %}</div>
         </div>
       {% endfor %}
     {% endif %}
